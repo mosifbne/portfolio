@@ -25,39 +25,39 @@
   let leaderboardLoaded = false;
 
   function paint() {
-    ctx.fillStyle = "#9cc4ff";
+    ctx.fillStyle = "#050b05";
     ctx.fillRect(0, 0, 600, 200);
-    ctx.fillStyle = "#6f9bf0";
+    ctx.fillStyle = "#0e2a0e";
     for (let i = 0; i < 8; i++) {
       const x = (i * 91 + 600 - (elapsed * 20) % 600) % 600;
       ctx.fillRect(x, 70 + i % 3 * 12, 56, 87 - i % 3 * 12);
-      ctx.fillStyle = "#eaf2ff";
+      ctx.fillStyle = "#2fae12";
       ctx.fillRect(x + 11, 93, 9, 12);
       ctx.fillRect(x + 32, 93, 9, 12);
-      ctx.fillStyle = "#6f9bf0";
+      ctx.fillStyle = "#0e2a0e";
     }
-    ctx.fillStyle = "#4f9d2f";
+    ctx.fillStyle = "#0b170b";
     ctx.fillRect(0, ground, 600, 43);
-    ctx.fillStyle = "#1d3c9e";
+    ctx.fillStyle = "#39ff14";
     ctx.fillRect(0, ground, 600, 2);
     const y = ground - height - 26;
-    ctx.fillStyle = "#1d3c9e";
+    ctx.fillStyle = "#39ff14";
     ctx.fillRect(57, y, 29, 22);
-    ctx.fillStyle = "#ffffff";
+    ctx.fillStyle = "#050b05";
     ctx.fillRect(61, y + 4, 21, 13);
-    ctx.strokeStyle = "#1d3c9e";
+    ctx.strokeStyle = "#39ff14";
     ctx.beginPath();
     ctx.moveTo(61, y + 4);
     ctx.lineTo(71.5, y + 12);
     ctx.lineTo(82, y + 4);
     ctx.stroke();
-    ctx.fillStyle = "#1d3c9e";
+    ctx.fillStyle = "#39ff14";
     ctx.fillRect(61, y + 22, 6, 4);
     ctx.fillRect(77, y + 22, 6, 4);
     for (const crate of obstacles) {
-      ctx.fillStyle = "#8a9bb8";
+      ctx.fillStyle = "#8f8200";
       ctx.fillRect(crate.x, ground - crate.height, crate.width, crate.height);
-      ctx.fillStyle = "#eef3fb";
+      ctx.fillStyle = "#ffe700";
       ctx.fillRect(crate.x + 3, ground - crate.height + 3, crate.width - 6, 4);
     }
   }
