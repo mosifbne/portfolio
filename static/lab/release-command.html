@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plus One Records — Release Command Center</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rye&family=Vollkorn:wght@400;500;600;700;800&family=Special+Elite&display=swap');
+
+/* ===== WESTERN CARTOON THEME =====
+   Spaghetti western meets graphic novel.
+   Bold outlines, faded dusty palette, somber mood.
+   ===================================== */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --dust: #d4c8a8;
+  --parchment: #e8dfc8;
+  --leather: #6b4226;
+  --leather-light: #8b6340;
+  --rust: #a0522d;
+  --sunset: #c47a3a;
+  --sky-faded: #8ba4a8;
+  --sage: #7a8b6a;
+  --dried-blood: #8b3a3a;
+  --ink: #2a2218;
+  --ink-light: #4a3e30;
+  --charcoal: #3a3228;
+  --bone: #f0e8d4;
+  --bone-dark: #d8ceb4;
+  --whiskey: #b8860b;
+  --badge-gold: #c9a84c;
+  --faded-purple: #7a6880;
+  --faded-blue: #5a7080;
+  --faded-green: #5a7a5a;
+  --faded-orange: #b87840;
+  --border-dark: #6b5a40;
+  --outline: 3px solid var(--ink);
+}
+
+html { font-size: 15px; scroll-behavior: smooth; }
+
+body {
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: 'Vollkorn', serif;
+  font-size: 14px;
+  padding: 40px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 100vh;
+  /* Parchment texture */
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(139,99,64,0.06), transparent 50%),
+    radial-gradient(ellipse at 80% 30%, rgba(139,99,64,0.04), transparent 40%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* Wanted poster border feel on the whole page */
+body::before {
+  content: '';
+  position: fixed;
+  top: 12px; left: 12px; right: 12px; bottom: 12px;
+  border: 3px solid rgba(42,34,24,0.08);
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Rye', cursive;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+a { color: var(--leather); text-decoration: none; }
+
+/* ===== BACK LINK ===== */
+.back-link {
+  display: block;
+  font-family: 'Special Elite', cursive;
+  font-size: 14px;
+  color: var(--leather);
+  text-decoration: none;
+  margin-bottom: 16px;
+  transition: transform 0.2s;
+  animation: back-nudge 4s ease-in-out infinite;
+}
+.back-link:hover {
+  color: var(--rust);
+  transform: translateX(-4px);
+}
+@keyframes back-nudge {
+  0%, 90%, 100% { transform: translateX(0); }
+  93% { transform: translateX(-3px); }
+  96% { transform: translateX(0); }
+}
+
+/* ===== HEADER ===== */
+.header-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-family: 'Rye', cursive;
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--ink);
+  text-shadow: 2px 2px 0 rgba(42,34,24,0.08);
+}
+
+.label-badge {
+  background: var(--bone);
+  color: var(--leather);
+  padding: 4px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  font-family: 'Special Elite', cursive;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  font-family: 'Special Elite', cursive;
+  font-size: 13px;
+  color: var(--ink-light);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  opacity: 0.6;
+}
+
+/* ===== OVERALL PROGRESS ===== */
+.overall {
+  background: var(--bone);
+  border: var(--outline);
+  border-radius: 4px;
+  padding: 24px;
+  margin-bottom: 32px;
+  position: relative;
+  box-shadow: 6px 6px 0 rgba(42,34,24,0.12);
+}
+
+.overall-title {
+  font-family: 'Special Elite', cursive;
+  font-size: 12px;
+  color: var(--leather);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.overall-bar {
+  height: 14px;
+  background: var(--bone-dark);
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.overall-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--whiskey), var(--faded-green));
+  border-radius: 0;
+  transition: width 0.5s;
+  position: relative;
+}
+/* Subtle shimmer on progress */
+.overall-fill::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%; width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  animation: shimmer 3s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 200%; }
+}
+
+.overall-text {
+  font-family: 'Special Elite', cursive;
+  font-size: 13px;
+  color: var(--ink-light);
+}
+
+.overall-stats {
+  display: flex;
+  gap: 32px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.overall-stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.overall-stat .val {
+  font-family: 'Rye', cursive;
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--leather);
+  animation: val-breathe 4s ease-in-out infinite;
+}
+@keyframes val-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.overall-stat .lbl {
+  font-family: 'Special Elite', cursive;
+  font-size: 10px;
+  color: var(--ink-light);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+/* ===== TIMELINE ===== */
+.timeline {
+  background: var(--bone);
+  border: var(--outline);
+  border-radius: 4px;
+  padding: 24px;
+  margin-bottom: 32px;
+  overflow-x: auto;
+  box-shadow: 6px 6px 0 rgba(42,34,24,0.12);
+}
+
+.tl-title {
+  font-family: 'Special Elite', cursive;
+  font-size: 12px;
+  color: var(--leather);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.tl-track { position: relative; height: 60px; margin-bottom: 4px; }
+
+.tl-bar {
+  position: absolute;
+  height: 30px;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-family: 'Special Elite', cursive;
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+  top: 0;
+  /* Override inline colors with faded western palette */
+  filter: saturate(0.5) brightness(1.1);
+}
+
+.tl-label {
+  font-family: 'Special Elite', cursive;
+  font-size: 11px;
+  color: var(--ink-light);
+  position: absolute;
+  top: 34px;
+  white-space: nowrap;
+  opacity: 0.6;
+}
+
+.tl-months {
+  display: flex;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 12px;
+}
+
+.tl-month {
+  flex: 1;
+  text-align: center;
+  font-family: 'Special Elite', cursive;
+  font-size: 11px;
+  color: var(--ink-light);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding-bottom: 8px;
+}
+
+.tl-today {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 3px;
+  background: var(--dried-blood);
+  z-index: 10;
+  opacity: 0.5;
+}
+
+/* ===== SECTION TITLE ===== */
+.section-title {
+  font-family: 'Rye', cursive;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--leather);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 40px 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid var(--ink);
+}
+
+/* ===== SONG SECTIONS ===== */
+.song-section {
+  background: var(--bone);
+  border: var(--outline);
+  border-radius: 4px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  box-shadow: 5px 5px 0 rgba(42,34,24,0.1);
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+.song-section:hover {
+  box-shadow: 7px 7px 0 rgba(42,34,24,0.15);
+  transform: translate(-1px, -1px);
+}
+
+.song-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  cursor: pointer;
+  transition: background 0.2s;
+  border-bottom: 2px dashed transparent;
+}
+.song-header:hover {
+  background: rgba(107,66,38,0.04);
+  border-bottom-color: rgba(42,34,24,0.08);
+}
+
+.song-number {
+  font-family: 'Special Elite', cursive;
+  font-size: 10px;
+  color: var(--rust);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.song-title {
+  font-family: 'Rye', cursive;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.song-date {
+  font-family: 'Special Elite', cursive;
+  font-size: 12px;
+  color: var(--ink-light);
+  margin-left: 8px;
+  opacity: 0.5;
+}
+
+.song-info {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.song-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 180px;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 8px;
+  background: var(--bone-dark);
+  border: 2px solid var(--ink);
+  border-radius: 1px;
+  overflow: hidden;
+  min-width: 100px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--whiskey);
+  border-radius: 0;
+  transition: width 0.3s;
+}
+
+.progress-text {
+  font-family: 'Special Elite', cursive;
+  font-size: 12px;
+  color: var(--ink-light);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.expand-icon {
+  color: var(--ink-light);
+  font-size: 16px;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  opacity: 0.5;
+}
+.expand-icon.open { transform: rotate(90deg); }
+
+.song-body { padding: 0 24px 24px; }
+
+/* ===== PHASE SECTIONS ===== */
+.phase-section {
+  margin-top: 16px;
+  background: var(--parchment);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.phase-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.phase-header:hover { background: rgba(107,66,38,0.04); }
+
+.phase-tag {
+  font-family: 'Special Elite', cursive;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border: 2px solid;
+  border-radius: 2px;
+  font-weight: 400;
+}
+.phase-tag.pre {
+  background: rgba(122,104,128,0.12);
+  color: var(--faded-purple);
+  border-color: var(--faded-purple);
+}
+.phase-tag.rel {
+  background: rgba(90,122,90,0.12);
+  color: var(--faded-green);
+  border-color: var(--faded-green);
+}
+.phase-tag.post {
+  background: rgba(90,112,128,0.12);
+  color: var(--faded-blue);
+  border-color: var(--faded-blue);
+}
+.phase-tag.mv {
+  background: rgba(184,120,64,0.12);
+  color: var(--faded-orange);
+  border-color: var(--faded-orange);
+}
+
+.phase-count {
+  font-family: 'Special Elite', cursive;
+  font-size: 11px;
+  color: var(--ink-light);
+  margin-left: auto;
+  opacity: 0.5;
+}
+
+.phase-body { padding: 8px 16px 16px; }
+
+/* ===== CHECKLISTS ===== */
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed rgba(42,34,24,0.15);
+  font-family: 'Vollkorn', serif;
+  font-size: 14px;
+  color: var(--ink);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.check-item:last-child { border-bottom: none; }
+
+.check-item input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  background: var(--bone);
+  margin-top: 2px;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+.check-item input[type="checkbox"]:hover {
+  background: var(--bone-dark);
+}
+.check-item input[type="checkbox"]:checked {
+  background: var(--leather);
+  border-color: var(--ink);
+}
+.check-item input[type="checkbox"]:checked::after {
+  content: '✗';
+  position: absolute;
+  top: -1px; left: 3px;
+  font-size: 14px;
+  color: var(--bone);
+  font-weight: 800;
+}
+.check-item input:checked + span {
+  color: var(--ink-light);
+  text-decoration: line-through;
+  text-decoration-color: var(--leather-light);
+  opacity: 0.45;
+}
+
+/* ===== MV PLANNING ===== */
+.mv-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media(max-width: 768px) { .mv-grid { grid-template-columns: 1fr; } }
+
+.mv-field label {
+  display: block;
+  font-family: 'Special Elite', cursive;
+  font-size: 10px;
+  color: var(--ink-light);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.mv-field textarea, .mv-field select {
+  width: 100%;
+  background: var(--bone);
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  color: var(--ink);
+  padding: 10px;
+  font-family: 'Vollkorn', serif;
+  font-size: 13px;
+  resize: vertical;
+  min-height: 60px;
+}
+.mv-field select {
+  min-height: auto;
+  padding: 8px 10px;
+  cursor: pointer;
+  font-family: 'Special Elite', cursive;
+}
+.mv-field textarea:focus, .mv-field select:focus {
+  outline: none;
+  border-color: var(--leather);
+  box-shadow: 3px 3px 0 rgba(42,34,24,0.08);
+}
+
+.mv-status {
+  font-family: 'Special Elite', cursive;
+  font-size: 10px;
+  letter-spacing: 1px;
+  padding: 3px 10px;
+  border: 2px solid;
+  border-radius: 2px;
+  margin-left: auto;
+}
+.mv-status.pre-prod {
+  background: rgba(122,104,128,0.1);
+  color: var(--faded-purple);
+  border-color: var(--faded-purple);
+}
+.mv-status.shooting {
+  background: rgba(184,120,64,0.1);
+  color: var(--faded-orange);
+  border-color: var(--faded-orange);
+}
+.mv-status.editing {
+  background: rgba(90,112,128,0.1);
+  color: var(--faded-blue);
+  border-color: var(--faded-blue);
+}
+.mv-status.done {
+  background: rgba(90,122,90,0.1);
+  color: var(--faded-green);
+  border-color: var(--faded-green);
+}
+
+/* ===== BUDGET TABLE ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bone);
+  border: var(--outline);
+  box-shadow: 5px 5px 0 rgba(42,34,24,0.1);
+}
+th {
+  text-align: left;
+  padding: 12px 14px;
+  font-family: 'Special Elite', cursive;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--leather);
+  border-bottom: 3px solid var(--ink);
+  background: var(--bone-dark);
+}
+td {
+  padding: 12px 14px;
+  border-bottom: 1px dashed rgba(42,34,24,0.15);
+  font-family: 'Vollkorn', serif;
+}
+
+.budget-input {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid rgba(42,34,24,0.15);
+  color: var(--ink);
+  padding: 6px 4px;
+  width: 100%;
+  font-family: 'Special Elite', cursive;
+  font-size: 13px;
+  transition: border-color 0.2s;
+}
+.budget-input:focus {
+  outline: none;
+  border-bottom-color: var(--leather);
+}
+
+/* ===== DITTO CHECKLIST ===== */
+.ditto-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+@media(max-width: 768px) { .ditto-grid { grid-template-columns: 1fr; } }
+
+/* ===== NOTE ===== */
+.note {
+  font-family: 'Special Elite', cursive;
+  font-size: 12px;
+  color: var(--ink-light);
+  line-height: 1.8;
+  padding: 16px 20px;
+  background: var(--bone);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  margin-top: 24px;
+  box-shadow: 4px 4px 0 rgba(42,34,24,0.08);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  font-family: 'Special Elite', cursive;
+  font-size: 11px;
+  color: var(--ink-light);
+  padding: 32px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0.4;
+}
+
+/* ===== DESERT DECORATIONS ===== */
+
+/* Tumbleweed — subtle rolling element */
+.tumbleweed {
+  position: fixed;
+  bottom: 60px;
+  font-size: 28px;
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 0;
+  animation: tumble 30s linear infinite;
+  filter: grayscale(0.5);
+}
+@keyframes tumble {
+  0% { transform: translateX(-60px) rotate(0deg); left: -60px; }
+  100% { transform: translateX(0) rotate(720deg); left: calc(100vw + 60px); }
+}
+
+/* Dust motes */
+.dust-mote {
+  position: fixed;
+  width: 3px;
+  height: 3px;
+  background: var(--whiskey);
+  border-radius: 50%;
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes dust-float-1 {
+  0%, 100% { transform: translate(0, 0); opacity: 0.15; }
+  25% { transform: translate(15px, -20px); opacity: 0.25; }
+  50% { transform: translate(-10px, -40px); opacity: 0.1; }
+  75% { transform: translate(20px, -25px); opacity: 0.2; }
+}
+@keyframes dust-float-2 {
+  0%, 100% { transform: translate(0, 0); opacity: 0.1; }
+  33% { transform: translate(-20px, -15px); opacity: 0.2; }
+  66% { transform: translate(10px, -35px); opacity: 0.15; }
+}
+
+/* Horizon line at bottom */
+body::after {
+  content: '';
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: 80px;
+  background: linear-gradient(0deg, rgba(160,82,45,0.08), transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  h1 { font-size: 22px; }
+  .overall-stats { gap: 20px; }
+  .song-title { font-size: 16px; }
+  .song-progress { min-width: 120px; }
+}
+@media (max-width: 480px) {
+  body { padding: 20px 12px; }
+  .header-row { gap: 8px; }
+  .song-header { padding: 14px 16px; gap: 10px; }
+  .overall { padding: 18px; }
+}
+</style>
+</head>
+<body>
+
+<a href="apps.html" class="back-link">◄ back to town</a>
+
+<!-- Dust motes -->
+<div class="dust-mote" style="top:20%;left:8%;animation:dust-float-1 8s ease-in-out infinite;"></div>
+<div class="dust-mote" style="top:40%;right:5%;animation:dust-float-2 10s ease-in-out infinite;animation-delay:-3s;"></div>
+<div class="dust-mote" style="top:60%;left:12%;animation:dust-float-1 12s ease-in-out infinite;animation-delay:-6s;"></div>
+<div class="dust-mote" style="top:75%;right:10%;animation:dust-float-2 9s ease-in-out infinite;animation-delay:-2s;"></div>
+<div class="dust-mote" style="top:35%;left:50%;animation:dust-float-1 11s ease-in-out infinite;animation-delay:-5s;"></div>
+
+<!-- Tumbleweed -->
+<div class="tumbleweed">🌾</div>
+<div class="header-row">
+  <h1>Release Command Center</h1>
+  <span class="label-badge">Plus One Records</span>
+  <span class="label-badge">Greedkills EP</span>
+</div>
+<div class="subtitle">4 tracks · 4 videos · Q3 2026 · Independent</div>
+
+<!-- OVERALL PROGRESS -->
+<div class="overall">
+  <div class="overall-title">EP Campaign Progress</div>
+  <div class="overall-bar"><div class="overall-fill" id="overall-fill" style="width:0%"></div></div>
+  <div class="overall-text"><span id="overall-text">0/120</span> assets complete</div>
+  <div class="overall-stats">
+    <div class="overall-stat"><span class="val" id="stat-days">—</span><span class="lbl">Days to EP</span></div>
+    <div class="overall-stat"><span class="val" id="stat-next">—</span><span class="lbl">Next Release</span></div>
+    <div class="overall-stat"><span class="val">4</span><span class="lbl">Music Videos</span></div>
+    <div class="overall-stat"><span class="val">4</span><span class="lbl">Tracks</span></div>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<div class="timeline">
+  <div class="tl-title">Release Timeline</div>
+  <div class="tl-months">
+    <div class="tl-month">Jun</div><div class="tl-month">Jul</div><div class="tl-month">Aug</div><div class="tl-month">Sep</div><div class="tl-month">Oct</div>
+  </div>
+  <div style="position:relative;height:260px;">
+    <div id="tl-today" class="tl-today"></div>
+    <!-- Bars -->
+    <div class="tl-track"><div class="tl-bar" style="left:17%;width:23%;background:rgba(168,85,247,.2);color:#a78bfa;">Screens</div><div class="tl-label" style="left:17%;">Jun 27 → Jul 11</div></div>
+    <div class="tl-track"><div class="tl-bar" style="left:28%;width:24%;background:rgba(107,138,253,.2);color:#6b8afd;">I Survived</div><div class="tl-label" style="left:28%;">Jul 12 → Aug 8</div></div>
+    <div class="tl-track"><div class="tl-bar" style="left:46%;width:22%;background:rgba(74,222,128,.2);color:#4ade80;">Undescribable</div><div class="tl-label" style="left:46%;">Aug 9 → Sep 5</div></div>
+    <div class="tl-track"><div class="tl-bar" style="left:63%;width:22%;background:rgba(201,168,76,.2);color:#C9A84C;">EP / Cabrank</div><div class="tl-label" style="left:63%;">Sep 6 → Sep 26</div></div>
+    <div class="tl-track"><div class="tl-bar" style="left:76%;width:20%;background:rgba(251,146,60,.15);color:#fb923c;">Post-Release</div><div class="tl-label" style="left:76%;">Sep 26 → Oct 31</div></div>
+  </div>
+</div>
+
+<!-- SONG ASSET SECTIONS -->
+<div class="section-title">Track Assets</div>
+
+<div class="song-section" id="song-screens">
+  <div class="song-header" onclick="toggleSong('screens')">
+    <div class="song-info">
+      <span class="song-number">Single 1</span>
+      <h3 class="song-title">Screens</h3>
+      <span class="song-date">Jul 11</span>
+    </div>
+    <div class="song-progress">
+      <div class="progress-bar"><div class="progress-fill" id="prog-screens"></div></div>
+      <span class="progress-text" id="prog-text-screens">0/30</span>
+    </div>
+    <span class="expand-icon" id="icon-screens">▸</span>
+  </div>
+  <div class="song-body" id="body-screens" style="display:none;">
+    
+    <div class="phase-section">
+      <div class="phase-header" onclick="togglePhase('screens-pre')">
+        <span class="phase-tag pre">PRE-RELEASE</span>
+        <span class="phase-count" id="count-screens-pre">0/10</span>
+        <span class="expand-icon" id="icon-screens-pre">▸</span>
+      </div>
+      <div class="phase-body" id="body-screens-pre" style="display:none;">
+        <label class="check-item"><input type="checkbox" data-key="screens_pre_0" onchange="saveCheck(this)"><span>Teaser video 1 — cryptic/cinematic (15-30s, 9:16 vertical)</span></label>
+<label class="check-item"><input type="checkbox" data-key="screens_pre_1" onchange="saveCheck(this)"><span>Teaser video 2 — artist in environment, 'coming soon' overlay (15-30s)</span></label>
+<label class="check-item"><input type="checkbox" data-key="screens_pre_2" onchange="saveCheck(this)"><span>Teaser video 3 — audio snippet over visual, 2-sec music max (15-30s)</span></label>
+<label class="check-item"><input type="checkbox" data-key="screens_pre_3" onchange="saveCheck(this)"><span>Behind-the-scenes studio photo set (3-5 photos)</span></label>
+<label class="check-item"><input type="checkbox" data-key="screens_pre_4" onchange="saveCheck(this)"><span>Song title reveal post (1:1 square graphic)</span></label>
+<label class="check-item"><input type="checkbox" data-key="screens_pre_5" onchange="saveCheck(this)"><span>Artwork reveal post (1:1 square)</span></label>
+<label class="check-item"><input type="checkbox" data-key="screens_pre_6" onchange="saveCheck(this)"><span>Pre-save link setup (Ditto)</span></label>
+<label class="check-item"><input type="checkbox" data-key="screens_pre_7" onchange="saveCheck(this)"><span>Press release / pitch email drafted</span></label>
+<label class="check-item"><input type="checkbox" data-key="screens_pre_8" onchange="saveCheck(this)"><span>Spotify for Artists pitch submitted (4 weeks before release)</span></label>
+<label class="check-item"><input type="checkbox" data-key="screens_pre_9" onchange="saveCheck(this)"><span>Social countdown posts (3-day countdown)</span></label>
+
+      </div>
+    </div>
+
+    <div class="phase-section">
+      <div class="phase-header" onclick="togglePhase('screens-rel')">
+        <span class="phase-tag rel">RELEASE DAY</span>
+        <span class="phase-count" id="count-screens-rel">0/10</span>
+        <span class="expand-icon" id="icon-screens-rel">▸</span>
+      </div>
+      <div class="phase-body" id="body-screens-rel" style="display:none;">
+        <label class="check-item"><input type="checkbox" data-key="screens_rel_0" onchange="saveCheck(this)"><span>Full music video (16:9 landscape, YouTube)</span></label>
+<label class="check-item"><input type="checkbox" data-key="screens_rel_1" onchange="saveCheck(this)"><span>MV hero cut — best 15 sec (9:16 vertical, Reels/TikTok)</span></label>
+<label class="check-item"><input type="checkbox" data-key="screens_rel_2" onchange="saveCheck(this)"><span>MV hero cut — best 30 sec (9:16 vertical, Reels/TikTok)</span></label>
+<label class="check-item"><input type="checkbox" data-key="screens_rel_3" onchange="saveCheck(this)"><span>MV hero cut — best 60 sec (9:16 vertical, Reels/TikTok)</span></label>
+<label class="check-item"><input type="checkbox" data-key="screens_rel_4" onchange="saveCheck(this)"><span>Spotify Canvas (8 sec loop, 720x1280)</span></label>
+<label class="check-item"><input type="checkbox" data-key="screens_rel_5" onchange="saveCheck(this)"><span>Cover art announcement post (1:1 square)</span></label>
+<label class="check-item"><input type="checkbox" data-key="screens_rel_6" onchange="saveCheck(this)"><span>'OUT NOW' graphic with streaming links (1:1 and 9:16)</span></label>
+<label class="check-item"><input type="checkbox" data-key="screens_rel_7" onchange="saveCheck(this)"><span>Instagram Story sequence (3-5 frames)</span></label>
+<label class="check-item"><input type="checkbox" data-key="screens_rel_8" onchange="saveCheck(this)"><span>Link-in-bio updated</span></label>
+<label class="check-item"><input type="checkbox" data-key="screens_rel_9" onchange="saveCheck(this)"><span>Email blast to press list</span></label>
+
+      </div>
+    </div>
+
+    <div class="phase-section">
+      <div class="phase-header" onclick="togglePhase('screens-post')">
+        <span class="phase-tag post">POST-RELEASE</span>
+        <span class="phase-count" id="count-screens-post">0/10</span>
+        <span class="expand-icon" id="icon-screens-post">▸</span>
+      </div>
+      <div class="phase-body" id="body-screens-post" style="display:none;">
+        <label class="check-item"><input type="checkbox" data-key="screens_post_0" onchange="saveCheck(this)"><span>MV moment clip 1 — most visual moment (15s, 9:16)</span></label>
+<label class="check-item"><input type="checkbox" data-key="screens_post_1" onchange="saveCheck(this)"><span>MV moment clip 2 — emotional peak (15s, 9:16)</span></label>
+<label class="check-item"><input type="checkbox" data-key="screens_post_2" onchange="saveCheck(this)"><span>MV moment clip 3 — action/energy shot (15s, 9:16)</span></label>
+<label class="check-item"><input type="checkbox" data-key="screens_post_3" onchange="saveCheck(this)"><span>Lyric highlight video — best bar over MV footage (15-30s)</span></label>
+<label class="check-item"><input type="checkbox" data-key="screens_post_4" onchange="saveCheck(this)"><span>Behind-the-scenes MV footage (30-60s)</span></label>
+<label class="check-item"><input type="checkbox" data-key="screens_post_5" onchange="saveCheck(this)"><span>Fan engagement post (question/poll about the song)</span></label>
+<label class="check-item"><input type="checkbox" data-key="screens_post_6" onchange="saveCheck(this)"><span>Cross-promo with collaborators (if any)</span></label>
+<label class="check-item"><input type="checkbox" data-key="screens_post_7" onchange="saveCheck(this)"><span>Playlist pitch follow-ups</span></label>
+<label class="check-item"><input type="checkbox" data-key="screens_post_8" onchange="saveCheck(this)"><span>Live performance clip (if gigging)</span></label>
+<label class="check-item"><input type="checkbox" data-key="screens_post_9" onchange="saveCheck(this)"><span>Streaming milestone celebration post</span></label>
+
+      </div>
+    </div>
+
+    <div class="phase-section">
+      <div class="phase-header" onclick="togglePhase('screens-mv')">
+        <span class="phase-tag mv">MUSIC VIDEO</span>
+        <span class="mv-status" id="mvstatus-screens">Not Started</span>
+        <span class="expand-icon" id="icon-screens-mv">▸</span>
+      </div>
+      <div class="phase-body" id="body-screens-mv" style="display:none;">
+        <div class="mv-grid">
+          <div class="mv-field"><label>Concept / Treatment</label><textarea data-mv="screens_concept" oninput="saveMV(this)" placeholder="Enter concept / treatment..."></textarea></div><div class="mv-field"><label>Location Ideas</label><textarea data-mv="screens_locations" oninput="saveMV(this)" placeholder="Enter location ideas..."></textarea></div><div class="mv-field"><label>Cast / Crew</label><textarea data-mv="screens_cast_crew" oninput="saveMV(this)" placeholder="Enter cast / crew..."></textarea></div><div class="mv-field"><label>Props / Wardrobe</label><textarea data-mv="screens_props_wardrobe" oninput="saveMV(this)" placeholder="Enter props / wardrobe..."></textarea></div><div class="mv-field"><label>Shoot Date</label><textarea data-mv="screens_shoot_date" oninput="saveMV(this)" placeholder="Enter shoot date..."></textarea></div><div class="mv-field"><label>Edit Deadline</label><textarea data-mv="screens_edit_deadline" oninput="saveMV(this)" placeholder="Enter edit deadline..."></textarea></div>
+          <div class="mv-field">
+            <label>Status</label>
+            <select data-mv="screens_status" onchange="saveMV(this);updateMVStatus('screens')">
+              <option value="not-started">Not Started</option>
+              <option value="pre-prod">Pre-Production</option>
+              <option value="shooting">Shooting</option>
+              <option value="editing">Editing</option>
+              <option value="done">Done</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="song-section" id="song-survived">
+  <div class="song-header" onclick="toggleSong('survived')">
+    <div class="song-info">
+      <span class="song-number">Single 2</span>
+      <h3 class="song-title">I Survived</h3>
+      <span class="song-date">Aug 8</span>
+    </div>
+    <div class="song-progress">
+      <div class="progress-bar"><div class="progress-fill" id="prog-survived"></div></div>
+      <span class="progress-text" id="prog-text-survived">0/30</span>
+    </div>
+    <span class="expand-icon" id="icon-survived">▸</span>
+  </div>
+  <div class="song-body" id="body-survived" style="display:none;">
+    
+    <div class="phase-section">
+      <div class="phase-header" onclick="togglePhase('survived-pre')">
+        <span class="phase-tag pre">PRE-RELEASE</span>
+        <span class="phase-count" id="count-survived-pre">0/10</span>
+        <span class="expand-icon" id="icon-survived-pre">▸</span>
+      </div>
+      <div class="phase-body" id="body-survived-pre" style="display:none;">
+        <label class="check-item"><input type="checkbox" data-key="survived_pre_0" onchange="saveCheck(this)"><span>Teaser video 1 — cryptic/cinematic (15-30s, 9:16 vertical)</span></label>
+<label class="check-item"><input type="checkbox" data-key="survived_pre_1" onchange="saveCheck(this)"><span>Teaser video 2 — artist in environment, 'coming soon' overlay (15-30s)</span></label>
+<label class="check-item"><input type="checkbox" data-key="survived_pre_2" onchange="saveCheck(this)"><span>Teaser video 3 — audio snippet over visual, 2-sec music max (15-30s)</span></label>
+<label class="check-item"><input type="checkbox" data-key="survived_pre_3" onchange="saveCheck(this)"><span>Behind-the-scenes studio photo set (3-5 photos)</span></label>
+<label class="check-item"><input type="checkbox" data-key="survived_pre_4" onchange="saveCheck(this)"><span>Song title reveal post (1:1 square graphic)</span></label>
+<label class="check-item"><input type="checkbox" data-key="survived_pre_5" onchange="saveCheck(this)"><span>Artwork reveal post (1:1 square)</span></label>
+<label class="check-item"><input type="checkbox" data-key="survived_pre_6" onchange="saveCheck(this)"><span>Pre-save link setup (Ditto)</span></label>
+<label class="check-item"><input type="checkbox" data-key="survived_pre_7" onchange="saveCheck(this)"><span>Press release / pitch email drafted</span></label>
+<label class="check-item"><input type="checkbox" data-key="survived_pre_8" onchange="saveCheck(this)"><span>Spotify for Artists pitch submitted (4 weeks before release)</span></label>
+<label class="check-item"><input type="checkbox" data-key="survived_pre_9" onchange="saveCheck(this)"><span>Social countdown posts (3-day countdown)</span></label>
+
+      </div>
+    </div>
+
+    <div class="phase-section">
+      <div class="phase-header" onclick="togglePhase('survived-rel')">
+        <span class="phase-tag rel">RELEASE DAY</span>
+        <span class="phase-count" id="count-survived-rel">0/10</span>
+        <span class="expand-icon" id="icon-survived-rel">▸</span>
+      </div>
+      <div class="phase-body" id="body-survived-rel" style="display:none;">
+        <label class="check-item"><input type="checkbox" data-key="survived_rel_0" onchange="saveCheck(this)"><span>Full music video (16:9 landscape, YouTube)</span></label>
+<label class="check-item"><input type="checkbox" data-key="survived_rel_1" onchange="saveCheck(this)"><span>MV hero cut — best 15 sec (9:16 vertical, Reels/TikTok)</span></label>
+<label class="check-item"><input type="checkbox" data-key="survived_rel_2" onchange="saveCheck(this)"><span>MV hero cut — best 30 sec (9:16 vertical, Reels/TikTok)</span></label>
+<label class="check-item"><input type="checkbox" data-key="survived_rel_3" onchange="saveCheck(this)"><span>MV hero cut — best 60 sec (9:16 vertical, Reels/TikTok)</span></label>
+<label class="check-item"><input type="checkbox" data-key="survived_rel_4" onchange="saveCheck(this)"><span>Spotify Canvas (8 sec loop, 720x1280)</span></label>
+<label class="check-item"><input type="checkbox" data-key="survived_rel_5" onchange="saveCheck(this)"><span>Cover art announcement post (1:1 square)</span></label>
+<label class="check-item"><input type="checkbox" data-key="survived_rel_6" onchange="saveCheck(this)"><span>'OUT NOW' graphic with streaming links (1:1 and 9:16)</span></label>
+<label class="check-item"><input type="checkbox" data-key="survived_rel_7" onchange="saveCheck(this)"><span>Instagram Story sequence (3-5 frames)</span></label>
+<label class="check-item"><input type="checkbox" data-key="survived_rel_8" onchange="saveCheck(this)"><span>Link-in-bio updated</span></label>
+<label class="check-item"><input type="checkbox" data-key="survived_rel_9" onchange="saveCheck(this)"><span>Email blast to press list</span></label>
+
+      </div>
+    </div>
+
+    <div class="phase-section">
+      <div class="phase-header" onclick="togglePhase('survived-post')">
+        <span class="phase-tag post">POST-RELEASE</span>
+        <span class="phase-count" id="count-survived-post">0/10</span>
+        <span class="expand-icon" id="icon-survived-post">▸</span>
+      </div>
+      <div class="phase-body" id="body-survived-post" style="display:none;">
+        <label class="check-item"><input type="checkbox" data-key="survived_post_0" onchange="saveCheck(this)"><span>MV moment clip 1 — most visual moment (15s, 9:16)</span></label>
+<label class="check-item"><input type="checkbox" data-key="survived_post_1" onchange="saveCheck(this)"><span>MV moment clip 2 — emotional peak (15s, 9:16)</span></label>
+<label class="check-item"><input type="checkbox" data-key="survived_post_2" onchange="saveCheck(this)"><span>MV moment clip 3 — action/energy shot (15s, 9:16)</span></label>
+<label class="check-item"><input type="checkbox" data-key="survived_post_3" onchange="saveCheck(this)"><span>Lyric highlight video — best bar over MV footage (15-30s)</span></label>
+<label class="check-item"><input type="checkbox" data-key="survived_post_4" onchange="saveCheck(this)"><span>Behind-the-scenes MV footage (30-60s)</span></label>
+<label class="check-item"><input type="checkbox" data-key="survived_post_5" onchange="saveCheck(this)"><span>Fan engagement post (question/poll about the song)</span></label>
+<label class="check-item"><input type="checkbox" data-key="survived_post_6" onchange="saveCheck(this)"><span>Cross-promo with collaborators (if any)</span></label>
+<label class="check-item"><input type="checkbox" data-key="survived_post_7" onchange="saveCheck(this)"><span>Playlist pitch follow-ups</span></label>
+<label class="check-item"><input type="checkbox" data-key="survived_post_8" onchange="saveCheck(this)"><span>Live performance clip (if gigging)</span></label>
+<label class="check-item"><input type="checkbox" data-key="survived_post_9" onchange="saveCheck(this)"><span>Streaming milestone celebration post</span></label>
+
+      </div>
+    </div>
+
+    <div class="phase-section">
+      <div class="phase-header" onclick="togglePhase('survived-mv')">
+        <span class="phase-tag mv">MUSIC VIDEO</span>
+        <span class="mv-status" id="mvstatus-survived">Not Started</span>
+        <span class="expand-icon" id="icon-survived-mv">▸</span>
+      </div>
+      <div class="phase-body" id="body-survived-mv" style="display:none;">
+        <div class="mv-grid">
+          <div class="mv-field"><label>Concept / Treatment</label><textarea data-mv="survived_concept" oninput="saveMV(this)" placeholder="Enter concept / treatment..."></textarea></div><div class="mv-field"><label>Location Ideas</label><textarea data-mv="survived_locations" oninput="saveMV(this)" placeholder="Enter location ideas..."></textarea></div><div class="mv-field"><label>Cast / Crew</label><textarea data-mv="survived_cast_crew" oninput="saveMV(this)" placeholder="Enter cast / crew..."></textarea></div><div class="mv-field"><label>Props / Wardrobe</label><textarea data-mv="survived_props_wardrobe" oninput="saveMV(this)" placeholder="Enter props / wardrobe..."></textarea></div><div class="mv-field"><label>Shoot Date</label><textarea data-mv="survived_shoot_date" oninput="saveMV(this)" placeholder="Enter shoot date..."></textarea></div><div class="mv-field"><label>Edit Deadline</label><textarea data-mv="survived_edit_deadline" oninput="saveMV(this)" placeholder="Enter edit deadline..."></textarea></div>
+          <div class="mv-field">
+            <label>Status</label>
+            <select data-mv="survived_status" onchange="saveMV(this);updateMVStatus('survived')">
+              <option value="not-started">Not Started</option>
+              <option value="pre-prod">Pre-Production</option>
+              <option value="shooting">Shooting</option>
+              <option value="editing">Editing</option>
+              <option value="done">Done</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="song-section" id="song-undescribable">
+  <div class="song-header" onclick="toggleSong('undescribable')">
+    <div class="song-info">
+      <span class="song-number">Single 3</span>
+      <h3 class="song-title">Undescribable</h3>
+      <span class="song-date">Sep 5</span>
+    </div>
+    <div class="song-progress">
+      <div class="progress-bar"><div class="progress-fill" id="prog-undescribable"></div></div>
+      <span class="progress-text" id="prog-text-undescribable">0/30</span>
+    </div>
+    <span class="expand-icon" id="icon-undescribable">▸</span>
+  </div>
+  <div class="song-body" id="body-undescribable" style="display:none;">
+    
+    <div class="phase-section">
+      <div class="phase-header" onclick="togglePhase('undescribable-pre')">
+        <span class="phase-tag pre">PRE-RELEASE</span>
+        <span class="phase-count" id="count-undescribable-pre">0/10</span>
+        <span class="expand-icon" id="icon-undescribable-pre">▸</span>
+      </div>
+      <div class="phase-body" id="body-undescribable-pre" style="display:none;">
+        <label class="check-item"><input type="checkbox" data-key="undescribable_pre_0" onchange="saveCheck(this)"><span>Teaser video 1 — cryptic/cinematic (15-30s, 9:16 vertical)</span></label>
+<label class="check-item"><input type="checkbox" data-key="undescribable_pre_1" onchange="saveCheck(this)"><span>Teaser video 2 — artist in environment, 'coming soon' overlay (15-30s)</span></label>
+<label class="check-item"><input type="checkbox" data-key="undescribable_pre_2" onchange="saveCheck(this)"><span>Teaser video 3 — audio snippet over visual, 2-sec music max (15-30s)</span></label>
+<label class="check-item"><input type="checkbox" data-key="undescribable_pre_3" onchange="saveCheck(this)"><span>Behind-the-scenes studio photo set (3-5 photos)</span></label>
+<label class="check-item"><input type="checkbox" data-key="undescribable_pre_4" onchange="saveCheck(this)"><span>Song title reveal post (1:1 square graphic)</span></label>
+<label class="check-item"><input type="checkbox" data-key="undescribable_pre_5" onchange="saveCheck(this)"><span>Artwork reveal post (1:1 square)</span></label>
+<label class="check-item"><input type="checkbox" data-key="undescribable_pre_6" onchange="saveCheck(this)"><span>Pre-save link setup (Ditto)</span></label>
+<label class="check-item"><input type="checkbox" data-key="undescribable_pre_7" onchange="saveCheck(this)"><span>Press release / pitch email drafted</span></label>
+<label class="check-item"><input type="checkbox" data-key="undescribable_pre_8" onchange="saveCheck(this)"><span>Spotify for Artists pitch submitted (4 weeks before release)</span></label>
+<label class="check-item"><input type="checkbox" data-key="undescribable_pre_9" onchange="saveCheck(this)"><span>Social countdown posts (3-day countdown)</span></label>
+
+      </div>
+    </div>
+
+    <div class="phase-section">
+      <div class="phase-header" onclick="togglePhase('undescribable-rel')">
+        <span class="phase-tag rel">RELEASE DAY</span>
+        <span class="phase-count" id="count-undescribable-rel">0/10</span>
+        <span class="expand-icon" id="icon-undescribable-rel">▸</span>
+      </div>
+      <div class="phase-body" id="body-undescribable-rel" style="display:none;">
+        <label class="check-item"><input type="checkbox" data-key="undescribable_rel_0" onchange="saveCheck(this)"><span>Full music video (16:9 landscape, YouTube)</span></label>
+<label class="check-item"><input type="checkbox" data-key="undescribable_rel_1" onchange="saveCheck(this)"><span>MV hero cut — best 15 sec (9:16 vertical, Reels/TikTok)</span></label>
+<label class="check-item"><input type="checkbox" data-key="undescribable_rel_2" onchange="saveCheck(this)"><span>MV hero cut — best 30 sec (9:16 vertical, Reels/TikTok)</span></label>
+<label class="check-item"><input type="checkbox" data-key="undescribable_rel_3" onchange="saveCheck(this)"><span>MV hero cut — best 60 sec (9:16 vertical, Reels/TikTok)</span></label>
+<label class="check-item"><input type="checkbox" data-key="undescribable_rel_4" onchange="saveCheck(this)"><span>Spotify Canvas (8 sec loop, 720x1280)</span></label>
+<label class="check-item"><input type="checkbox" data-key="undescribable_rel_5" onchange="saveCheck(this)"><span>Cover art announcement post (1:1 square)</span></label>
+<label class="check-item"><input type="checkbox" data-key="undescribable_rel_6" onchange="saveCheck(this)"><span>'OUT NOW' graphic with streaming links (1:1 and 9:16)</span></label>
+<label class="check-item"><input type="checkbox" data-key="undescribable_rel_7" onchange="saveCheck(this)"><span>Instagram Story sequence (3-5 frames)</span></label>
+<label class="check-item"><input type="checkbox" data-key="undescribable_rel_8" onchange="saveCheck(this)"><span>Link-in-bio updated</span></label>
+<label class="check-item"><input type="checkbox" data-key="undescribable_rel_9" onchange="saveCheck(this)"><span>Email blast to press list</span></label>
+
+      </div>
+    </div>
+
+    <div class="phase-section">
+      <div class="phase-header" onclick="togglePhase('undescribable-post')">
+        <span class="phase-tag post">POST-RELEASE</span>
+        <span class="phase-count" id="count-undescribable-post">0/10</span>
+        <span class="expand-icon" id="icon-undescribable-post">▸</span>
+      </div>
+      <div class="phase-body" id="body-undescribable-post" style="display:none;">
+        <label class="check-item"><input type="checkbox" data-key="undescribable_post_0" onchange="saveCheck(this)"><span>MV moment clip 1 — most visual moment (15s, 9:16)</span></label>
+<label class="check-item"><input type="checkbox" data-key="undescribable_post_1" onchange="saveCheck(this)"><span>MV moment clip 2 — emotional peak (15s, 9:16)</span></label>
+<label class="check-item"><input type="checkbox" data-key="undescribable_post_2" onchange="saveCheck(this)"><span>MV moment clip 3 — action/energy shot (15s, 9:16)</span></label>
+<label class="check-item"><input type="checkbox" data-key="undescribable_post_3" onchange="saveCheck(this)"><span>Lyric highlight video — best bar over MV footage (15-30s)</span></label>
+<label class="check-item"><input type="checkbox" data-key="undescribable_post_4" onchange="saveCheck(this)"><span>Behind-the-scenes MV footage (30-60s)</span></label>
+<label class="check-item"><input type="checkbox" data-key="undescribable_post_5" onchange="saveCheck(this)"><span>Fan engagement post (question/poll about the song)</span></label>
+<label class="check-item"><input type="checkbox" data-key="undescribable_post_6" onchange="saveCheck(this)"><span>Cross-promo with collaborators (if any)</span></label>
+<label class="check-item"><input type="checkbox" data-key="undescribable_post_7" onchange="saveCheck(this)"><span>Playlist pitch follow-ups</span></label>
+<label class="check-item"><input type="checkbox" data-key="undescribable_post_8" onchange="saveCheck(this)"><span>Live performance clip (if gigging)</span></label>
+<label class="check-item"><input type="checkbox" data-key="undescribable_post_9" onchange="saveCheck(this)"><span>Streaming milestone celebration post</span></label>
+
+      </div>
+    </div>
+
+    <div class="phase-section">
+      <div class="phase-header" onclick="togglePhase('undescribable-mv')">
+        <span class="phase-tag mv">MUSIC VIDEO</span>
+        <span class="mv-status" id="mvstatus-undescribable">Not Started</span>
+        <span class="expand-icon" id="icon-undescribable-mv">▸</span>
+      </div>
+      <div class="phase-body" id="body-undescribable-mv" style="display:none;">
+        <div class="mv-grid">
+          <div class="mv-field"><label>Concept / Treatment</label><textarea data-mv="undescribable_concept" oninput="saveMV(this)" placeholder="Enter concept / treatment..."></textarea></div><div class="mv-field"><label>Location Ideas</label><textarea data-mv="undescribable_locations" oninput="saveMV(this)" placeholder="Enter location ideas..."></textarea></div><div class="mv-field"><label>Cast / Crew</label><textarea data-mv="undescribable_cast_crew" oninput="saveMV(this)" placeholder="Enter cast / crew..."></textarea></div><div class="mv-field"><label>Props / Wardrobe</label><textarea data-mv="undescribable_props_wardrobe" oninput="saveMV(this)" placeholder="Enter props / wardrobe..."></textarea></div><div class="mv-field"><label>Shoot Date</label><textarea data-mv="undescribable_shoot_date" oninput="saveMV(this)" placeholder="Enter shoot date..."></textarea></div><div class="mv-field"><label>Edit Deadline</label><textarea data-mv="undescribable_edit_deadline" oninput="saveMV(this)" placeholder="Enter edit deadline..."></textarea></div>
+          <div class="mv-field">
+            <label>Status</label>
+            <select data-mv="undescribable_status" onchange="saveMV(this);updateMVStatus('undescribable')">
+              <option value="not-started">Not Started</option>
+              <option value="pre-prod">Pre-Production</option>
+              <option value="shooting">Shooting</option>
+              <option value="editing">Editing</option>
+              <option value="done">Done</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="song-section" id="song-cabrank">
+  <div class="song-header" onclick="toggleSong('cabrank')">
+    <div class="song-info">
+      <span class="song-number">EP Exclusive</span>
+      <h3 class="song-title">Cabrank</h3>
+      <span class="song-date">Sep 26</span>
+    </div>
+    <div class="song-progress">
+      <div class="progress-bar"><div class="progress-fill" id="prog-cabrank"></div></div>
+      <span class="progress-text" id="prog-text-cabrank">0/30</span>
+    </div>
+    <span class="expand-icon" id="icon-cabrank">▸</span>
+  </div>
+  <div class="song-body" id="body-cabrank" style="display:none;">
+    
+    <div class="phase-section">
+      <div class="phase-header" onclick="togglePhase('cabrank-pre')">
+        <span class="phase-tag pre">PRE-RELEASE</span>
+        <span class="phase-count" id="count-cabrank-pre">0/10</span>
+        <span class="expand-icon" id="icon-cabrank-pre">▸</span>
+      </div>
+      <div class="phase-body" id="body-cabrank-pre" style="display:none;">
+        <label class="check-item"><input type="checkbox" data-key="cabrank_pre_0" onchange="saveCheck(this)"><span>Teaser video 1 — cryptic/cinematic (15-30s, 9:16 vertical)</span></label>
+<label class="check-item"><input type="checkbox" data-key="cabrank_pre_1" onchange="saveCheck(this)"><span>Teaser video 2 — artist in environment, 'coming soon' overlay (15-30s)</span></label>
+<label class="check-item"><input type="checkbox" data-key="cabrank_pre_2" onchange="saveCheck(this)"><span>Teaser video 3 — audio snippet over visual, 2-sec music max (15-30s)</span></label>
+<label class="check-item"><input type="checkbox" data-key="cabrank_pre_3" onchange="saveCheck(this)"><span>Behind-the-scenes studio photo set (3-5 photos)</span></label>
+<label class="check-item"><input type="checkbox" data-key="cabrank_pre_4" onchange="saveCheck(this)"><span>Song title reveal post (1:1 square graphic)</span></label>
+<label class="check-item"><input type="checkbox" data-key="cabrank_pre_5" onchange="saveCheck(this)"><span>Artwork reveal post (1:1 square)</span></label>
+<label class="check-item"><input type="checkbox" data-key="cabrank_pre_6" onchange="saveCheck(this)"><span>Pre-save link setup (Ditto)</span></label>
+<label class="check-item"><input type="checkbox" data-key="cabrank_pre_7" onchange="saveCheck(this)"><span>Press release / pitch email drafted</span></label>
+<label class="check-item"><input type="checkbox" data-key="cabrank_pre_8" onchange="saveCheck(this)"><span>Spotify for Artists pitch submitted (4 weeks before release)</span></label>
+<label class="check-item"><input type="checkbox" data-key="cabrank_pre_9" onchange="saveCheck(this)"><span>Social countdown posts (3-day countdown)</span></label>
+
+      </div>
+    </div>
+
+    <div class="phase-section">
+      <div class="phase-header" onclick="togglePhase('cabrank-rel')">
+        <span class="phase-tag rel">RELEASE DAY</span>
+        <span class="phase-count" id="count-cabrank-rel">0/10</span>
+        <span class="expand-icon" id="icon-cabrank-rel">▸</span>
+      </div>
+      <div class="phase-body" id="body-cabrank-rel" style="display:none;">
+        <label class="check-item"><input type="checkbox" data-key="cabrank_rel_0" onchange="saveCheck(this)"><span>Full music video (16:9 landscape, YouTube)</span></label>
+<label class="check-item"><input type="checkbox" data-key="cabrank_rel_1" onchange="saveCheck(this)"><span>MV hero cut — best 15 sec (9:16 vertical, Reels/TikTok)</span></label>
+<label class="check-item"><input type="checkbox" data-key="cabrank_rel_2" onchange="saveCheck(this)"><span>MV hero cut — best 30 sec (9:16 vertical, Reels/TikTok)</span></label>
+<label class="check-item"><input type="checkbox" data-key="cabrank_rel_3" onchange="saveCheck(this)"><span>MV hero cut — best 60 sec (9:16 vertical, Reels/TikTok)</span></label>
+<label class="check-item"><input type="checkbox" data-key="cabrank_rel_4" onchange="saveCheck(this)"><span>Spotify Canvas (8 sec loop, 720x1280)</span></label>
+<label class="check-item"><input type="checkbox" data-key="cabrank_rel_5" onchange="saveCheck(this)"><span>Cover art announcement post (1:1 square)</span></label>
+<label class="check-item"><input type="checkbox" data-key="cabrank_rel_6" onchange="saveCheck(this)"><span>'OUT NOW' graphic with streaming links (1:1 and 9:16)</span></label>
+<label class="check-item"><input type="checkbox" data-key="cabrank_rel_7" onchange="saveCheck(this)"><span>Instagram Story sequence (3-5 frames)</span></label>
+<label class="check-item"><input type="checkbox" data-key="cabrank_rel_8" onchange="saveCheck(this)"><span>Link-in-bio updated</span></label>
+<label class="check-item"><input type="checkbox" data-key="cabrank_rel_9" onchange="saveCheck(this)"><span>Email blast to press list</span></label>
+
+      </div>
+    </div>
+
+    <div class="phase-section">
+      <div class="phase-header" onclick="togglePhase('cabrank-post')">
+        <span class="phase-tag post">POST-RELEASE</span>
+        <span class="phase-count" id="count-cabrank-post">0/10</span>
+        <span class="expand-icon" id="icon-cabrank-post">▸</span>
+      </div>
+      <div class="phase-body" id="body-cabrank-post" style="display:none;">
+        <label class="check-item"><input type="checkbox" data-key="cabrank_post_0" onchange="saveCheck(this)"><span>MV moment clip 1 — most visual moment (15s, 9:16)</span></label>
+<label class="check-item"><input type="checkbox" data-key="cabrank_post_1" onchange="saveCheck(this)"><span>MV moment clip 2 — emotional peak (15s, 9:16)</span></label>
+<label class="check-item"><input type="checkbox" data-key="cabrank_post_2" onchange="saveCheck(this)"><span>MV moment clip 3 — action/energy shot (15s, 9:16)</span></label>
+<label class="check-item"><input type="checkbox" data-key="cabrank_post_3" onchange="saveCheck(this)"><span>Lyric highlight video — best bar over MV footage (15-30s)</span></label>
+<label class="check-item"><input type="checkbox" data-key="cabrank_post_4" onchange="saveCheck(this)"><span>Behind-the-scenes MV footage (30-60s)</span></label>
+<label class="check-item"><input type="checkbox" data-key="cabrank_post_5" onchange="saveCheck(this)"><span>Fan engagement post (question/poll about the song)</span></label>
+<label class="check-item"><input type="checkbox" data-key="cabrank_post_6" onchange="saveCheck(this)"><span>Cross-promo with collaborators (if any)</span></label>
+<label class="check-item"><input type="checkbox" data-key="cabrank_post_7" onchange="saveCheck(this)"><span>Playlist pitch follow-ups</span></label>
+<label class="check-item"><input type="checkbox" data-key="cabrank_post_8" onchange="saveCheck(this)"><span>Live performance clip (if gigging)</span></label>
+<label class="check-item"><input type="checkbox" data-key="cabrank_post_9" onchange="saveCheck(this)"><span>Streaming milestone celebration post</span></label>
+
+      </div>
+    </div>
+
+    <div class="phase-section">
+      <div class="phase-header" onclick="togglePhase('cabrank-mv')">
+        <span class="phase-tag mv">MUSIC VIDEO</span>
+        <span class="mv-status" id="mvstatus-cabrank">Not Started</span>
+        <span class="expand-icon" id="icon-cabrank-mv">▸</span>
+      </div>
+      <div class="phase-body" id="body-cabrank-mv" style="display:none;">
+        <div class="mv-grid">
+          <div class="mv-field"><label>Concept / Treatment</label><textarea data-mv="cabrank_concept" oninput="saveMV(this)" placeholder="Enter concept / treatment..."></textarea></div><div class="mv-field"><label>Location Ideas</label><textarea data-mv="cabrank_locations" oninput="saveMV(this)" placeholder="Enter location ideas..."></textarea></div><div class="mv-field"><label>Cast / Crew</label><textarea data-mv="cabrank_cast_crew" oninput="saveMV(this)" placeholder="Enter cast / crew..."></textarea></div><div class="mv-field"><label>Props / Wardrobe</label><textarea data-mv="cabrank_props_wardrobe" oninput="saveMV(this)" placeholder="Enter props / wardrobe..."></textarea></div><div class="mv-field"><label>Shoot Date</label><textarea data-mv="cabrank_shoot_date" oninput="saveMV(this)" placeholder="Enter shoot date..."></textarea></div><div class="mv-field"><label>Edit Deadline</label><textarea data-mv="cabrank_edit_deadline" oninput="saveMV(this)" placeholder="Enter edit deadline..."></textarea></div>
+          <div class="mv-field">
+            <label>Status</label>
+            <select data-mv="cabrank_status" onchange="saveMV(this);updateMVStatus('cabrank')">
+              <option value="not-started">Not Started</option>
+              <option value="pre-prod">Pre-Production</option>
+              <option value="shooting">Shooting</option>
+              <option value="editing">Editing</option>
+              <option value="done">Done</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BUDGET -->
+<div class="section-title">Budget Tracker</div>
+<div style="background:#111;border:1px solid #1a1a1a;border-radius:10px;padding:20px;overflow-x:auto;">
+<table>
+  <thead><tr><th>Item</th><th>Estimated</th><th>Actual</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>Distribution (Ditto)</td><td><input class="budget-input" data-budget="ditto_est" oninput="saveBudget(this)"></td><td><input class="budget-input" data-budget="ditto_act" oninput="saveBudget(this)"></td><td><input class="budget-input" data-budget="ditto_status" oninput="saveBudget(this)" placeholder="—"></td></tr>
+    <tr><td>Music Videos (x4)</td><td><input class="budget-input" data-budget="mv_est" oninput="saveBudget(this)"></td><td><input class="budget-input" data-budget="mv_act" oninput="saveBudget(this)"></td><td><input class="budget-input" data-budget="mv_status" oninput="saveBudget(this)" placeholder="—"></td></tr>
+    <tr><td>Artwork / Design</td><td><input class="budget-input" data-budget="art_est" oninput="saveBudget(this)"></td><td><input class="budget-input" data-budget="art_act" oninput="saveBudget(this)"></td><td><input class="budget-input" data-budget="art_status" oninput="saveBudget(this)" placeholder="—"></td></tr>
+    <tr><td>PR / Marketing</td><td><input class="budget-input" data-budget="pr_est" oninput="saveBudget(this)"></td><td><input class="budget-input" data-budget="pr_act" oninput="saveBudget(this)"></td><td><input class="budget-input" data-budget="pr_status" oninput="saveBudget(this)" placeholder="—"></td></tr>
+    <tr><td>Miscellaneous</td><td><input class="budget-input" data-budget="misc_est" oninput="saveBudget(this)"></td><td><input class="budget-input" data-budget="misc_act" oninput="saveBudget(this)"></td><td><input class="budget-input" data-budget="misc_status" oninput="saveBudget(this)" placeholder="—"></td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- DITTO DISTRIBUTION CHECKLIST -->
+<div class="section-title">Distribution Checklist (Ditto)</div>
+<div style="background:#111;border:1px solid #1a1a1a;border-radius:10px;padding:20px;">
+<div class="ditto-grid">
+  <label class="check-item"><input type="checkbox" data-key="ditto_isrc" onchange="saveCheck(this)"><span>ISRC codes generated for all 4 tracks</span></label>
+  <label class="check-item"><input type="checkbox" data-key="ditto_upc" onchange="saveCheck(this)"><span>UPC code for EP</span></label>
+  <label class="check-item"><input type="checkbox" data-key="ditto_meta" onchange="saveCheck(this)"><span>Metadata: titles, artist name, features, genre, language</span></label>
+  <label class="check-item"><input type="checkbox" data-key="ditto_credits" onchange="saveCheck(this)"><span>Credits: writers, producers, engineers, mastering</span></label>
+  <label class="check-item"><input type="checkbox" data-key="ditto_copyright" onchange="saveCheck(this)"><span>Copyright info: ℗ and © Plus One Records 2026</span></label>
+  <label class="check-item"><input type="checkbox" data-key="ditto_art" onchange="saveCheck(this)"><span>Cover art uploaded (3000x3000 JPG, no bleed text)</span></label>
+  <label class="check-item"><input type="checkbox" data-key="ditto_wav" onchange="saveCheck(this)"><span>Master WAV files uploaded (44.1kHz/16-bit or 48kHz/24-bit)</span></label>
+  <label class="check-item"><input type="checkbox" data-key="ditto_territory" onchange="saveCheck(this)"><span>Territory: Worldwide selected</span></label>
+  <label class="check-item"><input type="checkbox" data-key="ditto_date" onchange="saveCheck(this)"><span>Release dates set for each single + EP</span></label>
+  <label class="check-item"><input type="checkbox" data-key="ditto_presave" onchange="saveCheck(this)"><span>Pre-save links generated and tested</span></label>
+  <label class="check-item"><input type="checkbox" data-key="ditto_label" onchange="saveCheck(this)"><span>Label name: Plus One Records</span></label>
+  <label class="check-item"><input type="checkbox" data-key="ditto_explicit" onchange="saveCheck(this)"><span>Explicit content flags set per track</span></label>
+</div>
+</div>
+
+<div class="note">
+  <strong>Timeline:</strong> Screens (Jul 11) → I Survived (Aug 8) → Undescribable (Sep 5) → EP Release (Sep 26).<br>
+  Cabrank is EP-exclusive — people have to stream the full project to hear it.<br>
+  <strong>Ditto tip:</strong> Submit each single at least 2 weeks before release for store approval. Submit Spotify pitch 4 weeks out.
+</div>
+
+<div class="footer">Plus One Records · Greedkills · 2026</div>
+
+<script>
+const STORAGE_KEY = 'greedkills_release_v1';
+
+function loadState() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch { return {}; }
+}
+function saveState(state) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+// Checkboxes
+function saveCheck(el) {
+  const state = loadState();
+  state[el.dataset.key] = el.checked;
+  saveState(state);
+  updateProgress();
+}
+
+// MV fields
+function saveMV(el) {
+  const state = loadState();
+  state['mv_' + el.dataset.mv] = el.value;
+  saveState(state);
+}
+
+// Budget
+function saveBudget(el) {
+  const state = loadState();
+  state['budget_' + el.dataset.budget] = el.value;
+  saveState(state);
+}
+
+// Restore state
+function restoreState() {
+  const state = loadState();
+  document.querySelectorAll('input[type="checkbox"][data-key]').forEach(el => {
+    el.checked = !!state[el.dataset.key];
+  });
+  document.querySelectorAll('textarea[data-mv], select[data-mv]').forEach(el => {
+    const val = state['mv_' + el.dataset.mv];
+    if (val !== undefined) el.value = val;
+  });
+  document.querySelectorAll('input[data-budget]').forEach(el => {
+    const val = state['budget_' + el.dataset.budget];
+    if (val !== undefined) el.value = val;
+  });
+  // Update MV statuses
+  ['screens','survived','undescribable','cabrank'].forEach(updateMVStatus);
+  updateProgress();
+}
+
+// Toggle sections
+function toggleSong(id) {
+  const body = document.getElementById('body-' + id);
+  const icon = document.getElementById('icon-' + id);
+  const show = body.style.display === 'none';
+  body.style.display = show ? 'block' : 'none';
+  icon.classList.toggle('open', show);
+}
+function togglePhase(id) {
+  const body = document.getElementById('body-' + id);
+  const icon = document.getElementById('icon-' + id);
+  const show = body.style.display === 'none';
+  body.style.display = show ? 'block' : 'none';
+  icon.classList.toggle('open', show);
+}
+
+// Progress
+function updateProgress() {
+  const songs = ['screens','survived','undescribable','cabrank'];
+  const phases = ['pre','rel','post'];
+  let totalChecked = 0, totalAll = 0;
+
+  songs.forEach(sid => {
+    let songChecked = 0, songAll = 0;
+    phases.forEach(phase => {
+      const checks = document.querySelectorAll(`input[data-key^="${sid}_${phase}_"]`);
+      let pc = 0;
+      checks.forEach(c => { if(c.checked) pc++; });
+      songChecked += pc; songAll += checks.length;
+      const countEl = document.getElementById(`count-${sid}-${phase}`);
+      if(countEl) countEl.textContent = `${pc}/${checks.length}`;
+    });
+    totalChecked += songChecked; totalAll += songAll;
+    const pct = songAll > 0 ? (songChecked/songAll*100) : 0;
+    const progEl = document.getElementById(`prog-${sid}`);
+    if(progEl) progEl.style.width = pct + '%';
+    const textEl = document.getElementById(`prog-text-${sid}`);
+    if(textEl) textEl.textContent = `${songChecked}/${songAll}`;
+  });
+
+  document.getElementById('overall-fill').style.width = (totalAll > 0 ? totalChecked/totalAll*100 : 0) + '%';
+  document.getElementById('overall-text').textContent = `${totalChecked}/${totalAll}`;
+
+  // Days to EP
+  const epDate = new Date('2026-09-26');
+  const now = new Date();
+  const days = Math.max(0, Math.ceil((epDate - now) / 86400000));
+  document.getElementById('stat-days').textContent = days;
+
+  // Next release
+  const releases = [
+    {date: new Date('2026-07-11'), name: 'Screens'},
+    {date: new Date('2026-08-08'), name: 'I Survived'},
+    {date: new Date('2026-09-05'), name: 'Undescribable'},
+    {date: new Date('2026-09-26'), name: 'EP'},
+  ];
+  const next = releases.find(r => r.date > now);
+  document.getElementById('stat-next').textContent = next ? next.name : 'Released!';
+
+  // Timeline today marker
+  const tlStart = new Date('2026-06-01');
+  const tlEnd = new Date('2026-11-01');
+  const tlPct = Math.max(0, Math.min(100, (now - tlStart) / (tlEnd - tlStart) * 100));
+  document.getElementById('tl-today').style.left = tlPct + '%';
+}
+
+function updateMVStatus(sid) {
+  const state = loadState();
+  const status = state['mv_' + sid + '_status'] || 'not-started';
+  const el = document.getElementById('mvstatus-' + sid);
+  if (!el) return;
+  const labels = {'not-started':'Not Started','pre-prod':'Pre-Production','shooting':'Shooting','editing':'Editing','done':'Done'};
+  el.textContent = labels[status] || status;
+  el.className = 'mv-status ' + status;
+}
+
+restoreState();
+</script>
+</body>
+</html>

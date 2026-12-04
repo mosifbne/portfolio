@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phantom Crown v2 — Logo Explorations</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@400;600;700;800&family=Instrument+Serif&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0A0A0A; color: #e0e0e0; font-family: 'Space Grotesk', sans-serif; }
+
+  .grain {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 9999; opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .header {
+    text-align: center;
+    padding: 80px 40px 20px;
+  }
+  .header h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 10px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: #C9A84C;
+  }
+  .header p {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: #444;
+    margin-top: 8px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 2px;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+
+  .card {
+    border: 1px solid #151515;
+    background: #0d0d0d;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .card:hover { border-color: rgba(201,168,76,0.2); }
+
+  .card-preview {
+    height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0A0A0A;
+    position: relative;
+  }
+
+  .card-info {
+    padding: 24px;
+    border-top: 1px solid #151515;
+  }
+
+  .card-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #C9A84C;
+    margin-bottom: 6px;
+  }
+
+  .card-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .card-desc {
+    font-size: 12px;
+    color: #555;
+    line-height: 1.7;
+  }
+
+  .card-tags {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid #222;
+    border-radius: 3px;
+    color: #555;
+  }
+  .tag.diff { border-color: rgba(74,222,128,0.15); color: rgba(74,222,128,0.5); }
+
+  .comparison {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+  }
+
+  .comp-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #C9A84C;
+    margin-bottom: 30px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(201,168,76,0.12);
+  }
+
+  .comp-row {
+    display: flex;
+    gap: 24px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 40px 0;
+  }
+
+  .comp-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .comp-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #444;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 80px 40px 40px;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #222;
+  }
+
+  /* Filled comparison section */
+  .fill-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .fill-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 8px;
+    background: #0d0d0d;
+    border: 1px solid #151515;
+    border-radius: 6px;
+  }
+  .fill-label {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #444;
+    text-align: center;
+  }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+    .fill-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<div class="header">
+  <h1>Phantom Crown — V2 Explorations</h1>
+  <p>6 directions away from the arcade</p>
+</div>
+
+<div class="grid">
+
+  <!-- 1. NEMES DRAPE -->
+  <div class="card">
+    <div class="card-preview">
+      <svg width="200" height="220" viewBox="0 0 200 220">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#C9A84C"/>
+            <stop offset="100%" stop-color="#8B7355"/>
+          </linearGradient>
+          <linearGradient id="fade1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="50%" stop-color="#C9A84C"/>
+            <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <!-- Nemes headcloth - tall angular crown -->
+        <path d="M100 8 L60 35 L40 70 L35 110 L35 130" fill="none" stroke="url(#g1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M100 8 L140 35 L160 70 L165 110 L165 130" fill="none" stroke="url(#g1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Side flaps (nemes drape) -->
+        <path d="M35 130 L25 180 L30 210" fill="none" stroke="url(#fade1)" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M165 130 L175 180 L170 210" fill="none" stroke="url(#fade1)" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Horizontal nemes bands -->
+        <line x1="42" y1="90" x2="158" y2="90" stroke="#C9A84C" stroke-width="1" opacity="0.25"/>
+        <line x1="38" y1="110" x2="162" y2="110" stroke="#C9A84C" stroke-width="1" opacity="0.15"/>
+        <!-- Face area - lower portion dissolves -->
+        <path d="M50 130 Q50 170, 65 185 Q80 195, 100 198 Q120 195, 135 185 Q150 170, 150 130" fill="none" stroke="url(#fade1)" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 6"/>
+        <!-- Eyes - narrow horizontal slits like a sarcophagus -->
+        <line x1="65" y1="105" x2="85" y2="105" stroke="#C9A84C" stroke-width="3" stroke-linecap="round"/>
+        <line x1="115" y1="105" x2="135" y2="105" stroke="#C9A84C" stroke-width="3" stroke-linecap="round"/>
+        <!-- Uraeus cobra at top -->
+        <path d="M100 8 L100 0" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+        <circle cx="100" cy="0" r="2" fill="#C9A84C" opacity="0.4"/>
+      </svg>
+    </div>
+    <div class="card-info">
+      <div class="card-num">01</div>
+      <div class="card-name">Nemes Drape</div>
+      <div class="card-desc">Tall pharaoh headcloth with side flaps hanging down. Sarcophagus slit eyes. Face dissolves at the jaw — ghost implied, never stated. The drape flaps instantly kill the round Pac-Man silhouette.</div>
+      <div class="card-tags">
+        <span class="tag diff">New silhouette</span>
+        <span class="tag diff">Slit eyes</span>
+        <span class="tag diff">Dissolve bottom</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. DEATH MASK -->
+  <div class="card">
+    <div class="card-preview">
+      <svg width="180" height="220" viewBox="0 0 180 220">
+        <defs>
+          <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#C9A84C"/>
+            <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <!-- Angular coffin/mask shape - pointed chin -->
+        <path d="M90 10 L50 30 L30 65 L25 110 L35 155 L60 190 L90 210 L120 190 L145 155 L155 110 L150 65 L130 30 Z" 
+              fill="none" stroke="#C9A84C" stroke-width="2.5" stroke-linejoin="round"/>
+        <!-- Horizontal brow band -->
+        <line x1="38" y1="75" x2="142" y2="75" stroke="#C9A84C" stroke-width="1.5" opacity="0.3"/>
+        <!-- Eye of Horus left (simplified) -->
+        <path d="M55 100 L80 100" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M58 100 L52 112" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+        <!-- Eye of Horus right (simplified) -->
+        <path d="M100 100 L125 100" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M122 100 L128 112" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+        <!-- Nose line -->
+        <line x1="90" y1="115" x2="90" y2="140" stroke="#C9A84C" stroke-width="1" opacity="0.15"/>
+        <!-- Lower face fades -->
+        <path d="M60 170 Q90 185, 120 170" stroke="#C9A84C" stroke-width="1" opacity="0.1" fill="none"/>
+        <!-- Centre crest -->
+        <line x1="90" y1="10" x2="90" y2="2" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+      </svg>
+    </div>
+    <div class="card-info">
+      <div class="card-num">02</div>
+      <div class="card-name">Death Mask</div>
+      <div class="card-desc">Sarcophagus coffin outline — pointed chin, angular shoulders. Simplified Eye of Horus marks with kohl tear-lines. Feels ancient, ceremonial. Zero arcade energy.</div>
+      <div class="card-tags">
+        <span class="tag diff">Coffin shape</span>
+        <span class="tag diff">Horus eyes</span>
+        <span class="tag">Minimal</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. VAPOR PHARAOH -->
+  <div class="card">
+    <div class="card-preview">
+      <svg width="200" height="220" viewBox="0 0 200 220">
+        <defs>
+          <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#C9A84C"/>
+            <stop offset="70%" stop-color="#C9A84C" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <!-- Crown point -->
+        <path d="M100 12 L65 40 L50 75" fill="none" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M100 12 L135 40 L150 75" fill="none" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Head wraps around then dissolves into smoke trails -->
+        <path d="M50 75 L45 110 Q45 150, 60 170 Q70 182, 78 190" fill="none" stroke="url(#g3)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M150 75 L155 110 Q155 150, 140 170 Q130 182, 122 190" fill="none" stroke="url(#g3)" stroke-width="2" stroke-linecap="round"/>
+        <!-- Smoke wisps at bottom -->
+        <path d="M78 190 Q72 200, 68 215" fill="none" stroke="#C9A84C" stroke-width="1" stroke-linecap="round" opacity="0.15"/>
+        <path d="M122 190 Q128 200, 132 215" fill="none" stroke="#C9A84C" stroke-width="1" stroke-linecap="round" opacity="0.15"/>
+        <path d="M95 195 Q92 208, 95 220" fill="none" stroke="#C9A84C" stroke-width="0.8" stroke-linecap="round" opacity="0.1"/>
+        <path d="M105 195 Q108 208, 105 220" fill="none" stroke="#C9A84C" stroke-width="0.8" stroke-linecap="round" opacity="0.1"/>
+        <!-- Horizontal brow -->
+        <line x1="55" y1="85" x2="145" y2="85" stroke="#C9A84C" stroke-width="1" opacity="0.2"/>
+        <!-- Eyes - narrow with slight glow -->
+        <ellipse cx="75" cy="105" rx="8" ry="3" fill="#C9A84C" opacity="0.9"/>
+        <ellipse cx="125" cy="105" rx="8" ry="3" fill="#C9A84C" opacity="0.9"/>
+        <!-- Uraeus -->
+        <path d="M100 12 L100 2" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="card-info">
+      <div class="card-num">03</div>
+      <div class="card-name">Vapor Pharaoh</div>
+      <div class="card-desc">Crown at top, form dissolves into smoke wisps at the bottom — no wavy edge, just… evaporation. Narrow ellipse eyes glow like a spirit materialising. The ghost is the absence of a body.</div>
+      <div class="card-tags">
+        <span class="tag diff">Smoke dissolve</span>
+        <span class="tag diff">Ellipse eyes</span>
+        <span class="tag">Ethereal</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. GLYPH MARK -->
+  <div class="card">
+    <div class="card-preview">
+      <svg width="160" height="220" viewBox="0 0 160 220">
+        <defs>
+          <linearGradient id="g4" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#C9A84C"/>
+            <stop offset="100%" stop-color="#8B7355"/>
+          </linearGradient>
+        </defs>
+        <!-- Cartouche / hieroglyphic container - rounded rectangle -->
+        <rect x="30" y="15" width="100" height="190" rx="50" ry="50" fill="none" stroke="#C9A84C" stroke-width="2.5"/>
+        <!-- Inner vertical line (cartouche divider) -->
+        <line x1="80" y1="45" x2="80" y2="55" stroke="#C9A84C" stroke-width="1.5" opacity="0.3"/>
+        <!-- Crown glyph at top -->
+        <path d="M60 55 L80 38 L100 55" fill="none" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="80" y1="38" x2="80" y2="30" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+        <!-- Abstract face inside -->
+        <!-- Eyes as hieroglyphic wedges -->
+        <path d="M58 95 L72 90 L72 100 Z" fill="#C9A84C" opacity="0.8"/>
+        <path d="M102 95 L88 90 L88 100 Z" fill="#C9A84C" opacity="0.8"/>
+        <!-- Horizontal band -->
+        <line x1="50" y1="80" x2="110" y2="80" stroke="#C9A84C" stroke-width="1" opacity="0.2"/>
+        <!-- Ghost implied — three vertical fade lines below face -->
+        <line x1="65" y1="130" x2="65" y2="165" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" opacity="0.2"/>
+        <line x1="80" y1="125" x2="80" y2="170" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" opacity="0.3"/>
+        <line x1="95" y1="130" x2="95" y2="165" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" opacity="0.2"/>
+      </svg>
+    </div>
+    <div class="card-info">
+      <div class="card-num">04</div>
+      <div class="card-name">Glyph Mark</div>
+      <div class="card-desc">Everything inside a cartouche (the oval that wraps pharaoh names in hieroglyphics). Triangular wedge eyes, crown glyph at top, three fading lines below = spirit descending. Reads like an ancient stamp.</div>
+      <div class="card-tags">
+        <span class="tag diff">Cartouche frame</span>
+        <span class="tag diff">Wedge eyes</span>
+        <span class="tag">Stamp-like</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. SPLIT VEIL -->
+  <div class="card">
+    <div class="card-preview">
+      <svg width="200" height="220" viewBox="0 0 200 220">
+        <defs>
+          <linearGradient id="g5l" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#C9A84C"/>
+            <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="g5r" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#C9A84C"/>
+            <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <!-- Crown -->
+        <path d="M100 10 L60 40 L45 80" fill="none" stroke="#C9A84C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M100 10 L140 40 L155 80" fill="none" stroke="#C9A84C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Head band -->
+        <line x1="48" y1="80" x2="152" y2="80" stroke="#C9A84C" stroke-width="2" opacity="0.4"/>
+        <!-- Left half of face/veil -->
+        <path d="M45 80 L40 120 L42 160 L50 190 L70 210" fill="none" stroke="url(#g5l)" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Right half -->
+        <path d="M155 80 L160 120 L158 160 L150 190 L130 210" fill="none" stroke="url(#g5r)" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Gap in the middle at the bottom — the split. Veil torn apart. -->
+        <!-- Eyes — one dot, one slit (asymmetric = not Pac-Man) -->
+        <circle cx="75" cy="108" r="5" fill="#C9A84C"/>
+        <line x1="118" y1="108" x2="138" y2="108" stroke="#C9A84C" stroke-width="3" stroke-linecap="round"/>
+        <!-- Faint nose ridge -->
+        <line x1="100" y1="118" x2="100" y2="145" stroke="#C9A84C" stroke-width="0.8" opacity="0.12"/>
+        <!-- Uraeus -->
+        <path d="M100 10 L100 1" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="card-info">
+      <div class="card-num">05</div>
+      <div class="card-name">Split Veil</div>
+      <div class="card-desc">Two halves of a veil/shroud split apart down the centre, fading at the hem. Asymmetric eyes — one dot (alive), one slit (dead). The split says "phantom" without any wavy ghost bottom. Mysterious, uneasy.</div>
+      <div class="card-tags">
+        <span class="tag diff">Split bottom</span>
+        <span class="tag diff">Asymmetric eyes</span>
+        <span class="tag">Unsettling</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. CROWNED VOID -->
+  <div class="card">
+    <div class="card-preview">
+      <svg width="200" height="220" viewBox="0 0 200 220">
+        <defs>
+          <radialGradient id="g6" cx="0.5" cy="0.45" r="0.5">
+            <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.06"/>
+            <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <!-- Very faint filled ghost shape as a "void" -->
+        <ellipse cx="100" cy="120" rx="55" ry="70" fill="url(#g6)"/>
+        <!-- Crown is the only solid element -->
+        <path d="M55 72 L70 45 L100 20 L130 45 L145 72" fill="none" stroke="#C9A84C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="100" y1="20" x2="100" y2="8" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+        <!-- Crown horizontal band -->
+        <line x1="58" y1="68" x2="142" y2="68" stroke="#C9A84C" stroke-width="2" opacity="0.5"/>
+        <!-- Eyes — just two small marks floating in the void -->
+        <circle cx="80" cy="108" r="4" fill="#C9A84C" opacity="0.7"/>
+        <circle cx="120" cy="108" r="4" fill="#C9A84C" opacity="0.7"/>
+        <!-- Subtle inner eye light -->
+        <circle cx="79" cy="107" r="1" fill="#F5F0E8" opacity="0.4"/>
+        <circle cx="119" cy="107" r="1" fill="#F5F0E8" opacity="0.4"/>
+        <!-- No body outline at all. Just a crown, two eyes, and empty space. -->
+      </svg>
+    </div>
+    <div class="card-info">
+      <div class="card-num">06</div>
+      <div class="card-name">Crowned Void</div>
+      <div class="card-desc">Strip it right back. A crown. Two eyes. Nothing else — no body, no outline, no bottom edge. The ghost IS the absence. The void between the crown and the eyes is the phantom. Maximum minimal.</div>
+      <div class="card-tags">
+        <span class="tag diff">No body</span>
+        <span class="tag diff">Negative space</span>
+        <span class="tag">Ultra-minimal</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- SIDE BY SIDE COMPARISON -->
+<div class="comparison">
+  <div class="comp-title">Side-by-Side — All 6 at Avatar Size (80px)</div>
+  <div class="comp-row">
+    <!-- V1 Original for reference -->
+    <div class="comp-item">
+      <svg width="80" height="80" viewBox="0 0 200 200">
+        <path d="M28 118 L28 58 L55 32 L100 16 L145 32 L172 58 L172 118" fill="none" stroke="#555" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M28 118 Q28 172, 48 178 Q58 152, 68 178 Q78 152, 88 178 Q98 155, 108 178 Q118 152, 128 178 Q138 152, 148 178 Q172 172, 172 118" fill="none" stroke="#555" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="74" cy="82" r="7" fill="#555"/><circle cx="126" cy="82" r="7" fill="#555"/>
+      </svg>
+      <div class="comp-label" style="color:#333;">V1 (Old)</div>
+    </div>
+
+    <!-- 1 Nemes -->
+    <div class="comp-item">
+      <svg width="80" height="88" viewBox="0 0 200 220">
+        <path d="M100 8 L60 35 L40 70 L35 110 L35 130" fill="none" stroke="#C9A84C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M100 8 L140 35 L160 70 L165 110 L165 130" fill="none" stroke="#C9A84C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M35 130 L25 180 L30 210" fill="none" stroke="#C9A84C" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+        <path d="M165 130 L175 180 L170 210" fill="none" stroke="#C9A84C" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+        <line x1="65" y1="105" x2="85" y2="105" stroke="#C9A84C" stroke-width="5" stroke-linecap="round"/>
+        <line x1="115" y1="105" x2="135" y2="105" stroke="#C9A84C" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <div class="comp-label">01 Nemes</div>
+    </div>
+
+    <!-- 2 Death Mask -->
+    <div class="comp-item">
+      <svg width="72" height="88" viewBox="0 0 180 220">
+        <path d="M90 10 L50 30 L30 65 L25 110 L35 155 L60 190 L90 210 L120 190 L145 155 L155 110 L150 65 L130 30 Z" fill="none" stroke="#C9A84C" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M55 100 L80 100" stroke="#C9A84C" stroke-width="4" stroke-linecap="round"/>
+        <path d="M58 100 L52 112" stroke="#C9A84C" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+        <path d="M100 100 L125 100" stroke="#C9A84C" stroke-width="4" stroke-linecap="round"/>
+        <path d="M122 100 L128 112" stroke="#C9A84C" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+      </svg>
+      <div class="comp-label">02 Mask</div>
+    </div>
+
+    <!-- 3 Vapor -->
+    <div class="comp-item">
+      <svg width="80" height="88" viewBox="0 0 200 220">
+        <path d="M100 12 L65 40 L50 75" fill="none" stroke="#C9A84C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M100 12 L135 40 L150 75" fill="none" stroke="#C9A84C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M50 75 L45 110 Q45 150, 60 170 Q70 182, 78 190" fill="none" stroke="#C9A84C" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+        <path d="M150 75 L155 110 Q155 150, 140 170 Q130 182, 122 190" fill="none" stroke="#C9A84C" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+        <ellipse cx="75" cy="105" rx="8" ry="4" fill="#C9A84C"/>
+        <ellipse cx="125" cy="105" rx="8" ry="4" fill="#C9A84C"/>
+      </svg>
+      <div class="comp-label">03 Vapor</div>
+    </div>
+
+    <!-- 4 Glyph -->
+    <div class="comp-item">
+      <svg width="64" height="88" viewBox="0 0 160 220">
+        <rect x="30" y="15" width="100" height="190" rx="50" ry="50" fill="none" stroke="#C9A84C" stroke-width="4"/>
+        <path d="M60 55 L80 38 L100 55" fill="none" stroke="#C9A84C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M58 95 L72 90 L72 100 Z" fill="#C9A84C"/>
+        <path d="M102 95 L88 90 L88 100 Z" fill="#C9A84C"/>
+      </svg>
+      <div class="comp-label">04 Glyph</div>
+    </div>
+
+    <!-- 5 Split -->
+    <div class="comp-item">
+      <svg width="80" height="88" viewBox="0 0 200 220">
+        <path d="M100 10 L60 40 L45 80" fill="none" stroke="#C9A84C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M100 10 L140 40 L155 80" fill="none" stroke="#C9A84C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="48" y1="80" x2="152" y2="80" stroke="#C9A84C" stroke-width="3.5" opacity="0.4"/>
+        <path d="M45 80 L40 120 L42 160 L50 190 L70 210" fill="none" stroke="#C9A84C" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+        <path d="M155 80 L160 120 L158 160 L150 190 L130 210" fill="none" stroke="#C9A84C" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+        <circle cx="75" cy="108" r="6" fill="#C9A84C"/>
+        <line x1="118" y1="108" x2="138" y2="108" stroke="#C9A84C" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <div class="comp-label">05 Split</div>
+    </div>
+
+    <!-- 6 Void -->
+    <div class="comp-item">
+      <svg width="80" height="88" viewBox="0 0 200 220">
+        <path d="M55 72 L70 45 L100 20 L130 45 L145 72" fill="none" stroke="#C9A84C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="58" y1="68" x2="142" y2="68" stroke="#C9A84C" stroke-width="3" opacity="0.5"/>
+        <circle cx="80" cy="108" r="5" fill="#C9A84C" opacity="0.7"/>
+        <circle cx="120" cy="108" r="5" fill="#C9A84C" opacity="0.7"/>
+      </svg>
+      <div class="comp-label">06 Void</div>
+    </div>
+  </div>
+</div>
+
+<!-- FILLED VERSIONS -->
+<div class="comparison">
+  <div class="comp-title">Solid Fill Versions — For Small Sizes / Stickers / Pins</div>
+  <div class="fill-grid">
+
+    <div class="fill-item">
+      <svg width="60" height="66" viewBox="0 0 200 220">
+        <path d="M100 8 L60 35 L40 70 L35 130 L25 180 L30 210 L45 210 L45 135 L155 135 L155 210 L170 210 L175 180 L165 130 L160 70 L140 35 Z" fill="#C9A84C"/>
+        <path d="M35 130 Q100 150 165 130" fill="#C9A84C"/>
+        <rect x="60" y="98" width="22" height="6" rx="3" fill="#0A0A0A"/>
+        <rect x="118" y="98" width="22" height="6" rx="3" fill="#0A0A0A"/>
+      </svg>
+      <div class="fill-label">01 Nemes</div>
+    </div>
+
+    <div class="fill-item">
+      <svg width="54" height="66" viewBox="0 0 180 220">
+        <path d="M90 10 L50 30 L30 65 L25 110 L35 155 L60 190 L90 210 L120 190 L145 155 L155 110 L150 65 L130 30 Z" fill="#C9A84C"/>
+        <rect x="55" y="94" width="25" height="5" rx="2.5" fill="#0A0A0A"/>
+        <line x1="58" y1="99" x2="52" y2="112" stroke="#0A0A0A" stroke-width="3" stroke-linecap="round"/>
+        <rect x="100" y="94" width="25" height="5" rx="2.5" fill="#0A0A0A"/>
+        <line x1="122" y1="99" x2="128" y2="112" stroke="#0A0A0A" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div class="fill-label">02 Mask</div>
+    </div>
+
+    <div class="fill-item">
+      <svg width="60" height="66" viewBox="0 0 200 220">
+        <!-- Filled vapor — solid top fading to nothing -->
+        <path d="M100 12 L65 40 L50 75 L45 110 Q45 150, 60 170 Q70 182, 78 195 L100 200 L122 195 Q130 182, 140 170 Q155 150, 155 110 L150 75 L135 40 Z" fill="#C9A84C"/>
+        <ellipse cx="75" cy="105" rx="9" ry="4" fill="#0A0A0A"/>
+        <ellipse cx="125" cy="105" rx="9" ry="4" fill="#0A0A0A"/>
+      </svg>
+      <div class="fill-label">03 Vapor</div>
+    </div>
+
+    <div class="fill-item">
+      <svg width="48" height="66" viewBox="0 0 160 220">
+        <rect x="30" y="15" width="100" height="190" rx="50" ry="50" fill="#C9A84C"/>
+        <path d="M60 55 L80 38 L100 55" fill="none" stroke="#0A0A0A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M58 95 L72 90 L72 100 Z" fill="#0A0A0A"/>
+        <path d="M102 95 L88 90 L88 100 Z" fill="#0A0A0A"/>
+      </svg>
+      <div class="fill-label">04 Glyph</div>
+    </div>
+
+    <div class="fill-item">
+      <svg width="60" height="66" viewBox="0 0 200 220">
+        <!-- Split veil filled — two halves -->
+        <path d="M100 10 L60 40 L45 80 L40 120 L42 160 L50 190 L70 210 L100 170 Z" fill="#C9A84C"/>
+        <path d="M100 10 L140 40 L155 80 L160 120 L158 160 L150 190 L130 210 L100 170 Z" fill="#C9A84C" opacity="0.7"/>
+        <circle cx="75" cy="108" r="6" fill="#0A0A0A"/>
+        <rect x="118" y="105" width="20" height="6" rx="3" fill="#0A0A0A"/>
+      </svg>
+      <div class="fill-label">05 Split</div>
+    </div>
+
+    <div class="fill-item">
+      <svg width="60" height="66" viewBox="0 0 200 220">
+        <!-- Void — just crown solid + eyes -->
+        <path d="M55 72 L70 45 L100 20 L130 45 L145 72 Z" fill="#C9A84C"/>
+        <rect x="55" y="66" width="90" height="6" fill="#C9A84C" opacity="0.6"/>
+        <circle cx="80" cy="108" r="6" fill="#C9A84C"/>
+        <circle cx="120" cy="108" r="6" fill="#C9A84C"/>
+      </svg>
+      <div class="fill-label">06 Void</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer">
+  Phantom Pharaoh · Crown V2 Explorations · 2026<br>
+  <span style="color:#1a1a1a;">Built by Shelley</span>
+</div>
+
+</body>
+</html>

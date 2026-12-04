@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GREEDKILLS — Release Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;500;600;700;800&display=swap');
+
+/* ===== CSS RESET & BASE ===== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-cream: #f4f0e8;
+  --primary-green: #2d8a4e;
+  --secondary-green: #7bc67e;
+  --accent-gold: #d4a843;
+  --earth-brown: #8b6f47;
+  --sky-blue: #6bb3d9;
+  --sunset-orange: #e08a4a;
+  --vine-dark: #1a5c32;
+  --bloom-pink: #d4728c;
+  --text: #2a2a25;
+  --text-muted: #8a8578;
+  --card-bg: #fffef9;
+  --card-shadow: rgba(42, 42, 37, 0.08);
+  --glow-green: rgba(45, 138, 78, 0.15);
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg-cream);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  line-height: 1.6;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M40 10 Q45 25 38 30 Q30 22 40 10Z' fill='%232d8a4e'/%3E%3Cpath d='M15 50 Q22 60 12 65 Q8 55 15 50Z' fill='%232d8a4e'/%3E%3Cpath d='M65 45 Q72 55 62 60 Q58 50 65 45Z' fill='%231a5c32'/%3E%3Ccircle cx='55' cy='20' r='2' fill='%23d4a843'/%3E%3Ccircle cx='25' cy='70' r='1.5' fill='%237bc67e'/%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  top: -30%;
+  left: -20%;
+  width: 90%;
+  height: 90%;
+  background: radial-gradient(ellipse at 20% 20%, rgba(212,168,67,0.09), transparent 55%),
+              radial-gradient(ellipse at 80% 80%, rgba(123,198,126,0.05), transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'DM Serif Display', serif;
+  color: var(--text);
+  margin: 0;
+  line-height: 1.3;
+}
+
+a {
+  color: var(--primary-green);
+  text-decoration: none;
+  transition: color 0.3s ease, transform 0.3s ease;
+  position: relative;
+}
+
+a:hover {
+  color: var(--vine-dark);
+}
+
+/* ===== FIREFLY PARTICLES ===== */
+
+@keyframes float-firefly-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0; }
+  10% { opacity: 0.8; }
+  50% { transform: translate(120px, -80px) scale(1.3); opacity: 0.4; }
+  90% { opacity: 0.7; }
+}
+
+@keyframes float-firefly-2 {
+  0%, 100% { transform: translate(0, 0) scale(0.8); opacity: 0; }
+  15% { opacity: 0.6; }
+  60% { transform: translate(-90px, -120px) scale(1.1); opacity: 0.3; }
+  85% { opacity: 0.5; }
+}
+
+@keyframes float-firefly-3 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  20% { opacity: 0.7; }
+  70% { transform: translate(60px, 100px); opacity: 0.2; }
+  95% { opacity: 0.6; }
+}
+
+.firefly {
+  position: fixed;
+  width: 4px;
+  height: 4px;
+  background: var(--accent-gold);
+  border-radius: 50%;
+  box-shadow: 0 0 6px 2px rgba(212,168,67,0.6), 0 0 12px rgba(212,168,67,0.3);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ===== CONTAINER ===== */
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Vine decoration in corner */
+.container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 120px;
+  height: 120px;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M120 0 Q100 30 110 50 Q95 45 90 60 Q80 50 75 70 Q65 55 55 75' stroke='%232d8a4e' fill='none' stroke-width='2'/%3E%3Cpath d='M110 50 Q115 40 120 38' stroke='%237bc67e' fill='none' stroke-width='1.5'/%3E%3Cpath d='M90 60 Q95 52 100 48' stroke='%237bc67e' fill='none' stroke-width='1.5'/%3E%3Cpath d='M75 70 Q80 62 86 58' stroke='%237bc67e' fill='none' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== HEADER ===== */
+
+.header {
+  text-align: center;
+  margin-bottom: 28px;
+  padding: 20px 0 16px;
+  position: relative;
+}
+
+.header::after {
+  content: '';
+  display: block;
+  width: 120px;
+  height: 3px;
+  margin: 16px auto 0;
+  background: linear-gradient(90deg, transparent, var(--secondary-green), var(--primary-green), var(--secondary-green), transparent);
+  border-radius: 3px;
+}
+
+.header h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.2rem;
+  color: var(--vine-dark);
+  letter-spacing: 0.01em;
+  position: relative;
+  display: inline-block;
+}
+
+.header h1 span {
+  color: var(--primary-green);
+  position: relative;
+}
+
+.header h1 span::after {
+  content: '🌿';
+  font-size: 0.5em;
+  position: absolute;
+  top: -4px;
+  right: -20px;
+}
+
+.header .sub {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+.header .sub strong {
+  color: var(--earth-brown);
+  font-weight: 700;
+}
+
+/* ===== BACK LINK ===== */
+
+@keyframes back-nudge {
+  0%, 85%, 100% { transform: translateX(0); }
+  90% { transform: translateX(-4px); }
+  95% { transform: translateX(0); }
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--primary-green);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+  animation: back-nudge 4s ease-in-out infinite;
+  transition: color 0.3s ease;
+}
+
+.back-link::before {
+  content: '🌿';
+  font-size: 0.85em;
+  margin-right: 2px;
+}
+
+.back-link:hover {
+  color: var(--vine-dark);
+}
+
+/* ===== CONTROLS ===== */
+
+.controls {
+  background: var(--card-bg);
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 12px var(--card-shadow), 0 0 0 1px rgba(45,138,78,0.06);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  position: relative;
+  transition: box-shadow 0.4s ease, transform 0.3s ease;
+}
+
+.controls::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='12' stroke='%232d8a4e' fill='none' stroke-width='0.5' opacity='0.5'/%3E%3Cpath d='M30 18 Q33 28 30 30 Q27 28 30 18Z' fill='%232d8a4e' opacity='0.3'/%3E%3C/svg%3E");
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+.controls:hover {
+  box-shadow: 0 4px 20px var(--card-shadow), 0 0 0 1px rgba(45,138,78,0.1), 0 0 16px var(--glow-green);
+  transform: translateY(-1px);
+}
+
+.ctrl-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 140px;
+}
+
+.ctrl-group label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.ctrl-group input[type="date"],
+.ctrl-group select {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  padding: 8px 12px;
+  border: 1.5px solid rgba(139,111,71,0.2);
+  border-radius: 10px;
+  background: rgba(244,240,232,0.5);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.ctrl-group input[type="date"]:focus,
+.ctrl-group select:focus {
+  border-color: var(--primary-green);
+  box-shadow: 0 0 0 3px rgba(45,138,78,0.12), 0 0 8px rgba(45,138,78,0.08);
+  background: #fff;
+}
+
+/* ===== BUTTONS ===== */
+
+@keyframes breathe-reset {
+  0%, 100% { box-shadow: 0 2px 8px rgba(224,138,74,0.15), 0 0 0 0 rgba(224,138,74,0); }
+  50% { box-shadow: 0 2px 8px rgba(224,138,74,0.15), 0 0 12px 2px rgba(224,138,74,0.12); }
+}
+
+@keyframes breathe-confirm {
+  0%, 100% { box-shadow: 0 2px 8px rgba(180,50,50,0.12), 0 0 0 0 rgba(180,50,50,0); }
+  50% { box-shadow: 0 2px 8px rgba(180,50,50,0.12), 0 0 10px 2px rgba(180,50,50,0.1); }
+}
+
+@keyframes breathe-cancel {
+  0%, 100% { box-shadow: 0 1px 4px rgba(138,133,120,0.1), 0 0 0 0 rgba(138,133,120,0); }
+  50% { box-shadow: 0 1px 4px rgba(138,133,120,0.1), 0 0 8px 1px rgba(138,133,120,0.08); }
+}
+
+.btn-reset {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--sunset-orange), #c97a3e);
+  color: #fff;
+  transition: transform 0.3s ease, filter 0.3s ease;
+  animation: breathe-reset 3s ease-in-out infinite;
+  position: relative;
+}
+
+.btn-reset:hover {
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.1);
+}
+
+/* ===== RELEASE DATE CARDS ===== */
+
+.release-dates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.release-card {
+  background: var(--card-bg);
+  border-radius: 14px;
+  padding: 18px 16px 16px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 12px var(--card-shadow);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+}
+
+.release-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 28px rgba(42,42,37,0.12), 0 0 20px var(--glow-green);
+}
+
+.release-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 14px 14px 0 0;
+  background: linear-gradient(90deg, var(--primary-green), var(--secondary-green));
+}
+
+.release-card:nth-child(1)::before {
+  background: linear-gradient(90deg, #c99535, var(--accent-gold), #e8c35a);
+}
+
+.release-card:nth-child(2)::before {
+  background: linear-gradient(90deg, #4a9ec4, var(--sky-blue), #8dcae8);
+}
+
+.release-card:nth-child(3)::before {
+  background: linear-gradient(90deg, #b85a75, var(--bloom-pink), #e094aa);
+}
+
+.release-card:nth-child(4)::before {
+  background: linear-gradient(90deg, var(--vine-dark), var(--primary-green), var(--secondary-green));
+}
+
+.release-card .track-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.track-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.15rem;
+  color: var(--text);
+  font-weight: 400;
+  margin-bottom: 4px;
+}
+
+.track-type {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.track-date {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--primary-green);
+}
+
+.track-weekday {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.track-days-away {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--earth-brown);
+  margin-top: 4px;
+  padding: 2px 8px;
+  background: rgba(139,111,71,0.08);
+  border-radius: 6px;
+  display: inline-block;
+}
+
+/* ===== CRITICAL PATH ===== */
+
+.critical-path {
+  background: var(--card-bg);
+  border-radius: 14px;
+  padding: 20px 22px;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 12px var(--card-shadow);
+  position: relative;
+  transition: box-shadow 0.4s ease, transform 0.3s ease;
+}
+
+.critical-path:hover {
+  box-shadow: 0 4px 20px var(--card-shadow), 0 0 16px var(--glow-green);
+  transform: translateY(-1px);
+}
+
+.critical-path h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.2rem;
+  color: var(--text);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(224,138,74,0.5);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(224,138,74,0);
+    transform: scale(1.15);
+  }
+}
+
+.critical-path h3 .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--sunset-orange);
+  display: inline-block;
+  animation: pulse 2.5s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.cp-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cp-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.cp-item .cp-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cp-item .cp-track {
+  grid-column: 1 / -1;
+  height: 10px;
+  background: rgba(139,111,71,0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+.cp-item .cp-fill {
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--earth-brown), var(--primary-green), var(--secondary-green));
+  position: relative;
+  transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cp-item .cp-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+.cp-item .cp-days {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--earth-brown);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.cp-item.is-bottleneck .cp-label {
+  color: var(--sunset-orange);
+  font-weight: 800;
+}
+
+.cp-item.is-bottleneck .cp-label::before {
+  content: '⚠ ';
+}
+
+.bottleneck-note {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: rgba(224,138,74,0.08);
+  border-radius: 10px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  border-left: 3px solid var(--sunset-orange);
+}
+
+.bottleneck-note strong {
+  color: var(--sunset-orange);
+  font-weight: 700;
+}
+
+/* ===== OVERALL PROGRESS ===== */
+
+.overall-progress {
+  background: var(--card-bg);
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 12px var(--card-shadow);
+  transition: box-shadow 0.4s ease, transform 0.3s ease;
+}
+
+.overall-progress:hover {
+  box-shadow: 0 4px 20px var(--card-shadow), 0 0 16px var(--glow-green);
+  transform: translateY(-1px);
+}
+
+.op-label {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1rem;
+  color: var(--text);
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.op-bar {
+  height: 14px;
+  background: rgba(139,111,71,0.1);
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+}
+
+.op-fill {
+  height: 100%;
+  border-radius: 14px;
+  background: linear-gradient(90deg, var(--earth-brown), var(--primary-green), var(--secondary-green));
+  transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+
+.op-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+.op-pct {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--primary-green);
+}
+
+/* ===== WORKSTREAMS ===== */
+
+.workstream {
+  background: var(--card-bg);
+  border-radius: 14px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 12px var(--card-shadow);
+  overflow: hidden;
+  position: relative;
+  transition: box-shadow 0.4s ease, transform 0.3s ease;
+}
+
+.workstream::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  opacity: 0.015;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='8' stroke='%232d8a4e' fill='none' stroke-width='0.3'/%3E%3C/svg%3E");
+  background-size: 40px 40px;
+}
+
+.workstream:hover {
+  box-shadow: 0 4px 20px var(--card-shadow), 0 0 16px var(--glow-green);
+  transform: translateY(-1px);
+}
+
+.ws-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  cursor: pointer;
+  user-select: none;
+  border-left: 3px solid var(--secondary-green);
+  transition: border-left-width 0.4s ease, border-color 0.3s ease, background 0.3s ease, padding-left 0.4s ease;
+  position: relative;
+}
+
+.ws-header:hover {
+  border-left-width: 6px;
+  border-color: var(--primary-green);
+  background: rgba(123,198,126,0.04);
+  padding-left: 15px;
+}
+
+.ws-header .ws-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  width: 28px;
+  text-align: center;
+}
+
+.ws-header .ws-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.05rem;
+  color: var(--text);
+  flex: 1;
+  min-width: 0;
+}
+
+.ws-header .ws-days {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--earth-brown);
+  white-space: nowrap;
+  background: rgba(139,111,71,0.08);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.ws-header .ws-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ws-header .ws-bar {
+  width: 80px;
+  height: 8px;
+  background: rgba(139,111,71,0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ws-header .ws-bar-fill {
+  height: 100%;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--earth-brown), var(--primary-green));
+  transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+
+.ws-header .ws-bar-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: shimmer 3.5s ease-in-out infinite;
+}
+
+.ws-header .ws-pct {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--primary-green);
+  min-width: 36px;
+  text-align: right;
+}
+
+.ws-header .ws-chevron {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s ease;
+  flex-shrink: 0;
+}
+
+.ws-header.open .ws-chevron {
+  transform: rotate(90deg);
+  color: var(--primary-green);
+}
+
+/* ===== WORKSTREAM BODY ===== */
+
+.ws-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ws-body.open {
+  max-height: 2000px;
+  transition: max-height 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== TASKS ===== */
+
+.task {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 18px 10px 24px;
+  border-top: 1px solid rgba(139,111,71,0.08);
+  transition: background 0.3s ease;
+}
+
+.task:hover {
+  background: rgba(123,198,126,0.03);
+}
+
+.task:last-child {
+  border-bottom: none;
+}
+
+.task-check {
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.task-check input[type="checkbox"] {
+  display: none;
+}
+
+.task-check label {
+  width: 22px;
+  height: 22px;
+  border: 2px solid rgba(139,111,71,0.25);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.3s ease, background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  font-size: 0;
+  position: relative;
+}
+
+.task-check label:hover {
+  border-color: var(--primary-green);
+  background: rgba(45,138,78,0.05);
+  transform: scale(1.1);
+  box-shadow: 0 0 8px var(--glow-green);
+}
+
+.task-check input[type="checkbox"]:checked + label {
+  background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+  border-color: var(--primary-green);
+  box-shadow: 0 0 8px var(--glow-green);
+}
+
+.task-check input[type="checkbox"]:checked + label::after {
+  content: '🌱';
+  font-size: 12px;
+  line-height: 1;
+  display: block;
+}
+
+.task-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+  transition: color 0.3s ease;
+}
+
+.task.done .task-name {
+  text-decoration: line-through;
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.task-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.task-days {
+  background: rgba(139,111,71,0.1);
+  color: var(--earth-brown);
+}
+
+.task-dates {
+  background: rgba(107,179,217,0.12);
+  color: #4a8fb5;
+}
+
+.task-dep {
+  background: rgba(212,168,67,0.12);
+  color: #b08a2e;
+}
+
+.task-dep.dep-done {
+  background: rgba(212,168,67,0.06);
+  color: var(--text-muted);
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+.task-done-date {
+  background: rgba(45,138,78,0.1);
+  color: var(--primary-green);
+}
+
+.task.on-critical .task-name::before {
+  content: '🔥';
+  margin-right: 4px;
+  font-size: 0.85em;
+}
+
+/* ===== BREAKDOWN FILL (for any breakdown bars) ===== */
+
+.breakdown-fill {
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--earth-brown), var(--primary-green), var(--secondary-green));
+  position: relative;
+  transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.breakdown-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+/* ===== MODAL ===== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(42, 42, 37, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal {
+  background: var(--card-bg);
+  border-radius: 18px;
+  padding: 28px 30px;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: 0 16px 48px rgba(42,42,37,0.2), 0 0 0 1px rgba(45,138,78,0.08);
+  transform: scale(0.95) translateY(10px);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+
+.modal-overlay.active .modal {
+  transform: scale(1) translateY(0);
+}
+
+.modal::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-green), var(--secondary-green), var(--accent-gold));
+  border-radius: 18px 18px 0 0;
+}
+
+.modal h4 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.25rem;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.modal p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.modal-btns {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.modal-btns button {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 9px 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.modal-btns .btn-cancel {
+  background: rgba(138,133,120,0.12);
+  color: var(--text-muted);
+  animation: breathe-cancel 3.5s ease-in-out infinite;
+}
+
+.modal-btns .btn-cancel:hover {
+  background: rgba(138,133,120,0.2);
+  transform: translateY(-1px) scale(1.03);
+  color: var(--text);
+}
+
+.modal-btns .btn-confirm {
+  background: linear-gradient(135deg, #c0392b, #a93226);
+  color: #fff;
+  animation: breathe-confirm 3s ease-in-out infinite;
+}
+
+.modal-btns .btn-confirm:hover {
+  transform: translateY(-2px) scale(1.04);
+  filter: brightness(1.1);
+}
+
+/* ===== FOOTER ===== */
+
+.footer {
+  text-align: center;
+  padding: 24px 16px 20px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  position: relative;
+}
+
+.footer::before {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 2px;
+  margin: 0 auto 14px;
+  background: linear-gradient(90deg, transparent, var(--secondary-green), transparent);
+  border-radius: 2px;
+}
+
+/* ===== SCROLLBAR ===== */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(244,240,232,0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(45,138,78,0.25);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(45,138,78,0.4);
+  background-clip: padding-box;
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(45,138,78,0.25) rgba(244,240,232,0.5);
+}
+
+/* ===== RESPONSIVE: 860px ===== */
+
+@media (max-width: 860px) {
+  .container {
+    padding: 18px 16px 32px;
+  }
+
+  .release-dates {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .controls {
+    gap: 12px;
+  }
+
+  .ctrl-group {
+    min-width: 120px;
+  }
+
+  .ws-header .ws-bar {
+    width: 60px;
+  }
+}
+
+/* ===== RESPONSIVE: 700px ===== */
+
+@media (max-width: 700px) {
+  .header h1 {
+    font-size: 1.7rem;
+  }
+
+  .release-dates {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .controls {
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px;
+  }
+
+  .ctrl-group {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .ws-header {
+    padding: 12px 14px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .ws-header .ws-days {
+    font-size: 0.72rem;
+  }
+
+  .task {
+    padding: 9px 14px 9px 20px;
+  }
+
+  .task-meta {
+    gap: 4px;
+  }
+
+  .cp-item {
+    gap: 6px 8px;
+  }
+}
+
+/* ===== RESPONSIVE: 440px ===== */
+
+@media (max-width: 440px) {
+  .container {
+    padding: 12px 10px 24px;
+  }
+
+  .header h1 {
+    font-size: 1.4rem;
+  }
+
+  .header .sub {
+    font-size: 0.85rem;
+  }
+
+  .release-dates {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .release-card {
+    padding: 14px 12px 12px;
+  }
+
+  .critical-path,
+  .overall-progress {
+    padding: 14px 14px;
+    border-radius: 12px;
+  }
+
+  .workstream {
+    border-radius: 12px;
+  }
+
+  .ws-header {
+    padding: 10px 12px;
+  }
+
+  .ws-header .ws-bar {
+    width: 48px;
+  }
+
+  .ws-header .ws-progress {
+    gap: 5px;
+  }
+
+  .task {
+    padding: 8px 10px 8px 14px;
+    gap: 8px;
+  }
+
+  .task-badge {
+    font-size: 0.68rem;
+    padding: 1px 6px;
+  }
+
+  .modal {
+    padding: 20px;
+    border-radius: 14px;
+  }
+
+  .controls {
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<a href="apps.html" class="back-link">&larr; garden</a>
+
+<!-- Fireflies -->
+<div class="firefly" style="top:15%;left:10%;animation-delay:0s;"></div>
+<div class="firefly" style="top:30%;right:8%;animation-delay:-3s;"></div>
+<div class="firefly" style="top:55%;left:5%;animation-delay:-5s;"></div>
+<div class="firefly" style="top:70%;right:12%;animation-delay:-2s;"></div>
+<div class="firefly" style="top:40%;left:45%;animation-delay:-7s;"></div>
+<div class="firefly" style="top:85%;left:20%;animation-delay:-4s;"></div>
+
+  <!-- Header -->
+  <div class="header">
+    <h1><span>GREEDKILLS</span> — Release Planner</h1>
+    <div class="sub">Plus One Records &middot; <strong>4-Track EP</strong> Campaign</div>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <div class="ctrl-group">
+      <label for="startDate">Campaign Start Date</label>
+      <input type="date" id="startDate" value="2026-06-23">
+    </div>
+    <div class="ctrl-group">
+      <label for="gapWeeks">Gap Between Singles</label>
+      <select id="gapWeeks">
+        <option value="3">3 weeks</option>
+        <option value="4" selected>4 weeks</option>
+        <option value="5">5 weeks</option>
+        <option value="6">6 weeks</option>
+      </select>
+    </div>
+    <button class="btn-reset" id="btnReset">Reset All Progress</button>
+  </div>
+
+  <!-- Release Date Cards -->
+  <div class="release-dates" id="releaseDates"></div>
+
+  <!-- Critical Path -->
+  <div class="critical-path" id="criticalPath"></div>
+
+  <!-- Overall Progress -->
+  <div class="overall-progress" id="overallProgress"></div>
+
+  <!-- Workstream Sections -->
+  <div id="workstreams"></div>
+
+  <!-- Footer -->
+  <div class="footer">
+    Plus One Records &middot; Built for the independent grind
+  </div>
+</div>
+
+<!-- Reset Confirmation Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h4>Reset All Progress?</h4>
+    <p>This will uncheck every task and clear all saved progress. This can't be undone.</p>
+    <div class="modal-btns">
+      <button class="btn-cancel" id="modalCancel">Cancel</button>
+      <button class="btn-confirm" id="modalConfirm">Reset Everything</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ═══════════════════════════════════════════════════════
+   TASK DATABASE — Every task needed before Screens drops
+   ═══════════════════════════════════════════════════════ */
+var TASKS = [
+  // ── VISUAL IDENTITY (can start immediately) ──
+  {id:"vi_logo",       ws:"visual",   name:"Finalize logo / wordmark",              days:2,  deps:[]},
+  {id:"vi_palette",    ws:"visual",   name:"Finalize color palette",                days:1,  deps:[]},
+  {id:"vi_template",   ws:"visual",   name:"Design cover art template system",      days:3,  deps:["vi_logo","vi_palette"]},
+  {id:"vi_art_screens",ws:"visual",   name:"Design Screens artwork",                days:3,  deps:["vi_template"]},
+  {id:"vi_art_survived",ws:"visual",  name:"Design I Survived artwork",             days:3,  deps:["vi_template"]},
+  {id:"vi_art_undesc", ws:"visual",   name:"Design Undescribable artwork",           days:3,  deps:["vi_template"]},
+  {id:"vi_art_ep",     ws:"visual",   name:"Design EP / Cabrank artwork",           days:3,  deps:["vi_template"]},
+  {id:"vi_social_tmpl",ws:"visual",   name:"Create social media templates",         days:2,  deps:["vi_logo","vi_palette"]},
+
+  // ── ONLINE PRESENCE (can start immediately) ──
+  {id:"op_website",    ws:"online",   name:"Set up artist website",                 days:3,  deps:[]},
+  {id:"op_insta",      ws:"online",   name:"Set up / update Instagram profile",     days:1,  deps:["vi_logo"]},
+  {id:"op_tiktok",     ws:"online",   name:"Set up / update TikTok profile",        days:1,  deps:["vi_logo"]},
+  {id:"op_youtube",    ws:"online",   name:"Set up / update YouTube channel + art", days:2,  deps:["vi_logo","vi_palette"]},
+  {id:"op_linktree",   ws:"online",   name:"Set up Linktree / link-in-bio",         days:1,  deps:[]},
+  {id:"op_spotify",    ws:"online",   name:"Set up Spotify for Artists",            days:1,  deps:[]},
+  {id:"op_email",      ws:"online",   name:"Create artist email address",           days:1,  deps:[]},
+
+  // ── PR KIT ──
+  {id:"pr_bio",        ws:"prkit",    name:"Write artist bio (short + long)",       days:2,  deps:[]},
+  {id:"pr_stills",     ws:"prkit",    name:"Pull press stills from video shoot",    days:1,  deps:["vd_shoot"]},
+  {id:"pr_edit_photos",ws:"prkit",    name:"Edit / select press photos + stills",   days:2,  deps:["pr_stills"]},
+  {id:"pr_epk",        ws:"prkit",    name:"Build electronic press kit (EPK)",      days:2,  deps:["pr_bio","pr_edit_photos","vi_logo","vd_verticals"]},
+  {id:"pr_press_rel",  ws:"prkit",    name:"Write Screens press release",           days:2,  deps:["pr_bio","vd_grade"]},
+  {id:"pr_pitch_tmpl", ws:"prkit",    name:"Write pitch email template",            days:1,  deps:["pr_press_rel","pr_epk"]},
+
+  // ── CONTACTS & OUTREACH ──
+  {id:"ct_blogs",      ws:"contacts", name:"Research Australian music blogs / press",days:3, deps:[]},
+  {id:"ct_playlists",  ws:"contacts", name:"Research Spotify playlist curators",    days:3,  deps:[]},
+  {id:"ct_youtube",    ws:"contacts", name:"Research YouTube channels (alt-pop)",   days:2,  deps:[]},
+  {id:"ct_venues",     ws:"contacts", name:"Research Brisbane venues / promoters",  days:2,  deps:[]},
+  {id:"ct_tiktok",     ws:"contacts", name:"Research TikTok music influencers",     days:2,  deps:[]},
+  {id:"ct_spreadsheet",ws:"contacts", name:"Compile master contact spreadsheet",    days:2,  deps:["ct_blogs","ct_playlists","ct_youtube","ct_venues","ct_tiktok"]},
+  {id:"ct_outreach",   ws:"contacts", name:"Begin outreach / relationship building",days:3,  deps:["pr_epk","ct_spreadsheet"]},
+
+  // ── VIDEO PRODUCTION — SCREENS ──
+  {id:"vd_treatment",  ws:"video",    name:"Write video treatment / concept",       days:2,  deps:[]},
+  {id:"vd_location",   ws:"video",    name:"Location scout",                        days:2,  deps:["vd_treatment"]},
+  {id:"vd_cast",       ws:"video",    name:"Organize cast / crew / props / wardrobe",days:2, deps:["vd_treatment"]},
+  {id:"vd_shoot",      ws:"video",    name:"Shoot day(s)",                          days:2,  deps:["vd_location","vd_cast"]},
+  {id:"vd_edit",       ws:"video",    name:"Edit video",                            days:5,  deps:["vd_shoot"]},
+  {id:"vd_grade",      ws:"video",    name:"Color grade + final export",            days:2,  deps:["vd_edit"]},
+  {id:"vd_verticals",  ws:"video",    name:"Cut vertical clips (15s/30s/60s)",      days:1,  deps:["vd_grade"]},
+  {id:"vd_canvas",     ws:"video",    name:"Create Spotify Canvas loop",            days:1,  deps:["vd_grade"]},
+
+  // ── PRE-RELEASE CONTENT — SCREENS ──
+  {id:"pc_teaser1",    ws:"prerelease",name:"Shoot / create teaser video 1",        days:1,  deps:[]},
+  {id:"pc_teaser2",    ws:"prerelease",name:"Shoot / create teaser video 2",        days:1,  deps:[]},
+  {id:"pc_teaser3",    ws:"prerelease",name:"Shoot / create teaser video 3 (audio)",days:1,  deps:[]},
+  {id:"pc_bts",        ws:"prerelease",name:"Behind-the-scenes photo set",          days:1,  deps:["vd_shoot"]},
+  {id:"pc_title_rev",  ws:"prerelease",name:"Design title reveal graphic",          days:1,  deps:["vi_art_screens"]},
+  {id:"pc_art_rev",    ws:"prerelease",name:"Design artwork reveal post",           days:1,  deps:["vi_art_screens"]},
+  {id:"pc_countdown",  ws:"prerelease",name:"Design countdown posts (3-day set)",   days:1,  deps:["vi_social_tmpl"]},
+  {id:"pc_outnow",     ws:"prerelease",name:"Design \u201cOut Now\u201d graphic",   days:1,  deps:["vi_art_screens"]},
+
+  // ── DISTRIBUTION (has mandatory timing) ──
+  {id:"di_ditto",      ws:"distro",   name:"Set up Ditto account",                  days:1,  deps:[]},
+  {id:"di_upload",     ws:"distro",   name:"Upload Screens to Ditto",               days:1,  deps:["vi_art_screens","di_ditto"]},
+  {id:"di_pitch",      ws:"distro",   name:"Submit Spotify editorial pitch",        days:1,  deps:["di_upload"]},
+  {id:"di_wait",       ws:"distro",   name:"\u23f3 MANDATORY 28-DAY WAIT (Spotify pitch window)",days:28,deps:["di_pitch"]},
+  {id:"di_presave",    ws:"distro",   name:"Set up pre-save links",                 days:1,  deps:["di_upload"]},
+
+  // ── RELEASE WEEK PREP ──
+  {id:"rw_schedule",   ws:"releaseweek",name:"Schedule all release day posts",      days:1,  deps:["pc_outnow","vd_verticals"]},
+  {id:"rw_stories",    ws:"releaseweek",name:"Prepare Instagram Story sequence",    days:1,  deps:["vi_social_tmpl"]},
+  {id:"rw_email",      ws:"releaseweek",name:"Queue email blast to press list",     days:1,  deps:["ct_spreadsheet","pr_epk"]},
+  {id:"rw_linkcheck",  ws:"releaseweek",name:"Final check \u2014 all streaming links live",days:1,deps:["di_wait"]}
+];
+
+var WORKSTREAMS = [
+  {id:"visual",      name:"Visual Identity",                    icon:"\ud83c\udfa8", color:"#C9A84C"},
+  {id:"online",      name:"Online Presence",                    icon:"\ud83c\udf10", color:"#5ba4cf"},
+  {id:"prkit",       name:"PR Kit",                             icon:"\ud83d\udcf0", color:"#e67e22"},
+  {id:"contacts",    name:"Contacts & Outreach",                icon:"\ud83d\udcc7", color:"#2ecc71"},
+  {id:"video",       name:"Video Production \u2014 Screens",    icon:"\ud83c\udfac", color:"#e74c3c"},
+  {id:"prerelease",  name:"Pre-Release Content \u2014 Screens", icon:"\ud83d\udcf1", color:"#9b59b6"},
+  {id:"distro",      name:"Distribution",                       icon:"\ud83d\udce6", color:"#ff6b6b"},
+  {id:"releaseweek", name:"Release Week Prep",                  icon:"\ud83d\ude80", color:"#ccc"}
+];
+
+var RELEASE_ITEMS = [
+  {name:"Screens",       type:"Single 1",   color:"#C9A84C"},
+  {name:"I Survived",    type:"Single 2",   color:"#5ba4cf"},
+  {name:"Undescribable", type:"Single 3",   color:"#9b59b6"},
+  {name:"Full EP",       type:"EP Release",  color:"#e74c3c"}
+];
+
+/* ═══════════════════════════════════════════════════════
+   STATE MANAGEMENT (localStorage)
+   ═══════════════════════════════════════════════════════ */
+var LS_KEY = "gk_planner_state";
+
+function defaultState(){
+  return {startDate:"2026-06-23", gapWeeks:4, completed:{}, collapsed:{}};
+}
+
+function loadState(){
+  try {
+    var raw = localStorage.getItem(LS_KEY);
+    if(raw){
+      var p = JSON.parse(raw);
+      var d = defaultState();
+      for(var k in d){ if(!(k in p)) p[k] = d[k]; }
+      return p;
+    }
+  } catch(e){}
+  return defaultState();
+}
+
+function saveState(){
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch(e){}
+}
+
+var state = loadState();
+
+/* ═══════════════════════════════════════════════════════
+   DATE UTILITIES
+   ═══════════════════════════════════════════════════════ */
+var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+
+function parseDate(s){
+  var p = s.split("-");
+  return new Date(parseInt(p[0]), parseInt(p[1]) - 1, parseInt(p[2]));
+}
+
+function addDays(d, n){
+  var r = new Date(d.getTime());
+  r.setDate(r.getDate() + n);
+  return r;
+}
+
+function fmtDate(d){ return d.getDate() + " " + MONTHS[d.getMonth()] + " " + d.getFullYear(); }
+function fmtShort(d){ return d.getDate() + " " + MONTHS[d.getMonth()]; }
+function fmtWeekday(d){ return DAYS[d.getDay()]; }
+
+function fmtISO(d){
+  return d.getFullYear() + "-" +
+    String(d.getMonth()+1).padStart(2,"0") + "-" +
+    String(d.getDate()).padStart(2,"0");
+}
+
+function todayStr(){ return fmtISO(new Date()); }
+
+function daysBetween(a, b){
+  return Math.round((b.getTime() - a.getTime()) / 86400000);
+}
+
+/* ═══════════════════════════════════════════════════════
+   TASK LOOKUP
+   ═══════════════════════════════════════════════════════ */
+var taskById = {};
+TASKS.forEach(function(t){ taskById[t.id] = t; });
+
+var wsById = {};
+WORKSTREAMS.forEach(function(ws){ wsById[ws.id] = ws; });
+
+/* ═══════════════════════════════════════════════════════
+   TOPOLOGICAL SORT (Kahn's algorithm variant)
+   ═══════════════════════════════════════════════════════ */
+function topoSort(){
+  var visited = {};
+  var order = [];
+  function visit(id){
+    if(visited[id]) return;
+    visited[id] = true;
+    var t = taskById[id];
+    if(!t) return;
+    for(var i = 0; i < t.deps.length; i++){ visit(t.deps[i]); }
+    order.push(id);
+  }
+  for(var i = 0; i < TASKS.length; i++){ visit(TASKS[i].id); }
+  return order;
+}
+
+/* ═══════════════════════════════════════════════════════
+   SCHEDULE CALCULATOR — The core scheduling engine
+   
+   Uses forward-pass scheduling:
+   - Each task starts as early as possible
+   - Start = max(campaign start, latest end among deps)
+   - Completed tasks take 0 days (instant) for scheduling
+   ═══════════════════════════════════════════════════════ */
+function calcSchedule(){
+  var startD = parseDate(state.startDate);
+  var order = topoSort();
+  var sched = {};
+
+  for(var oi = 0; oi < order.length; oi++){
+    var id = order[oi];
+    var t = taskById[id];
+    var isCompleted = !!state.completed[id];
+    var earliest = startD.getTime();
+
+    // Task start = max(campaign start, max(dep end dates))
+    for(var di = 0; di < t.deps.length; di++){
+      var ds = sched[t.deps[di]];
+      if(ds && ds.end.getTime() > earliest){
+        earliest = ds.end.getTime();
+      }
+    }
+
+    var start = new Date(earliest);
+    var end;
+
+    if(isCompleted){
+      // Completed: zero duration — downstream tasks can start immediately
+      end = new Date(start.getTime());
+    } else {
+      end = addDays(start, t.days);
+    }
+
+    sched[id] = {start: start, end: end, task: t, completed: isCompleted};
+  }
+
+  return sched;
+}
+
+/* ═══════════════════════════════════════════════════════
+   RELEASE DATE CALCULATION
+   
+   Screens release = latest task end date across ALL tasks
+   Subsequent singles = previous release + gap
+   ═══════════════════════════════════════════════════════ */
+function calcReleaseDates(sched){
+  var startD = parseDate(state.startDate);
+  var maxEnd = startD.getTime();
+
+  for(var id in sched){
+    var t = sched[id].end.getTime();
+    if(t > maxEnd) maxEnd = t;
+  }
+
+  var gap = state.gapWeeks * 7;
+  var d1 = new Date(maxEnd);
+  var d2 = addDays(d1, gap);
+  var d3 = addDays(d2, gap);
+  var d4 = addDays(d3, gap);
+  return [d1, d2, d3, d4];
+}
+
+/* ═══════════════════════════════════════════════════════
+   CRITICAL PATH ANALYSIS
+   
+   1. Find latest-ending task (determines release date)
+   2. Trace backwards through deps choosing the latest dep each time
+   3. This gives us the critical chain — the sequence that MUST be
+      shortened to move the release date earlier
+   ═══════════════════════════════════════════════════════ */
+function calcWorkstreamEnds(sched){
+  var wsEnds = {};
+  var startD = parseDate(state.startDate);
+  WORKSTREAMS.forEach(function(ws){ wsEnds[ws.id] = startD; });
+  for(var id in sched){
+    var s = sched[id];
+    if(s.end.getTime() > wsEnds[s.task.ws].getTime()){
+      wsEnds[s.task.ws] = s.end;
+    }
+  }
+  return wsEnds;
+}
+
+function findCriticalPath(sched){
+  var startD = parseDate(state.startDate);
+  var maxEnd = startD.getTime();
+  var maxId = null;
+
+  for(var id in sched){
+    if(sched[id].end.getTime() >= maxEnd){
+      maxEnd = sched[id].end.getTime();
+      maxId = id;
+    }
+  }
+
+  var chain = {};
+  function trace(id){
+    chain[id] = true;
+    var s = sched[id];
+    if(!s) return;
+    var latestDep = null;
+    var latestEnd = 0;
+    for(var i = 0; i < s.task.deps.length; i++){
+      var depId = s.task.deps[i];
+      var ds = sched[depId];
+      if(ds && ds.end.getTime() >= latestEnd){
+        latestEnd = ds.end.getTime();
+        latestDep = depId;
+      }
+    }
+    if(latestDep) trace(latestDep);
+  }
+
+  if(maxId) trace(maxId);
+  return chain;
+}
+
+/* ═══════════════════════════════════════════════════════
+   HTML ESCAPING
+   ═══════════════════════════════════════════════════════ */
+function esc(s){
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+/* ═══════════════════════════════════════════════════════
+   RENDER — Rebuilds entire UI from state
+   ═══════════════════════════════════════════════════════ */
+function render(){
+  var sched = calcSchedule();
+  var dates = calcReleaseDates(sched);
+  var wsEnds = calcWorkstreamEnds(sched);
+  var critPath = findCriticalPath(sched);
+  var startD = parseDate(state.startDate);
+  var today = new Date(); today.setHours(0,0,0,0);
+
+  // Sync controls
+  document.getElementById("startDate").value = state.startDate;
+  document.getElementById("gapWeeks").value = String(state.gapWeeks);
+
+  // ── Find bottleneck workstream ──
+  var bottleneckWs = null;
+  var bottleneckEnd = startD.getTime();
+  WORKSTREAMS.forEach(function(ws){
+    var t = wsEnds[ws.id].getTime();
+    if(t > bottleneckEnd){ bottleneckEnd = t; bottleneckWs = ws.id; }
+  });
+
+  // ══════════════════════════════
+  // RELEASE DATE CARDS
+  // ══════════════════════════════
+  var rdHTML = "";
+  for(var ri = 0; ri < dates.length; ri++){
+    var d = dates[ri];
+    var r = RELEASE_ITEMS[ri];
+    var daysAway = daysBetween(today, d);
+    var awayText = daysAway > 0 ? daysAway + " days from today" :
+                   daysAway === 0 ? "TODAY!" : Math.abs(daysAway) + " days ago";
+
+    rdHTML += '<div class="release-card">' +
+      '<div class="track-name" style="color:' + r.color + '">' + esc(r.name) + '</div>' +
+      '<div class="track-type">' + esc(r.type) + '</div>' +
+      '<div class="track-date" style="color:' + r.color + '">' + fmtDate(d) + '</div>' +
+      '<div class="track-weekday">' + fmtWeekday(d) + '</div>' +
+      '<div class="track-days-away">' + awayText + '</div>' +
+    '</div>';
+  }
+  document.getElementById("releaseDates").innerHTML = rdHTML;
+
+  // ══════════════════════════════
+  // CRITICAL PATH VISUALIZATION
+  // ══════════════════════════════
+  var totalDays = daysBetween(startD, dates[0]);
+  if(totalDays < 1) totalDays = 1;
+
+  var cpHTML = '<h3><span class="dot"></span> Critical Path to Screens Release</h3>';
+  cpHTML += '<div class="cp-bar-wrap">';
+
+  WORKSTREAMS.forEach(function(ws){
+    var wsDays = daysBetween(startD, wsEnds[ws.id]);
+    var pct = Math.min(100, Math.max(2, (wsDays / totalDays) * 100));
+    var isBn = (ws.id === bottleneckWs);
+    var col = ws.color || "#C9A84C";
+
+    cpHTML += '<div class="cp-item' + (isBn ? ' is-bottleneck' : '') + '">' +
+      '<span class="cp-label">' + ws.icon + ' ' + ws.name.split("\u2014")[0].trim() + '</span>' +
+      '<span class="cp-track"><span class="cp-fill" style="width:' + pct + '%;background:' + col + ';' +
+        (isBn ? 'box-shadow:0 0 10px ' + col : 'opacity:.55') + '"></span></span>' +
+      '<span class="cp-days" style="' + (isBn ? 'color:' + col + ';font-weight:700' : '') + '">' + wsDays + 'd</span>' +
+    '</div>';
+  });
+
+  cpHTML += '</div>';
+
+  // Bottleneck note
+  if(bottleneckWs){
+    var bnWs = wsById[bottleneckWs];
+    // Find the critical path chain as readable text
+    var critTasks = [];
+    for(var cid in critPath){
+      if(critPath[cid] && taskById[cid] && !sched[cid].completed){
+        critTasks.push(taskById[cid].name);
+      }
+    }
+    cpHTML += '<div class="bottleneck-note">' +
+      '\u26a0 <strong>Bottleneck: ' + esc(bnWs.name) + '</strong> \u2014 ' +
+      'this workstream determines your earliest release date.<br>' +
+      'Total campaign duration: <strong>' + totalDays + ' days</strong> from start.' +
+      (critTasks.length > 0 ? '<br>Critical chain: ' + critTasks.reverse().map(function(n){ return '<strong>' + esc(n) + '</strong>'; }).join(' \u2192 ') : '') +
+    '</div>';
+  }
+  document.getElementById("criticalPath").innerHTML = cpHTML;
+
+  // ══════════════════════════════
+  // OVERALL PROGRESS BAR
+  // ══════════════════════════════
+  var totalTasks = TASKS.length;
+  var doneTasks = 0;
+  TASKS.forEach(function(t){ if(state.completed[t.id]) doneTasks++; });
+  var pctDone = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+
+  document.getElementById("overallProgress").innerHTML =
+    '<span class="op-label">Overall</span>' +
+    '<span class="op-bar"><span class="op-fill" style="width:' + pctDone + '%"></span></span>' +
+    '<span class="op-pct">' + doneTasks + ' / ' + totalTasks + '</span>';
+
+  // ══════════════════════════════
+  // WORKSTREAM SECTIONS
+  // ══════════════════════════════
+  var wsHTML = "";
+
+  WORKSTREAMS.forEach(function(ws){
+    var wsTasks = TASKS.filter(function(t){ return t.ws === ws.id; });
+    var wsDone = 0;
+    wsTasks.forEach(function(t){ if(state.completed[t.id]) wsDone++; });
+    var wsPct = wsTasks.length ? Math.round((wsDone / wsTasks.length) * 100) : 0;
+    var isOpen = !state.collapsed[ws.id];
+    var wsDays = daysBetween(startD, wsEnds[ws.id]);
+
+    // Build tasks HTML
+    var tasksHTML = "";
+    wsTasks.forEach(function(t){
+      var s = sched[t.id];
+      var done = !!state.completed[t.id];
+      var onCrit = !!critPath[t.id];
+
+      // Dependency badges
+      var depBadges = "";
+      for(var di = 0; di < t.deps.length; di++){
+        var depId = t.deps[di];
+        var dt = taskById[depId];
+        var depDone = !!state.completed[depId];
+        if(dt){
+          var shortName = dt.name.length > 24 ? dt.name.substring(0, 24) + "\u2026" : dt.name;
+          depBadges += '<span class="task-badge task-dep' + (depDone ? ' dep-done' : '') + '">' + esc(shortName) + '</span>';
+        }
+      }
+
+      var dateStr = "";
+      if(s && !done){
+        dateStr = '<span class="task-badge task-dates">' + fmtShort(s.start) + ' \u2192 ' + fmtShort(s.end) + '</span>';
+      }
+
+      var doneStr = "";
+      if(done){
+        doneStr = '<span class="task-badge task-done-date">\u2713 done ' + state.completed[t.id] + '</span>';
+      }
+
+      tasksHTML += '<div class="task' + (done ? ' done' : '') + (onCrit && !done ? ' on-critical' : '') + '">' +
+        '<div class="task-check">' +
+          '<input type="checkbox" id="chk_' + t.id + '" ' + (done ? 'checked' : '') + ' data-taskid="' + t.id + '">' +
+          '<label for="chk_' + t.id + '"></label>' +
+        '</div>' +
+        '<div class="task-info">' +
+          '<div class="task-name">' + esc(t.name) + '</div>' +
+          '<div class="task-meta">' +
+            '<span class="task-badge task-days">' + t.days + 'd</span>' +
+            dateStr + doneStr + depBadges +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    });
+
+    wsHTML += '<div class="workstream">' +
+      '<div class="ws-header' + (isOpen ? ' open' : '') + '" data-wsid="' + ws.id + '">' +
+        '<span class="ws-icon">' + ws.icon + '</span>' +
+        '<span class="ws-title">' + esc(ws.name) + '</span>' +
+        '<span class="ws-days">' + wsDays + 'd</span>' +
+        '<div class="ws-progress">' +
+          '<span class="ws-bar"><span class="ws-bar-fill" style="width:' + wsPct + '%;' +
+            (wsPct === 100 ? 'background:var(--green)' : '') + '"></span></span>' +
+          '<span class="ws-pct">' + wsDone + '/' + wsTasks.length + '</span>' +
+        '</div>' +
+        '<span class="ws-chevron">\u25bc</span>' +
+      '</div>' +
+      '<div class="ws-body' + (isOpen ? ' open' : '') + '">' + tasksHTML + '</div>' +
+    '</div>';
+  });
+
+  document.getElementById("workstreams").innerHTML = wsHTML;
+
+  // ── Bind interactive events ──
+  bindEvents();
+}
+
+/* ═══════════════════════════════════════════════════════
+   EVENT BINDING
+   ═══════════════════════════════════════════════════════ */
+function bindEvents(){
+  // Task checkboxes
+  var boxes = document.querySelectorAll('input[data-taskid]');
+  for(var i = 0; i < boxes.length; i++){
+    boxes[i].addEventListener("change", onTaskToggle);
+  }
+
+  // Workstream headers (collapse/expand)
+  var headers = document.querySelectorAll(".ws-header");
+  for(var j = 0; j < headers.length; j++){
+    headers[j].addEventListener("click", onWSToggle);
+  }
+}
+
+function onTaskToggle(){
+  var id = this.getAttribute("data-taskid");
+  if(this.checked){
+    state.completed[id] = todayStr();
+  } else {
+    delete state.completed[id];
+  }
+  saveState();
+  render();
+}
+
+function onWSToggle(e){
+  // Don't toggle when clicking the checkbox inside
+  if(e.target.tagName === "INPUT" || e.target.tagName === "LABEL") return;
+  var wsId = this.getAttribute("data-wsid");
+  state.collapsed[wsId] = !state.collapsed[wsId];
+  saveState();
+  render();
+}
+
+/* ═══════════════════════════════════════════════════════
+   CONTROL EVENTS
+   ═══════════════════════════════════════════════════════ */
+document.getElementById("startDate").addEventListener("change", function(){
+  state.startDate = this.value;
+  saveState();
+  render();
+});
+
+document.getElementById("gapWeeks").addEventListener("change", function(){
+  state.gapWeeks = parseInt(this.value, 10);
+  saveState();
+  render();
+});
+
+// Reset button — opens custom modal instead of window.confirm
+document.getElementById("btnReset").addEventListener("click", function(){
+  document.getElementById("modalOverlay").classList.add("active");
+});
+
+document.getElementById("modalCancel").addEventListener("click", function(){
+  document.getElementById("modalOverlay").classList.remove("active");
+});
+
+document.getElementById("modalConfirm").addEventListener("click", function(){
+  state.completed = {};
+  state.collapsed = {};
+  saveState();
+  document.getElementById("modalOverlay").classList.remove("active");
+  render();
+});
+
+// Close modal on overlay click
+document.getElementById("modalOverlay").addEventListener("click", function(e){
+  if(e.target === this) this.classList.remove("active");
+});
+
+/* ═══════════════════════════════════════════════════════
+   INITIAL RENDER
+   ═══════════════════════════════════════════════════════ */
+render();
+
+})();
+</script>
+</body>
+</html>

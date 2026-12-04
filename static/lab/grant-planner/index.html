@@ -1,0 +1,2462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grant Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #08080a;
+            --elevated: #111113;
+            --card: #16161a;
+            --accent: #c8ff00;
+            --text-primary: #ececf0;
+            --text-secondary: #a0a0ab;
+            --text-tertiary: #6b6b78;
+            --text-quaternary: #44444f;
+            --border: #26262c;
+            --radius: 2px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3 {
+            font-family: 'DM Serif Display', serif;
+            font-weight: 400;
+        }
+
+        .header {
+            background: var(--elevated);
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .progress-container {
+            max-width: 1200px;
+            margin: 2rem auto 0;
+            padding: 0 2rem;
+        }
+
+        .progress-bar {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-step {
+            flex: 1;
+            height: 4px;
+            background: var(--card);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .progress-step.active {
+            background: var(--accent);
+        }
+
+        .progress-step.visited {
+            background: var(--text-quaternary);
+        }
+
+        .progress-step:hover::after {
+            content: attr(data-label);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--elevated);
+            border: 1px solid var(--border);
+            padding: 0.25rem 0.5rem;
+            font-size: 0.75rem;
+            font-family: 'JetBrains Mono', monospace;
+            white-space: nowrap;
+            margin-bottom: 0.5rem;
+            border-radius: var(--radius);
+        }
+
+        .progress-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            color: var(--text-tertiary);
+            text-align: center;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            min-height: calc(100vh - 300px);
+        }
+
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .step-prompt {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 1.125rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        textarea,
+        select {
+            width: 100%;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--text-primary);
+            padding: 0.75rem 1rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(200, 255, 0, 0.1);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .word-counter {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+            text-align: right;
+            margin-top: 0.25rem;
+        }
+
+        .word-counter.warning {
+            color: #ff6b6b;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        input[type="radio"] {
+            width: auto;
+            accent-color: var(--accent);
+        }
+
+        input[type="checkbox"] {
+            width: auto;
+            accent-color: var(--accent);
+        }
+
+        .btn {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--text-primary);
+            padding: 0.625rem 1.25rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            background: var(--elevated);
+            border-color: var(--text-quaternary);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--bg);
+        }
+
+        .btn-primary:hover {
+            background: #b3e600;
+            border-color: #b3e600;
+        }
+
+        .btn-small {
+            padding: 0.375rem 0.75rem;
+            font-size: 0.75rem;
+        }
+
+        .btn-danger {
+            background: #ff6b6b;
+            border-color: #ff6b6b;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #ff5252;
+            border-color: #ff5252;
+        }
+
+        .navigation {
+            background: var(--elevated);
+            border-top: 1px solid var(--border);
+            padding: 1.5rem 2rem;
+            position: sticky;
+            bottom: 0;
+        }
+
+        .nav-content {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .nav-left,
+        .nav-right {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .dynamic-list {
+            margin-top: 1.5rem;
+        }
+
+        .list-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .list-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .list-item-number {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .btn-remove {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-tertiary);
+            padding: 0.25rem 0.5rem;
+            font-size: 0.75rem;
+        }
+
+        .btn-remove:hover {
+            border-color: #ff6b6b;
+            color: #ff6b6b;
+        }
+
+        .phase-group {
+            margin-bottom: 2rem;
+        }
+
+        .phase-header {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.25rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .timeline-viz {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+        }
+
+        .timeline-bar {
+            height: 30px;
+            background: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding: 0.5rem;
+            font-size: 0.75rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--bg);
+            display: flex;
+            align-items: center;
+        }
+
+        .qld-highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .summary-panel {
+            background: var(--elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .summary-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .summary-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .warning-box {
+            background: rgba(255, 107, 107, 0.1);
+            border: 1px solid #ff6b6b;
+            border-radius: var(--radius);
+            padding: 1rem;
+            margin-top: 1rem;
+            color: #ff6b6b;
+            font-size: 0.875rem;
+        }
+
+        .checklist {
+            margin-top: 1.5rem;
+        }
+
+        .checklist-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            margin-top: 0.25rem;
+            flex-shrink: 0;
+        }
+
+        .checklist-content {
+            flex: 1;
+        }
+
+        .checklist-label {
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .checklist-notes {
+            margin-top: 0.5rem;
+        }
+
+        .risk-matrix {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+        }
+
+        .matrix-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: auto 1fr 1fr 1fr;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .matrix-cell {
+            aspect-ratio: 1;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem;
+        }
+
+        .matrix-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-tertiary);
+        }
+
+        .matrix-cell.risk-low {
+            background: rgba(200, 255, 0, 0.1);
+            border-color: rgba(200, 255, 0, 0.3);
+        }
+
+        .matrix-cell.risk-medium {
+            background: rgba(255, 193, 7, 0.1);
+            border-color: rgba(255, 193, 7, 0.3);
+        }
+
+        .matrix-cell.risk-high {
+            background: rgba(255, 107, 107, 0.1);
+            border-color: rgba(255, 107, 107, 0.3);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.5rem;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .modal-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+        }
+
+        .export-text {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+
+        .budget-table {
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+
+        .budget-table th,
+        .budget-table td {
+            padding: 0.5rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.875rem;
+        }
+
+        .budget-table th {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+        }
+
+        .budget-total {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .input-with-prefix {
+            position: relative;
+        }
+
+        .input-prefix {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-tertiary);
+            pointer-events: none;
+        }
+
+        .input-with-prefix input {
+            padding-left: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2,
+            .grid-3,
+            .grid-4 {
+                grid-template-columns: 1fr;
+            }
+
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-content {
+                flex-direction: column;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .step-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media print {
+            .header,
+            .navigation,
+            .progress-container,
+            .btn {
+                display: none;
+            }
+
+            body {
+                background: white;
+                color: black;
+            }
+
+            .step {
+                display: block !important;
+                page-break-after: always;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <h1>Grant Planner</h1>
+            <div class="header-actions">
+                <button class="btn btn-small" id="saveDraft">Save Draft</button>
+                <button class="btn btn-small btn-danger" id="resetAll">Reset All</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+        <div class="progress-label" id="progressLabel">Step 1 of 9: Project Overview</div>
+    </div>
+
+    <div class="container" id="stepsContainer"></div>
+
+    <div class="navigation">
+        <div class="nav-content">
+            <div class="nav-left">
+                <button class="btn" id="backBtn">← Back</button>
+            </div>
+            <div class="nav-right">
+                <button class="btn" id="skipBtn">Skip</button>
+                <button class="btn btn-primary" id="nextBtn">Next →</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="exportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Grant Planning Document</h2>
+                <button class="btn btn-small" onclick="closeExportModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="export-text" id="exportText"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeExportModal()">Close</button>
+                <button class="btn btn-primary" onclick="copyToClipboard()">Copy to Clipboard</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data structure
+        let grantData = {
+            currentStep: 1,
+            visitedSteps: [1],
+            step1: {
+                projectTitle: '',
+                oneLiner: '',
+                description: '',
+                pillars: [
+                    { name: '', activities: '', outcome: '' },
+                    { name: '', activities: '', outcome: '' },
+                    { name: '', activities: '', outcome: '' }
+                ],
+                applicantType: 'Individual',
+                fundingBody: 'Queensland Arts Project Fund',
+                requestedAmount: '',
+                totalCost: '',
+                startDate: '',
+                endDate: ''
+            },
+            step2: {
+                outcomes: [
+                    { description: '', measure: '', target: '', evidence: '' },
+                    { description: '', measure: '', target: '', evidence: '' },
+                    { description: '', measure: '', target: '', evidence: '' }
+                ]
+            },
+            step3: {
+                phases: [
+                    { name: 'Creation & Pre-Production', activities: [] },
+                    { name: 'Production & Recording', activities: [] },
+                    { name: 'Post-Production & Visual', activities: [] },
+                    { name: 'Release & Marketing', activities: [] },
+                    { name: 'Live Presentation', activities: [] },
+                    { name: 'Evaluation', activities: [] }
+                ]
+            },
+            step4: {
+                deliverables: [
+                    { title: 'EP Recording', description: '', format: 'Recording', quantity: 1, dueDate: '', outputs: '' },
+                    { title: 'Music Video', description: '', format: 'Video', quantity: 1, dueDate: '', outputs: '' },
+                    { title: 'Live Shows', description: '', format: 'Live Event', quantity: 1, dueDate: '', outputs: '' },
+                    { title: 'Press/Marketing Assets', description: '', format: 'Digital Content', quantity: 1, dueDate: '', outputs: '' }
+                ]
+            },
+            step5: {
+                phases: []
+            },
+            step6: {
+                people: []
+            },
+            step7: {
+                categories: [
+                    { name: 'Recording & Production', items: [] },
+                    { name: 'Visual Production', items: [] },
+                    { name: 'Release & Marketing', items: [] },
+                    { name: 'Tour & Live', items: [] },
+                    { name: 'People & Fees', items: [] },
+                    { name: 'Equipment & Hire', items: [] },
+                    { name: 'Administration & Insurance', items: [] },
+                    { name: 'Contingency', items: [] }
+                ],
+                income: []
+            },
+            step8: {
+                items: [
+                    { label: 'Applicant CV/bio (max 5 pages)', checked: false, notes: '' },
+                    { label: '3 work examples (links or files)', checked: false, notes: '' },
+                    { label: 'Key collaborator CVs/bios', checked: false, notes: '' },
+                    { label: 'Producer/collaborator confirmation letter', checked: false, notes: '' },
+                    { label: 'Partner/venue letters of support', checked: false, notes: '' },
+                    { label: 'Production quotes', checked: false, notes: '' },
+                    { label: 'Venue quotes/correspondence', checked: false, notes: '' },
+                    { label: 'Marketing & audience development plan', checked: false, notes: '' },
+                    { label: 'Evaluation plan', checked: false, notes: '' },
+                    { label: 'Detailed project timeline', checked: false, notes: '' },
+                    { label: 'Budget with calculation notes', checked: false, notes: '' },
+                    { label: 'Insurance evidence', checked: false, notes: '' },
+                    { label: 'IP/copyright permissions (if applicable)', checked: false, notes: '' },
+                    { label: 'Community consultation letters (if applicable)', checked: false, notes: '' }
+                ]
+            },
+            step9: {
+                risks: [
+                    { description: 'Key collaborator becomes unavailable', likelihood: 'Medium', impact: 'High', mitigation: '', contingency: '' },
+                    { description: 'Budget overrun / cost inflation', likelihood: 'Medium', impact: 'Medium', mitigation: '', contingency: '' },
+                    { description: 'Low ticket sales', likelihood: 'Medium', impact: 'Medium', mitigation: '', contingency: '' },
+                    { description: 'Production delays', likelihood: 'Medium', impact: 'Medium', mitigation: '', contingency: '' },
+                    { description: 'Venue cancellation', likelihood: 'Low', impact: 'High', mitigation: '', contingency: '' },
+                    { description: 'Reduced funding awarded', likelihood: 'Medium', impact: 'High', mitigation: '', contingency: '' }
+                ]
+            }
+        };
+
+        const stepLabels = [
+            'Project Overview',
+            'Outcomes',
+            'Activities',
+            'Deliverables',
+            'Timeline',
+            'People',
+            'Costs',
+            'Evidence',
+            'Risks'
+        ];
+
+        let saveTimeout = null;
+
+        // Initialize
+        function init() {
+            loadFromStorage();
+            renderProgressBar();
+            renderAllSteps();
+            showStep(grantData.currentStep);
+            updateNavigation();
+        }
+
+        // Storage functions
+        function saveToStorage() {
+            localStorage.setItem('grantPlannerData', JSON.stringify(grantData));
+        }
+
+        function loadFromStorage() {
+            const stored = localStorage.getItem('grantPlannerData');
+            if (stored) {
+                try {
+                    grantData = JSON.parse(stored);
+                } catch (e) {
+                    console.error('Error loading data:', e);
+                }
+            }
+        }
+
+        function autoSave() {
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(() => {
+                saveToStorage();
+            }, 1000);
+        }
+
+        // Progress bar
+        function renderProgressBar() {
+            const progressBar = document.getElementById('progressBar');
+            progressBar.innerHTML = '';
+            
+            for (let i = 1; i <= 9; i++) {
+                const step = document.createElement('div');
+                step.className = 'progress-step';
+                step.dataset.label = stepLabels[i - 1];
+                
+                if (i === grantData.currentStep) {
+                    step.classList.add('active');
+                } else if (grantData.visitedSteps.includes(i)) {
+                    step.classList.add('visited');
+                }
+                
+                step.addEventListener('click', () => {
+                    if (grantData.visitedSteps.includes(i)) {
+                        grantData.currentStep = i;
+                        showStep(i);
+                        renderProgressBar();
+                        updateProgressLabel();
+                        updateNavigation();
+                    }
+                });
+                
+                progressBar.appendChild(step);
+            }
+        }
+
+        function updateProgressLabel() {
+            const label = document.getElementById('progressLabel');
+            label.textContent = `Step ${grantData.currentStep} of 9: ${stepLabels[grantData.currentStep - 1]}`;
+        }
+
+        // Navigation
+        function updateNavigation() {
+            const backBtn = document.getElementById('backBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const skipBtn = document.getElementById('skipBtn');
+            
+            backBtn.disabled = grantData.currentStep === 1;
+            backBtn.style.opacity = grantData.currentStep === 1 ? '0.5' : '1';
+            
+            if (grantData.currentStep === 9) {
+                nextBtn.textContent = 'Export Document';
+                skipBtn.style.display = 'none';
+            } else {
+                nextBtn.textContent = 'Next →';
+                skipBtn.style.display = 'block';
+            }
+        }
+
+        function showStep(stepNum) {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            const stepEl = document.getElementById(`step${stepNum}`);
+            if (stepEl) {
+                stepEl.classList.add('active');
+            }
+        }
+
+        function nextStep() {
+            if (grantData.currentStep === 9) {
+                exportDocument();
+                return;
+            }
+            
+            grantData.currentStep++;
+            if (!grantData.visitedSteps.includes(grantData.currentStep)) {
+                grantData.visitedSteps.push(grantData.currentStep);
+            }
+            showStep(grantData.currentStep);
+            renderProgressBar();
+            updateProgressLabel();
+            updateNavigation();
+            autoSave();
+            window.scrollTo(0, 0);
+        }
+
+        function prevStep() {
+            if (grantData.currentStep > 1) {
+                grantData.currentStep--;
+                showStep(grantData.currentStep);
+                renderProgressBar();
+                updateProgressLabel();
+                updateNavigation();
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function skipStep() {
+            nextStep();
+        }
+
+        // Word counter
+        function countWords(text) {
+            return text.trim().split(/\s+/).filter(w => w.length > 0).length;
+        }
+
+        function createWordCounter(textarea, maxWords) {
+            const counter = document.createElement('div');
+            counter.className = 'word-counter';
+            
+            function update() {
+                const count = countWords(textarea.value);
+                counter.textContent = `${count} / ${maxWords} words`;
+                counter.classList.toggle('warning', count > maxWords);
+            }
+            
+            textarea.addEventListener('input', update);
+            update();
+            
+            return counter;
+        }
+
+        // Render steps
+        function renderAllSteps() {
+            const container = document.getElementById('stepsContainer');
+            container.innerHTML = '';
+            
+            container.appendChild(renderStep1());
+            container.appendChild(renderStep2());
+            container.appendChild(renderStep3());
+            container.appendChild(renderStep4());
+            container.appendChild(renderStep5());
+            container.appendChild(renderStep6());
+            container.appendChild(renderStep7());
+            container.appendChild(renderStep8());
+            container.appendChild(renderStep9());
+        }
+
+        function renderStep1() {
+            const step = document.createElement('div');
+            step.id = 'step1';
+            step.className = 'step';
+            
+            step.innerHTML = `
+                <h2 class="step-title">Project Overview</h2>
+                <p class="step-prompt">Tell us about your project. Be clear, specific, and compelling.</p>
+                
+                <div class="form-group">
+                    <label>Project Title</label>
+                    <input type="text" id="projectTitle" value="${grantData.step1.projectTitle}">
+                </div>
+                
+                <div class="form-group">
+                    <label>One-Line Summary</label>
+                    <input type="text" id="oneLiner" value="${grantData.step1.oneLiner}" placeholder="Describe the project in one sentence. e.g., 'Creation, recording, release and presentation of a new four-track EP...'">
+                    <div id="oneLinerCounter"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Project Description</label>
+                    <textarea id="description" placeholder="What is the artistic project? What will be created? Why does it matter?">${grantData.step1.description}</textarea>
+                    <div id="descriptionCounter"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Project Pillars</label>
+                    <p class="step-prompt" style="font-size: 0.875rem; margin-top: -0.5rem; margin-bottom: 1rem;">What are the 3-5 core pillars of your project? Each pillar represents a major area of activity. Everything in your grant should fit under one of these.</p>
+                    <div class="dynamic-list" id="pillarsList"></div>
+                    <button class="btn btn-small" onclick="addPillar()" type="button">+ Add Pillar</button>
+                </div>
+                
+                <div class="form-group">
+                    <label>Applicant Type</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="applicantType" value="Individual" ${grantData.step1.applicantType === 'Individual' ? 'checked' : ''}>
+                            <span>Individual</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="applicantType" value="Organisation" ${grantData.step1.applicantType === 'Organisation' ? 'checked' : ''}>
+                            <span>Organisation</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Funding Body</label>
+                    <input type="text" id="fundingBody" value="${grantData.step1.fundingBody}">
+                </div>
+                
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Requested Amount</label>
+                        <div class="input-with-prefix">
+                            <span class="input-prefix">$</span>
+                            <input type="number" id="requestedAmount" value="${grantData.step1.requestedAmount}">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Total Project Cost</label>
+                        <div class="input-with-prefix">
+                            <span class="input-prefix">$</span>
+                            <input type="number" id="totalCost" value="${grantData.step1.totalCost}">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Project Start Date</label>
+                        <input type="date" id="startDate" value="${grantData.step1.startDate}">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Project End Date</label>
+                        <input type="date" id="endDate" value="${grantData.step1.endDate}">
+                    </div>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                const oneLiner = document.getElementById('oneLiner');
+                const description = document.getElementById('description');
+                const oneLinerCounter = document.getElementById('oneLinerCounter');
+                const descriptionCounter = document.getElementById('descriptionCounter');
+                
+                oneLinerCounter.appendChild(createWordCounter(oneLiner, 50));
+                descriptionCounter.appendChild(createWordCounter(description, 600));
+                
+                document.getElementById('projectTitle').addEventListener('input', (e) => {
+                    grantData.step1.projectTitle = e.target.value;
+                    autoSave();
+                });
+                
+                oneLiner.addEventListener('input', (e) => {
+                    grantData.step1.oneLiner = e.target.value;
+                    autoSave();
+                });
+                
+                description.addEventListener('input', (e) => {
+                    grantData.step1.description = e.target.value;
+                    autoSave();
+                });
+                
+                document.querySelectorAll('input[name="applicantType"]').forEach(radio => {
+                    radio.addEventListener('change', (e) => {
+                        grantData.step1.applicantType = e.target.value;
+                        autoSave();
+                    });
+                });
+                
+                document.getElementById('fundingBody').addEventListener('input', (e) => {
+                    grantData.step1.fundingBody = e.target.value;
+                    autoSave();
+                });
+                
+                document.getElementById('requestedAmount').addEventListener('input', (e) => {
+                    grantData.step1.requestedAmount = e.target.value;
+                    autoSave();
+                });
+                
+                document.getElementById('totalCost').addEventListener('input', (e) => {
+                    grantData.step1.totalCost = e.target.value;
+                    autoSave();
+                });
+                
+                document.getElementById('startDate').addEventListener('input', (e) => {
+                    grantData.step1.startDate = e.target.value;
+                    autoSave();
+                });
+                
+                document.getElementById('endDate').addEventListener('input', (e) => {
+                    grantData.step1.endDate = e.target.value;
+                    autoSave();
+                });
+                
+                renderPillars();
+            }, 0);
+            
+            return step;
+        }
+
+        function renderPillars() {
+            const list = document.getElementById('pillarsList');
+            if (!list) return;
+            
+            list.innerHTML = '';
+            
+            grantData.step1.pillars.forEach((pillar, index) => {
+                const item = document.createElement('div');
+                item.className = 'list-item';
+                item.innerHTML = `
+                    <div class="list-item-header">
+                        <span class="list-item-number">Pillar ${index + 1}</span>
+                        <button class="btn btn-small btn-remove" onclick="removePillar(${index})" type="button">Remove</button>
+                    </div>
+                    <div class="form-group">
+                        <label>Pillar Name</label>
+                        <input type="text" value="${pillar.name}" placeholder="e.g., Create, Present, Market, Sustain" onchange="updatePillar(${index}, 'name', this.value)">
+                    </div>
+                    <div class="form-group">
+                        <label>What Happens</label>
+                        <input type="text" value="${pillar.activities}" placeholder="Key activities under this pillar" onchange="updatePillar(${index}, 'activities', this.value)">
+                    </div>
+                    <div class="form-group">
+                        <label>Main Outcome</label>
+                        <input type="text" value="${pillar.outcome}" placeholder="What this pillar achieves" onchange="updatePillar(${index}, 'outcome', this.value)">
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function addPillar() {
+            if (grantData.step1.pillars.length >= 7) {
+                alert('Maximum 7 pillars allowed');
+                return;
+            }
+            grantData.step1.pillars.push({ name: '', activities: '', outcome: '' });
+            renderPillars();
+            autoSave();
+        }
+
+        function removePillar(index) {
+            if (grantData.step1.pillars.length <= 1) {
+                alert('You must have at least one pillar');
+                return;
+            }
+            grantData.step1.pillars.splice(index, 1);
+            renderPillars();
+            autoSave();
+        }
+
+        function updatePillar(index, field, value) {
+            grantData.step1.pillars[index][field] = value;
+            autoSave();
+        }
+
+        function renderStep2() {
+            const step = document.createElement('div');
+            step.id = 'step2';
+            step.className = 'step';
+            
+            let html = `
+                <h2 class="step-title">Outcomes</h2>
+                <p class="step-prompt">What will this project achieve? Think measurable, specific results.</p>
+                <div class="dynamic-list" id="outcomesList"></div>
+                <button class="btn btn-small" onclick="addOutcome()">+ Add Outcome</button>
+            `;
+            
+            step.innerHTML = html;
+            
+            setTimeout(() => {
+                renderOutcomes();
+            }, 0);
+            
+            return step;
+        }
+
+        function renderOutcomes() {
+            const list = document.getElementById('outcomesList');
+            if (!list) return;
+            
+            list.innerHTML = '';
+            
+            grantData.step2.outcomes.forEach((outcome, index) => {
+                const item = document.createElement('div');
+                item.className = 'list-item';
+                item.innerHTML = `
+                    <div class="list-item-header">
+                        <span class="list-item-number">Outcome ${index + 1}</span>
+                        <button class="btn btn-small btn-remove" onclick="removeOutcome(${index})">Remove</button>
+                    </div>
+                    <div class="form-group">
+                        <label>Outcome Description</label>
+                        <input type="text" value="${outcome.description}" onchange="updateOutcome(${index}, 'description', this.value)">
+                    </div>
+                    <div class="grid-3">
+                        <div class="form-group">
+                            <label>Measure</label>
+                            <input type="text" value="${outcome.measure}" placeholder="How measured?" onchange="updateOutcome(${index}, 'measure', this.value)">
+                        </div>
+                        <div class="form-group">
+                            <label>Target</label>
+                            <input type="text" value="${outcome.target}" placeholder="Specific metric" onchange="updateOutcome(${index}, 'target', this.value)">
+                        </div>
+                        <div class="form-group">
+                            <label>Evidence Source</label>
+                            <input type="text" value="${outcome.evidence}" placeholder="Where from?" onchange="updateOutcome(${index}, 'evidence', this.value)">
+                        </div>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function addOutcome() {
+            grantData.step2.outcomes.push({ description: '', measure: '', target: '', evidence: '' });
+            renderOutcomes();
+            autoSave();
+        }
+
+        function removeOutcome(index) {
+            grantData.step2.outcomes.splice(index, 1);
+            renderOutcomes();
+            autoSave();
+        }
+
+        function updateOutcome(index, field, value) {
+            grantData.step2.outcomes[index][field] = value;
+            autoSave();
+        }
+
+        function renderStep3() {
+            const step = document.createElement('div');
+            step.id = 'step3';
+            step.className = 'step';
+            
+            step.innerHTML = `
+                <h2 class="step-title">Activities</h2>
+                <p class="step-prompt">What are the main activities/phases of the project?</p>
+                <div id="activitiesList"></div>
+                <button class="btn btn-small" onclick="addPhase()">+ Add Phase</button>
+            `;
+            
+            setTimeout(() => {
+                renderActivities();
+            }, 0);
+            
+            return step;
+        }
+
+        function renderActivities() {
+            const list = document.getElementById('activitiesList');
+            if (!list) return;
+            
+            list.innerHTML = '';
+            
+            grantData.step3.phases.forEach((phase, phaseIndex) => {
+                const phaseGroup = document.createElement('div');
+                phaseGroup.className = 'phase-group';
+                
+                let activitiesHtml = '';
+                phase.activities.forEach((activity, actIndex) => {
+                    activitiesHtml += `
+                        <div class="list-item">
+                            <div class="list-item-header">
+                                <span class="list-item-number">Activity ${actIndex + 1}</span>
+                                <button class="btn btn-small btn-remove" onclick="removeActivity(${phaseIndex}, ${actIndex})">Remove</button>
+                            </div>
+                            <div class="form-group">
+                                <label>Activity</label>
+                                <input type="text" value="${activity.name}" onchange="updateActivity(${phaseIndex}, ${actIndex}, 'name', this.value)">
+                            </div>
+                            <div class="grid-2">
+                                <div class="form-group">
+                                    <label>Description</label>
+                                    <input type="text" value="${activity.description}" onchange="updateActivity(${phaseIndex}, ${actIndex}, 'description', this.value)">
+                                </div>
+                                <div class="form-group">
+                                    <label>Estimated Duration</label>
+                                    <input type="text" value="${activity.duration}" placeholder="e.g., 2 weeks" onchange="updateActivity(${phaseIndex}, ${actIndex}, 'duration', this.value)">
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                phaseGroup.innerHTML = `
+                    <div class="phase-header" style="display: flex; align-items: center; gap: 1rem;">
+                        <input type="text" value="${phase.name}" onchange="updatePhaseName(${phaseIndex}, this.value)" style="flex: 1; background: transparent; border: none; color: var(--text-primary); font-size: 1rem; font-weight: 600; padding: 0;">
+                        <button class="btn btn-small btn-remove" onclick="removePhase(${phaseIndex})" style="margin-left: auto;">× Remove Phase</button>
+                    </div>
+                    <div class="dynamic-list">${activitiesHtml}</div>
+                    <button class="btn btn-small" onclick="addActivity(${phaseIndex})">+ Add Activity</button>
+                `;
+                
+                list.appendChild(phaseGroup);
+            });
+        }
+
+        function addActivity(phaseIndex) {
+            grantData.step3.phases[phaseIndex].activities.push({ name: '', description: '', duration: '' });
+            renderActivities();
+            autoSave();
+        }
+
+        function removeActivity(phaseIndex, actIndex) {
+            grantData.step3.phases[phaseIndex].activities.splice(actIndex, 1);
+            renderActivities();
+            autoSave();
+        }
+
+        function updateActivity(phaseIndex, actIndex, field, value) {
+            grantData.step3.phases[phaseIndex].activities[actIndex][field] = value;
+            autoSave();
+        }
+
+        function addPhase() {
+            grantData.step3.phases.push({ name: 'New Phase', activities: [] });
+            renderActivities();
+            autoSave();
+        }
+
+        function removePhase(phaseIndex) {
+            if (grantData.step3.phases.length <= 1) {
+                alert('You must have at least one phase');
+                return;
+            }
+            if (confirm('Remove this phase and all its activities?')) {
+                grantData.step3.phases.splice(phaseIndex, 1);
+                renderActivities();
+                autoSave();
+            }
+        }
+
+        function updatePhaseName(phaseIndex, value) {
+            grantData.step3.phases[phaseIndex].name = value;
+            autoSave();
+        }
+
+        function renderStep4() {
+            const step = document.createElement('div');
+            step.id = 'step4';
+            step.className = 'step';
+            
+            step.innerHTML = `
+                <h2 class="step-title">Deliverables</h2>
+                <p class="step-prompt">What specific outputs will the project produce?</p>
+                <div class="dynamic-list" id="deliverablesList"></div>
+                <button class="btn btn-small" onclick="addDeliverable()">+ Add Deliverable</button>
+            `;
+            
+            setTimeout(() => {
+                renderDeliverables();
+            }, 0);
+            
+            return step;
+        }
+
+        function renderDeliverables() {
+            const list = document.getElementById('deliverablesList');
+            if (!list) return;
+            
+            list.innerHTML = '';
+            
+            grantData.step4.deliverables.forEach((deliverable, index) => {
+                const item = document.createElement('div');
+                item.className = 'list-item';
+                item.innerHTML = `
+                    <div class="list-item-header">
+                        <span class="list-item-number">Deliverable ${index + 1}</span>
+                        <button class="btn btn-small btn-remove" onclick="removeDeliverable(${index})">Remove</button>
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Title</label>
+                            <input type="text" value="${deliverable.title}" onchange="updateDeliverable(${index}, 'title', this.value)">
+                        </div>
+                        <div class="form-group">
+                            <label>Format/Type</label>
+                            <select onchange="updateDeliverable(${index}, 'format', this.value)">
+                                <option value="Recording" ${deliverable.format === 'Recording' ? 'selected' : ''}>Recording</option>
+                                <option value="Video" ${deliverable.format === 'Video' ? 'selected' : ''}>Video</option>
+                                <option value="Live Event" ${deliverable.format === 'Live Event' ? 'selected' : ''}>Live Event</option>
+                                <option value="Publication" ${deliverable.format === 'Publication' ? 'selected' : ''}>Publication</option>
+                                <option value="Digital Content" ${deliverable.format === 'Digital Content' ? 'selected' : ''}>Digital Content</option>
+                                <option value="Merchandise" ${deliverable.format === 'Merchandise' ? 'selected' : ''}>Merchandise</option>
+                                <option value="Other" ${deliverable.format === 'Other' ? 'selected' : ''}>Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <input type="text" value="${deliverable.description}" onchange="updateDeliverable(${index}, 'description', this.value)">
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Quantity</label>
+                            <input type="number" value="${deliverable.quantity}" onchange="updateDeliverable(${index}, 'quantity', this.value)">
+                        </div>
+                        <div class="form-group">
+                            <label>Due Date</label>
+                            <input type="date" value="${deliverable.dueDate}" onchange="updateDeliverable(${index}, 'dueDate', this.value)">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Associated Outputs</label>
+                        <textarea value="${deliverable.outputs || ''}" placeholder="List all outputs this deliverable produces, e.g., master video, vertical edits, 15s clips, BTS footage, still frames, Spotify Canvas..." onchange="updateDeliverable(${index}, 'outputs', this.value)" style="min-height: 60px;">${deliverable.outputs || ''}</textarea>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function addDeliverable() {
+            grantData.step4.deliverables.push({ title: '', description: '', format: 'Recording', quantity: 1, dueDate: '', outputs: '' });
+            renderDeliverables();
+            autoSave();
+        }
+
+        function removeDeliverable(index) {
+            grantData.step4.deliverables.splice(index, 1);
+            renderDeliverables();
+            autoSave();
+        }
+
+        function updateDeliverable(index, field, value) {
+            grantData.step4.deliverables[index][field] = value;
+            autoSave();
+        }
+
+        function renderStep5() {
+            const step = document.createElement('div');
+            step.id = 'step5';
+            step.className = 'step';
+            
+            step.innerHTML = `
+                <h2 class="step-title">Timeline</h2>
+                <p class="step-prompt">Map your project phases to specific date ranges.</p>
+                <div class="dynamic-list" id="timelineList"></div>
+                <button class="btn btn-small" onclick="addTimelinePhase()">+ Add Phase</button>
+                <div class="timeline-viz" id="timelineViz"></div>
+            `;
+            
+            setTimeout(() => {
+                renderTimeline();
+            }, 0);
+            
+            return step;
+        }
+
+        function renderTimeline() {
+            const list = document.getElementById('timelineList');
+            if (!list) return;
+            
+            list.innerHTML = '';
+            
+            grantData.step5.phases.forEach((phase, index) => {
+                const item = document.createElement('div');
+                item.className = 'list-item';
+                item.innerHTML = `
+                    <div class="list-item-header">
+                        <span class="list-item-number">Phase ${index + 1}</span>
+                        <button class="btn btn-small btn-remove" onclick="removeTimelinePhase(${index})">Remove</button>
+                    </div>
+                    <div class="form-group">
+                        <label>Phase Name</label>
+                        <input type="text" value="${phase.name}" onchange="updateTimelinePhase(${index}, 'name', this.value)">
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Start Date</label>
+                            <input type="date" value="${phase.startDate}" onchange="updateTimelinePhase(${index}, 'startDate', this.value)">
+                        </div>
+                        <div class="form-group">
+                            <label>End Date</label>
+                            <input type="date" value="${phase.endDate}" onchange="updateTimelinePhase(${index}, 'endDate', this.value)">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Key Milestones</label>
+                        <textarea onchange="updateTimelinePhase(${index}, 'milestones', this.value)">${phase.milestones}</textarea>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+            
+            renderTimelineViz();
+        }
+
+        function renderTimelineViz() {
+            const viz = document.getElementById('timelineViz');
+            if (!viz) return;
+            
+            const projectStart = grantData.step1.startDate ? new Date(grantData.step1.startDate) : null;
+            const projectEnd = grantData.step1.endDate ? new Date(grantData.step1.endDate) : null;
+            
+            if (!projectStart || !projectEnd || grantData.step5.phases.length === 0) {
+                viz.innerHTML = '<p style="color: var(--text-tertiary); text-align: center; padding: 2rem;">Add phases and set project dates in Step 1 to see timeline visualization</p>';
+                return;
+            }
+            
+            const totalDays = (projectEnd - projectStart) / (1000 * 60 * 60 * 24);
+            
+            let html = '<div style="margin-bottom: 1rem; font-family: \'JetBrains Mono\', monospace; font-size: 0.875rem; color: var(--text-secondary);">GANTT CHART</div>';
+            
+            grantData.step5.phases.forEach(phase => {
+                if (phase.startDate && phase.endDate) {
+                    const phaseStart = new Date(phase.startDate);
+                    const phaseEnd = new Date(phase.endDate);
+                    
+                    const offsetDays = (phaseStart - projectStart) / (1000 * 60 * 60 * 24);
+                    const phaseDays = (phaseEnd - phaseStart) / (1000 * 60 * 60 * 24);
+                    
+                    const leftPercent = (offsetDays / totalDays) * 100;
+                    const widthPercent = (phaseDays / totalDays) * 100;
+                    
+                    html += `<div class="timeline-bar" style="margin-left: ${leftPercent}%; width: ${widthPercent}%;">${phase.name}</div>`;
+                }
+            });
+            
+            viz.innerHTML = html;
+        }
+
+        function addTimelinePhase() {
+            grantData.step5.phases.push({ name: '', startDate: '', endDate: '', milestones: '' });
+            renderTimeline();
+            autoSave();
+        }
+
+        function removeTimelinePhase(index) {
+            grantData.step5.phases.splice(index, 1);
+            renderTimeline();
+            autoSave();
+        }
+
+        function updateTimelinePhase(index, field, value) {
+            grantData.step5.phases[index][field] = value;
+            renderTimeline();
+            autoSave();
+        }
+
+        function renderStep6() {
+            const step = document.createElement('div');
+            step.id = 'step6';
+            step.className = 'step';
+            
+            step.innerHTML = `
+                <h2 class="step-title">People</h2>
+                <p class="step-prompt">Who is involved? The more Queensland-based creatives you employ, the stronger the application.</p>
+                <div class="dynamic-list" id="peopleList"></div>
+                <button class="btn btn-small" onclick="addPerson()">+ Add Person</button>
+                <div class="summary-panel" id="peopleSummary"></div>
+            `;
+            
+            setTimeout(() => {
+                renderPeople();
+            }, 0);
+            
+            return step;
+        }
+
+        function renderPeople() {
+            const list = document.getElementById('peopleList');
+            if (!list) return;
+            
+            list.innerHTML = '';
+            
+            grantData.step6.people.forEach((person, index) => {
+                const item = document.createElement('div');
+                item.className = 'list-item';
+                item.innerHTML = `
+                    <div class="list-item-header">
+                        <span class="list-item-number">Person ${index + 1}</span>
+                        <button class="btn btn-small btn-remove" onclick="removePerson(${index})">Remove</button>
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" value="${person.name}" onchange="updatePerson(${index}, 'name', this.value)">
+                        </div>
+                        <div class="form-group">
+                            <label>Role</label>
+                            <input type="text" value="${person.role}" onchange="updatePerson(${index}, 'role', this.value)">
+                        </div>
+                    </div>
+                    <div class="grid-3">
+                        <div class="form-group">
+                            <label>Location</label>
+                            <input type="text" value="${person.location}" placeholder="City, State" oninput="handleLocationInput(${index}, this)" onchange="updatePerson(${index}, 'location', this.value)">
+                        </div>
+                        <div class="form-group">
+                            <label>Days/Duration</label>
+                            <input type="text" value="${person.duration}" placeholder="e.g., 5 days" onchange="updatePerson(${index}, 'duration', this.value)">
+                        </div>
+                        <div class="form-group">
+                            <label>Fee</label>
+                            <div class="input-with-prefix">
+                                <span class="input-prefix">$</span>
+                                <input type="number" value="${person.fee}" onchange="updatePerson(${index}, 'fee', this.value)">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid-3">
+                        <div class="form-group">
+                            <label>Priority</label>
+                            <select onchange="updatePerson(${index}, 'priority', this.value)">
+                                <option value="critical" ${person.priority === 'critical' ? 'selected' : ''}>🔴 Critical</option>
+                                <option value="important" ${person.priority === 'important' ? 'selected' : ''}>🟠 Important</option>
+                                <option value="nice-to-have" ${person.priority === 'nice-to-have' ? 'selected' : ''}>🟡 Nice-to-have</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="radio-option">
+                                <input type="checkbox" ${person.confirmed ? 'checked' : ''} onchange="updatePerson(${index}, 'confirmed', this.checked)">
+                                <span>Confirmed?</span>
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label class="radio-option">
+                                <input type="checkbox" ${person.hasLetter ? 'checked' : ''} onchange="updatePerson(${index}, 'hasLetter', this.checked)">
+                                <span>Confirmed Letter?</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="radio-option">
+                            <input type="checkbox" ${person.bioProvided ? 'checked' : ''} onchange="updatePerson(${index}, 'bioProvided', this.checked)">
+                            <span>Bio provided?</span>
+                        </label>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+            
+            updatePeopleSummary();
+        }
+
+        function handleLocationInput(index, input) {
+            const value = input.value.toUpperCase();
+            if (value.includes('QLD') || value.includes('QUEENSLAND')) {
+                input.style.color = 'var(--accent)';
+            } else {
+                input.style.color = 'var(--text-primary)';
+            }
+        }
+
+        function updatePeopleSummary() {
+            const summary = document.getElementById('peopleSummary');
+            if (!summary) return;
+            
+            let qldCount = 0;
+            let totalFees = 0;
+            let confirmedCount = 0;
+            let confirmedWithLetter = 0;
+            
+            grantData.step6.people.forEach(person => {
+                const loc = person.location.toUpperCase();
+                if (loc.includes('QLD') || loc.includes('QUEENSLAND')) {
+                    qldCount++;
+                }
+                totalFees += parseFloat(person.fee) || 0;
+                if (person.confirmed) {
+                    confirmedCount++;
+                }
+                if (person.hasLetter) {
+                    confirmedWithLetter++;
+                }
+            });
+            
+            const stillNeeded = grantData.step6.people.length - confirmedWithLetter;
+            
+            summary.innerHTML = `
+                <div class="summary-item">
+                    <span class="summary-label">Queensland Workers</span>
+                    <span class="summary-value qld-highlight">${qldCount}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Total People Costs</span>
+                    <span class="summary-value">$${totalFees.toLocaleString()}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Confirmed</span>
+                    <span class="summary-value">${confirmedCount} / ${grantData.step6.people.length}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Letters of Support</span>
+                    <span class="summary-value">${confirmedWithLetter} confirmed with letters · ${stillNeeded} still needed</span>
+                </div>
+            `;
+        }
+
+        function addPerson() {
+            grantData.step6.people.push({ name: '', role: '', location: '', duration: '', fee: '', confirmed: false, bioProvided: false, priority: 'critical', hasLetter: false });
+            renderPeople();
+            autoSave();
+        }
+
+        function removePerson(index) {
+            grantData.step6.people.splice(index, 1);
+            renderPeople();
+            autoSave();
+        }
+
+        function updatePerson(index, field, value) {
+            grantData.step6.people[index][field] = value;
+            updatePeopleSummary();
+            autoSave();
+        }
+
+        function renderStep7() {
+            const step = document.createElement('div');
+            step.id = 'step7';
+            step.className = 'step';
+            
+            step.innerHTML = `
+                <h2 class="step-title">Costs (Budget)</h2>
+                <p class="step-prompt">Build your budget. Show how every dollar serves the project. Include calculation notes.</p>
+                <div id="budgetCategories"></div>
+                <h3 style="margin-top: 2rem; margin-bottom: 1rem; font-size: 1.25rem;">Project Income</h3>
+                <div id="incomeList"></div>
+                <button class="btn btn-small" onclick="addIncomeItem()">+ Add Income Item</button>
+                <div class="summary-panel" id="budgetSummary"></div>
+            `;
+            
+            setTimeout(() => {
+                renderBudget();
+            }, 0);
+            
+            return step;
+        }
+
+        function renderBudget() {
+            const container = document.getElementById('budgetCategories');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            grantData.step7.categories.forEach((category, catIndex) => {
+                const catDiv = document.createElement('div');
+                catDiv.className = 'phase-group';
+                
+                let itemsHtml = '';
+                let categoryTotal = 0;
+                
+                category.items.forEach((item, itemIndex) => {
+                    const amount = parseFloat(item.amount) || 0;
+                    categoryTotal += amount;
+                    
+                    itemsHtml += `
+                        <div class="list-item">
+                            <div class="list-item-header">
+                                <span class="list-item-number">Item ${itemIndex + 1}</span>
+                                <button class="btn btn-small btn-remove" onclick="removeBudgetItem(${catIndex}, ${itemIndex})">Remove</button>
+                            </div>
+                            <div class="form-group">
+                                <label>Item Description</label>
+                                <input type="text" value="${item.description}" onchange="updateBudgetItem(${catIndex}, ${itemIndex}, 'description', this.value)">
+                            </div>
+                            <div class="grid-2">
+                                <div class="form-group">
+                                    <label>Calculation Notes</label>
+                                    <input type="text" value="${item.calculation}" placeholder="e.g., 4 days × $500/day" onchange="updateBudgetItem(${catIndex}, ${itemIndex}, 'calculation', this.value)">
+                                </div>
+                                <div class="form-group">
+                                    <label>Amount</label>
+                                    <div class="input-with-prefix">
+                                        <span class="input-prefix">$</span>
+                                        <input type="number" value="${item.amount}" onchange="updateBudgetItem(${catIndex}, ${itemIndex}, 'amount', this.value)">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Funding Source</label>
+                                <select onchange="updateBudgetItem(${catIndex}, ${itemIndex}, 'source', this.value)">
+                                    <option value="Grant" ${item.source === 'Grant' ? 'selected' : ''}>Grant</option>
+                                    <option value="Own Contribution" ${item.source === 'Own Contribution' ? 'selected' : ''}>Own Contribution</option>
+                                    <option value="Income" ${item.source === 'Income' ? 'selected' : ''}>Income</option>
+                                    <option value="In-Kind" ${item.source === 'In-Kind' ? 'selected' : ''}>In-Kind</option>
+                                    <option value="Other" ${item.source === 'Other' ? 'selected' : ''}>Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                catDiv.innerHTML = `
+                    <div class="phase-header">${category.name} <span style="float: right; font-family: 'JetBrains Mono', monospace; font-size: 0.875rem;">$${categoryTotal.toLocaleString()}</span></div>
+                    <div class="dynamic-list">${itemsHtml}</div>
+                    <button class="btn btn-small" onclick="addBudgetItem(${catIndex})">+ Add Item</button>
+                `;
+                
+                container.appendChild(catDiv);
+            });
+            
+            renderIncome();
+            updateBudgetSummary();
+        }
+
+        function addBudgetItem(catIndex) {
+            grantData.step7.categories[catIndex].items.push({ description: '', calculation: '', amount: '', source: 'Grant' });
+            renderBudget();
+            autoSave();
+        }
+
+        function removeBudgetItem(catIndex, itemIndex) {
+            grantData.step7.categories[catIndex].items.splice(itemIndex, 1);
+            renderBudget();
+            autoSave();
+        }
+
+        function updateBudgetItem(catIndex, itemIndex, field, value) {
+            grantData.step7.categories[catIndex].items[itemIndex][field] = value;
+            renderBudget();
+            autoSave();
+        }
+
+        function renderIncome() {
+            const container = document.getElementById('incomeList');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            const categories = [
+                'Grant Request',
+                'Own Cash Contribution',
+                'Ticket Income',
+                'Merchandise Income',
+                'Sponsorship',
+                'Partner/Presenter Contribution',
+                'Other Confirmed Income',
+                'In-Kind Contributions'
+            ];
+            
+            grantData.step7.income.forEach((item, index) => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'list-item';
+                itemDiv.innerHTML = `
+                    <div class="list-item-header">
+                        <span class="list-item-number">Income ${index + 1}</span>
+                        <button class="btn btn-small btn-remove" onclick="removeIncomeItem(${index})">Remove</button>
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select onchange="updateIncomeItem(${index}, 'category', this.value)">
+                                ${categories.map(cat => `<option value="${cat}" ${item.category === cat ? 'selected' : ''}>${cat}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select onchange="updateIncomeItem(${index}, 'status', this.value)">
+                                <option value="Confirmed" ${item.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
+                                <option value="Expected" ${item.status === 'Expected' ? 'selected' : ''}>Expected</option>
+                                <option value="In-Kind" ${item.status === 'In-Kind' ? 'selected' : ''}>In-Kind</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Description</label>
+                            <input type="text" value="${item.description}" onchange="updateIncomeItem(${index}, 'description', this.value)">
+                        </div>
+                        <div class="form-group">
+                            <label>Amount</label>
+                            <div class="input-with-prefix">
+                                <span class="input-prefix">$</span>
+                                <input type="number" value="${item.amount}" onchange="updateIncomeItem(${index}, 'amount', this.value)">
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(itemDiv);
+            });
+        }
+
+        function addIncomeItem() {
+            grantData.step7.income.push({ description: '', amount: 0, status: 'Expected', category: 'Grant Request' });
+            renderBudget();
+            autoSave();
+        }
+
+        function removeIncomeItem(index) {
+            grantData.step7.income.splice(index, 1);
+            renderBudget();
+            autoSave();
+        }
+
+        function updateIncomeItem(index, field, value) {
+            grantData.step7.income[index][field] = value;
+            renderBudget();
+            autoSave();
+        }
+
+        function updateBudgetSummary() {
+            const summary = document.getElementById('budgetSummary');
+            if (!summary) return;
+            
+            // Calculate total expenses
+            let totalExpenses = 0;
+            grantData.step7.categories.forEach(category => {
+                category.items.forEach(item => {
+                    totalExpenses += parseFloat(item.amount) || 0;
+                });
+            });
+            
+            // Calculate income breakdown
+            let totalCashIncome = 0;
+            let totalInKind = 0;
+            let grantRequest = 0;
+            
+            grantData.step7.income.forEach(item => {
+                const amount = parseFloat(item.amount) || 0;
+                if (item.status === 'In-Kind') {
+                    totalInKind += amount;
+                } else {
+                    totalCashIncome += amount;
+                }
+                if (item.category === 'Grant Request') {
+                    grantRequest += amount;
+                }
+            });
+            
+            const totalProjectFunding = totalCashIncome + totalInKind;
+            const shortfall = totalCashIncome - totalExpenses;
+            const grantPercentage = totalExpenses > 0 ? ((grantRequest / totalExpenses) * 100).toFixed(1) : 0;
+            
+            let html = `
+                <div class="summary-item">
+                    <span class="summary-label">Total Expenses</span>
+                    <span class="summary-value budget-total">$${totalExpenses.toLocaleString()}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Total Cash Income</span>
+                    <span class="summary-value">$${totalCashIncome.toLocaleString()}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Total In-Kind</span>
+                    <span class="summary-value">$${totalInKind.toLocaleString()}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Total Project Funding</span>
+                    <span class="summary-value">$${totalProjectFunding.toLocaleString()}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">${shortfall >= 0 ? 'Surplus' : 'Shortfall'}</span>
+                    <span class="summary-value" style="color: ${shortfall >= 0 ? 'var(--accent)' : '#ff4444'};">$${Math.abs(shortfall).toLocaleString()}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Grant as % of total</span>
+                    <span class="summary-value">${grantPercentage}%</span>
+                </div>
+            `;
+            
+            if (totalExpenses > 0 && grantRequest >= totalExpenses) {
+                html += '<div class="warning-box" style="color: #ff4444; margin-top: 1rem;">⚠ You cannot request 100% of project costs</div>';
+            } else if (totalExpenses > 0 && grantRequest > totalExpenses * 0.7) {
+                html += '<div class="warning-box" style="color: #ffaa00; margin-top: 1rem;">Consider increasing non-grant income for a stronger application</div>';
+            }
+            
+            summary.innerHTML = html;
+        }
+
+        function renderStep8() {
+            const step = document.createElement('div');
+            step.id = 'step8';
+            step.className = 'step';
+            
+            step.innerHTML = `
+                <h2 class="step-title">Evidence & Support Materials</h2>
+                <p class="step-prompt">What support materials do you need to prepare? Check off items as you complete them.</p>
+                <div class="checklist" id="checklist"></div>
+                <button class="btn btn-small" onclick="addChecklistItem()">+ Add Custom Item</button>
+                <div class="summary-panel" id="checklistSummary"></div>
+            `;
+            
+            setTimeout(() => {
+                renderChecklist();
+            }, 0);
+            
+            return step;
+        }
+
+        function renderChecklist() {
+            const list = document.getElementById('checklist');
+            if (!list) return;
+            
+            list.innerHTML = '';
+            
+            grantData.step8.items.forEach((item, index) => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'checklist-item';
+                itemDiv.innerHTML = `
+                    <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="updateChecklistItem(${index}, 'checked', this.checked)">
+                    <div class="checklist-content">
+                        <div class="checklist-label">${item.label}</div>
+                        <div class="checklist-notes">
+                            <input type="text" placeholder="Notes..." value="${item.notes}" style="background: var(--elevated); font-size: 0.875rem;" onchange="updateChecklistItem(${index}, 'notes', this.value)">
+                        </div>
+                    </div>
+                    ${index >= 14 ? `<button class="btn btn-small btn-remove" onclick="removeChecklistItem(${index})">Remove</button>` : ''}
+                `;
+                list.appendChild(itemDiv);
+            });
+            
+            updateChecklistSummary();
+        }
+
+        function updateChecklistItem(index, field, value) {
+            grantData.step8.items[index][field] = value;
+            updateChecklistSummary();
+            autoSave();
+        }
+
+        function addChecklistItem() {
+            const label = prompt('Enter custom checklist item:');
+            if (label) {
+                grantData.step8.items.push({ label, checked: false, notes: '' });
+                renderChecklist();
+                autoSave();
+            }
+        }
+
+        function removeChecklistItem(index) {
+            grantData.step8.items.splice(index, 1);
+            renderChecklist();
+            autoSave();
+        }
+
+        function updateChecklistSummary() {
+            const summary = document.getElementById('checklistSummary');
+            if (!summary) return;
+            
+            const completed = grantData.step8.items.filter(item => item.checked).length;
+            const total = grantData.step8.items.length;
+            
+            summary.innerHTML = `
+                <div class="summary-item">
+                    <span class="summary-label">Materials Ready</span>
+                    <span class="summary-value">${completed} / ${total}</span>
+                </div>
+            `;
+        }
+
+        function renderStep9() {
+            const step = document.createElement('div');
+            step.id = 'step9';
+            step.className = 'step';
+            
+            step.innerHTML = `
+                <h2 class="step-title">Risks</h2>
+                <p class="step-prompt">What could go wrong? How will you prevent it? What's your Plan B?</p>
+                <div class="dynamic-list" id="risksList"></div>
+                <button class="btn btn-small" onclick="addRisk()">+ Add Risk</button>
+                <div class="risk-matrix" id="riskMatrix"></div>
+                <div style="margin-top: 2rem; text-align: center;">
+                    <button class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1rem;" onclick="exportDocument()">📄 Export Document</button>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                renderRisks();
+            }, 0);
+            
+            return step;
+        }
+
+        function renderRisks() {
+            const list = document.getElementById('risksList');
+            if (!list) return;
+            
+            list.innerHTML = '';
+            
+            grantData.step9.risks.forEach((risk, index) => {
+                const item = document.createElement('div');
+                item.className = 'list-item';
+                item.innerHTML = `
+                    <div class="list-item-header">
+                        <span class="list-item-number">Risk ${index + 1}</span>
+                        <button class="btn btn-small btn-remove" onclick="removeRisk(${index})">Remove</button>
+                    </div>
+                    <div class="form-group">
+                        <label>Risk Description</label>
+                        <input type="text" value="${risk.description}" onchange="updateRisk(${index}, 'description', this.value)">
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Likelihood</label>
+                            <select onchange="updateRisk(${index}, 'likelihood', this.value)">
+                                <option value="Low" ${risk.likelihood === 'Low' ? 'selected' : ''}>Low</option>
+                                <option value="Medium" ${risk.likelihood === 'Medium' ? 'selected' : ''}>Medium</option>
+                                <option value="High" ${risk.likelihood === 'High' ? 'selected' : ''}>High</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Impact</label>
+                            <select onchange="updateRisk(${index}, 'impact', this.value)">
+                                <option value="Low" ${risk.impact === 'Low' ? 'selected' : ''}>Low</option>
+                                <option value="Medium" ${risk.impact === 'Medium' ? 'selected' : ''}>Medium</option>
+                                <option value="High" ${risk.impact === 'High' ? 'selected' : ''}>High</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Mitigation Strategy</label>
+                        <textarea onchange="updateRisk(${index}, 'mitigation', this.value)">${risk.mitigation}</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Contingency/Plan B</label>
+                        <textarea onchange="updateRisk(${index}, 'contingency', this.value)">${risk.contingency}</textarea>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+            
+            renderRiskMatrix();
+        }
+
+        function renderRiskMatrix() {
+            const matrix = document.getElementById('riskMatrix');
+            if (!matrix) return;
+            
+            const counts = {
+                'Low-Low': 0,
+                'Low-Medium': 0,
+                'Low-High': 0,
+                'Medium-Low': 0,
+                'Medium-Medium': 0,
+                'Medium-High': 0,
+                'High-Low': 0,
+                'High-Medium': 0,
+                'High-High': 0
+            };
+            
+            grantData.step9.risks.forEach(risk => {
+                const key = `${risk.likelihood}-${risk.impact}`;
+                if (counts.hasOwnProperty(key)) {
+                    counts[key]++;
+                }
+            });
+            
+            function getRiskClass(likelihood, impact) {
+                if (likelihood === 'Low' && impact === 'Low') return 'risk-low';
+                if (likelihood === 'High' || impact === 'High') return 'risk-high';
+                return 'risk-medium';
+            }
+            
+            matrix.innerHTML = `
+                <div class="matrix-title">Risk Matrix (Likelihood × Impact)</div>
+                <div class="matrix-grid">
+                    <div class="matrix-label"></div>
+                    <div class="matrix-label">Low Impact</div>
+                    <div class="matrix-label">Medium Impact</div>
+                    <div class="matrix-label">High Impact</div>
+                    
+                    <div class="matrix-label">High Likelihood</div>
+                    <div class="matrix-cell ${getRiskClass('High', 'Low')}">${counts['High-Low']}</div>
+                    <div class="matrix-cell ${getRiskClass('High', 'Medium')}">${counts['High-Medium']}</div>
+                    <div class="matrix-cell ${getRiskClass('High', 'High')}">${counts['High-High']}</div>
+                    
+                    <div class="matrix-label">Medium Likelihood</div>
+                    <div class="matrix-cell ${getRiskClass('Medium', 'Low')}">${counts['Medium-Low']}</div>
+                    <div class="matrix-cell ${getRiskClass('Medium', 'Medium')}">${counts['Medium-Medium']}</div>
+                    <div class="matrix-cell ${getRiskClass('Medium', 'High')}">${counts['Medium-High']}</div>
+                    
+                    <div class="matrix-label">Low Likelihood</div>
+                    <div class="matrix-cell ${getRiskClass('Low', 'Low')}">${counts['Low-Low']}</div>
+                    <div class="matrix-cell ${getRiskClass('Low', 'Medium')}">${counts['Low-Medium']}</div>
+                    <div class="matrix-cell ${getRiskClass('Low', 'High')}">${counts['Low-High']}</div>
+                </div>
+            `;
+        }
+
+        function addRisk() {
+            grantData.step9.risks.push({ description: '', likelihood: 'Medium', impact: 'Medium', mitigation: '', contingency: '' });
+            renderRisks();
+            autoSave();
+        }
+
+        function removeRisk(index) {
+            grantData.step9.risks.splice(index, 1);
+            renderRisks();
+            autoSave();
+        }
+
+        function updateRisk(index, field, value) {
+            grantData.step9.risks[index][field] = value;
+            renderRisks();
+            autoSave();
+        }
+
+        // Export
+        function exportDocument() {
+            const now = new Date().toLocaleDateString();
+            
+            let doc = `# GRANT PLANNING DOCUMENT\n## ${grantData.step1.projectTitle || '[Project Title]'}\nGenerated: ${now}\n\n`;
+            
+            // Step 1: Project Overview
+            doc += `### 1. PROJECT OVERVIEW\n\n`;
+            doc += `**Summary:** ${grantData.step1.oneLiner}\n\n`;
+            doc += `**Applicant:** ${grantData.step1.applicantType}\n`;
+            doc += `**Funding Body:** ${grantData.step1.fundingBody}\n`;
+            doc += `**Requested:** $${grantData.step1.requestedAmount} of $${grantData.step1.totalCost} total\n`;
+            doc += `**Dates:** ${grantData.step1.startDate} — ${grantData.step1.endDate}\n\n`;
+            doc += `${grantData.step1.description}\n\n`;
+            
+            // Project Pillars
+            if (grantData.step1.pillars && grantData.step1.pillars.length > 0) {
+                doc += `**Project Pillars:**\n\n`;
+                doc += `| Pillar | What Happens | Main Outcome |\n`;
+                doc += `|--------|--------------|--------------|\n`;
+                grantData.step1.pillars.forEach(pillar => {
+                    if (pillar.name) {
+                        doc += `| ${pillar.name} | ${pillar.activities} | ${pillar.outcome} |\n`;
+                    }
+                });
+                doc += `\n`;
+            }
+            
+            // Step 2: Outcomes
+            doc += `### 2. OUTCOMES\n\n`;
+            doc += `| Outcome | Measure | Target | Evidence |\n`;
+            doc += `|---------|---------|--------|----------|\n`;
+            grantData.step2.outcomes.forEach(outcome => {
+                doc += `| ${outcome.description} | ${outcome.measure} | ${outcome.target} | ${outcome.evidence} |\n`;
+            });
+            doc += `\n`;
+            
+            // Step 3: Activities
+            doc += `### 3. ACTIVITIES\n\n`;
+            grantData.step3.phases.forEach(phase => {
+                if (phase.activities.length > 0) {
+                    doc += `#### ${phase.name}\n`;
+                    phase.activities.forEach(activity => {
+                        doc += `- **${activity.name}** — ${activity.description} (${activity.duration})\n`;
+                    });
+                    doc += `\n`;
+                }
+            });
+            
+            // Step 4: Deliverables
+            doc += `### 4. DELIVERABLES\n\n`;
+            grantData.step4.deliverables.forEach(deliverable => {
+                doc += `- **${deliverable.title}** (${deliverable.format})\n`;
+                doc += `  - ${deliverable.description}\n`;
+                doc += `  - Quantity: ${deliverable.quantity}\n`;
+                doc += `  - Due: ${deliverable.dueDate}\n`;
+                if (deliverable.outputs) {
+                    doc += `  - Associated Outputs: ${deliverable.outputs}\n`;
+                }
+                doc += `\n`;
+            });
+            
+            // Step 5: Timeline
+            doc += `### 5. TIMELINE\n\n`;
+            grantData.step5.phases.forEach(phase => {
+                doc += `**${phase.name}**\n`;
+                doc += `- ${phase.startDate} to ${phase.endDate}\n`;
+                if (phase.milestones) {
+                    doc += `- Milestones: ${phase.milestones}\n`;
+                }
+                doc += `\n`;
+            });
+            
+            // Step 6: People
+            doc += `### 6. PEOPLE\n\n`;
+            doc += `| Name | Role | Location | Duration | Fee | Priority | Status |\n`;
+            doc += `|------|------|----------|----------|-----|----------|--------|\n`;
+            grantData.step6.people.forEach(person => {
+                const status = [];
+                if (person.confirmed) status.push('Confirmed');
+                if (person.hasLetter) status.push('Letter received');
+                if (person.bioProvided) status.push('Bio provided');
+                const priorityEmoji = person.priority === 'critical' ? '🔴' : person.priority === 'important' ? '🟠' : '🟡';
+                doc += `| ${person.name} | ${person.role} | ${person.location} | ${person.duration} | $${person.fee} | ${priorityEmoji} | ${status.join(', ')} |\n`;
+            });
+            doc += `\n`;
+            
+            // Step 7: Budget
+            doc += `### 7. BUDGET\n\n`;
+            grantData.step7.categories.forEach(category => {
+                if (category.items.length > 0) {
+                    doc += `#### ${category.name}\n\n`;
+                    doc += `| Item | Calculation | Amount | Source |\n`;
+                    doc += `|------|-------------|--------|--------|\n`;
+                    category.items.forEach(item => {
+                        doc += `| ${item.description} | ${item.calculation} | $${item.amount} | ${item.source} |\n`;
+                    });
+                    doc += `\n`;
+                }
+            });
+            
+            // Income
+            if (grantData.step7.income && grantData.step7.income.length > 0) {
+                doc += `#### Project Income\n\n`;
+                doc += `| Category | Description | Amount | Status |\n`;
+                doc += `|----------|-------------|--------|--------|\n`;
+                grantData.step7.income.forEach(item => {
+                    doc += `| ${item.category} | ${item.description} | $${item.amount} | ${item.status} |\n`;
+                });
+                doc += `\n`;
+            }
+            
+            // Budget Summary
+            let totalExpenses = 0;
+            grantData.step7.categories.forEach(category => {
+                category.items.forEach(item => {
+                    totalExpenses += parseFloat(item.amount) || 0;
+                });
+            });
+            
+            let totalCashIncome = 0;
+            let totalInKind = 0;
+            let grantRequest = 0;
+            
+            if (grantData.step7.income) {
+                grantData.step7.income.forEach(item => {
+                    const amount = parseFloat(item.amount) || 0;
+                    if (item.status === 'In-Kind') {
+                        totalInKind += amount;
+                    } else {
+                        totalCashIncome += amount;
+                    }
+                    if (item.category === 'Grant Request') {
+                        grantRequest += amount;
+                    }
+                });
+            }
+            
+            const totalProjectFunding = totalCashIncome + totalInKind;
+            const shortfall = totalCashIncome - totalExpenses;
+            const grantPercentage = totalExpenses > 0 ? ((grantRequest / totalExpenses) * 100).toFixed(1) : 0;
+            
+            doc += `**Budget Summary:**\n`;
+            doc += `- Total Expenses: $${totalExpenses.toLocaleString()}\n`;
+            doc += `- Total Cash Income: $${totalCashIncome.toLocaleString()}\n`;
+            doc += `- Total In-Kind: $${totalInKind.toLocaleString()}\n`;
+            doc += `- Total Project Funding: $${totalProjectFunding.toLocaleString()}\n`;
+            doc += `- ${shortfall >= 0 ? 'Surplus' : 'Shortfall'}: $${Math.abs(shortfall).toLocaleString()}\n`;
+            doc += `- Grant as % of total: ${grantPercentage}%\n\n`;
+            
+            // Step 8: Evidence
+            doc += `### 8. EVIDENCE & SUPPORT MATERIALS\n\n`;
+            const completed = grantData.step8.items.filter(item => item.checked);
+            const pending = grantData.step8.items.filter(item => !item.checked);
+            
+            if (completed.length > 0) {
+                doc += `**Completed:**\n`;
+                completed.forEach(item => {
+                    doc += `- ✓ ${item.label}\n`;
+                    if (item.notes) doc += `  - Notes: ${item.notes}\n`;
+                });
+                doc += `\n`;
+            }
+            
+            if (pending.length > 0) {
+                doc += `**Pending:**\n`;
+                pending.forEach(item => {
+                    doc += `- ☐ ${item.label}\n`;
+                    if (item.notes) doc += `  - Notes: ${item.notes}\n`;
+                });
+                doc += `\n`;
+            }
+            
+            // Step 9: Risks
+            doc += `### 9. RISK MANAGEMENT\n\n`;
+            grantData.step9.risks.forEach((risk, index) => {
+                doc += `**Risk ${index + 1}: ${risk.description}**\n`;
+                doc += `- Likelihood: ${risk.likelihood}\n`;
+                doc += `- Impact: ${risk.impact}\n`;
+                doc += `- Mitigation: ${risk.mitigation}\n`;
+                doc += `- Contingency: ${risk.contingency}\n\n`;
+            });
+            
+            // Show modal
+            const exportText = document.getElementById('exportText');
+            exportText.textContent = doc;
+            document.getElementById('exportModal').classList.add('active');
+        }
+
+        function closeExportModal() {
+            document.getElementById('exportModal').classList.remove('active');
+        }
+
+        function copyToClipboard() {
+            const exportText = document.getElementById('exportText');
+            navigator.clipboard.writeText(exportText.textContent).then(() => {
+                alert('Document copied to clipboard!');
+            });
+        }
+
+        // Event listeners
+        document.getElementById('nextBtn').addEventListener('click', nextStep);
+        document.getElementById('backBtn').addEventListener('click', prevStep);
+        document.getElementById('skipBtn').addEventListener('click', skipStep);
+        
+        document.getElementById('saveDraft').addEventListener('click', () => {
+            saveToStorage();
+            alert('Draft saved!');
+        });
+        
+        document.getElementById('resetAll').addEventListener('click', () => {
+            if (confirm('Are you sure you want to reset all data? This cannot be undone.')) {
+                localStorage.removeItem('grantPlannerData');
+                location.reload();
+            }
+        });
+
+        // Initialize app
+        init();
+    </script>
+</body>
+</html>

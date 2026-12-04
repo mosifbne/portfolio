@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUVLIFE — Logo Concept</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;900&display=swap');
+  
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    background: #0a0a0a;
+    color: #f0f0f0;
+    font-family: 'Inter', Arial Black, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    padding: 40px 20px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: #555;
+    margin-bottom: 10px;
+  }
+
+  .concept {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .wordmark {
+    font-family: 'Inter', Arial Black, sans-serif;
+    font-weight: 900;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .wm-hero { font-size: clamp(48px, 12vw, 120px); }
+  .wm-medium { font-size: clamp(36px, 8vw, 72px); }
+  .wm-small { font-size: clamp(24px, 5vw, 48px); }
+
+  /* Ka SVG inline sizing */
+  .ka-svg {
+    display: inline-block;
+    height: 0.72em;
+    width: auto;
+    vertical-align: baseline;
+    margin: 0 0.12em 0 0.04em;
+    position: relative;
+    top: 0.05em;
+  }
+
+  .ka-standalone .ka-svg {
+    height: clamp(80px, 18vw, 180px);
+  }
+
+  .submark {
+    font-size: 13px;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: #777;
+    font-weight: 400;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: #333;
+    margin: 20px 0;
+  }
+
+  .subbrand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: clamp(18px, 4vw, 32px);
+  }
+
+  .subbrand .ka-svg { height: 0.85em; }
+
+  .subbrand-suffix {
+    font-weight: 400;
+    color: #777;
+    font-size: 0.6em;
+    letter-spacing: 4px;
+  }
+
+  .palette {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .swatch {
+    width: 80px;
+    height: 80px;
+    border-radius: 4px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 6px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    font-family: monospace;
+  }
+
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    width: 100%;
+    max-width: 700px;
+  }
+
+  .grid-2col .wordmark { font-size: clamp(20px, 4vw, 42px); }
+  .grid-2col .ka-svg { height: 0.85em; }
+
+  @media (max-width: 500px) {
+    .grid-2col { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<script>
+// Ka SVG generator — two raised arms, geometric style
+function kaSVG(fillColor, strokeColor) {
+  const c = strokeColor || fillColor;
+  return `<svg class="ka-svg" viewBox="0 0 64 72" xmlns="http://www.w3.org/2000/svg">
+    <!-- Squared U body - minimal radius, boxy -->
+    <path d="M10 8 L10 54 Q10 64 18 64 L46 64 Q54 64 54 54 L54 8" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="square" stroke-linejoin="miter"/>
+    <!-- Left hand - three spread fingers, simple -->
+    <line x1="10" y1="8" x2="3" y2="1" stroke="${c}" stroke-width="4" stroke-linecap="round"/>
+    <line x1="10" y1="8" x2="6" y2="0" stroke="${c}" stroke-width="4" stroke-linecap="round"/>
+    <line x1="10" y1="8" x2="10" y2="0" stroke="${c}" stroke-width="4" stroke-linecap="round"/>
+    <!-- Right hand - three spread fingers, simple -->
+    <line x1="54" y1="8" x2="54" y2="0" stroke="${c}" stroke-width="4" stroke-linecap="round"/>
+    <line x1="54" y1="8" x2="58" y2="0" stroke="${c}" stroke-width="4" stroke-linecap="round"/>
+    <line x1="54" y1="8" x2="61" y2="1" stroke="${c}" stroke-width="4" stroke-linecap="round"/>
+  </svg>`;
+}
+
+function kaGold() { return kaSVG('#d4a849'); }
+function kaWhite() { return kaSVG('#f0f0f0'); }
+function kaBlack() { return kaSVG('#1a1a1a'); }
+function kaDarkGold() { return kaSVG('#8b6914'); }
+function kaEmber() { return kaSVG('#c45a3c'); }
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-ka]').forEach(el => {
+    const color = el.getAttribute('data-ka');
+    const map = {
+      gold: kaGold, white: kaWhite, black: kaBlack,
+      darkgold: kaDarkGold, ember: kaEmber
+    };
+    el.innerHTML = (map[color] || kaGold)();
+  });
+});
+</script>
+
+  <!-- Hero wordmark -->
+  <div class="concept">
+    <div class="section-label">Primary Wordmark</div>
+    <div class="wordmark wm-hero">L<span data-ka="gold"></span>VLIFE</div>
+    <div class="submark">love life &nbsp;·&nbsp; live more</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Ka symbol standalone -->
+  <div class="concept">
+    <div class="section-label">Logomark — The Ka</div>
+    <div class="ka-standalone"><span data-ka="gold"></span></div>
+    <div class="submark">the life force</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Color variations -->
+  <div class="concept">
+    <div class="section-label">Colorways</div>
+    <div class="grid-2col">
+      <div class="concept" style="background:#0a0a0a;padding:30px;border:1px solid #222;border-radius:4px;">
+        <div class="wordmark">L<span data-ka="gold"></span>VLIFE</div>
+        <div style="font-size:10px;color:#555;letter-spacing:3px;">DARK + GOLD</div>
+      </div>
+      <div class="concept" style="background:#f5f0e8;padding:30px 40px;border-radius:4px;">
+        <div class="wordmark" style="color:#1a1a1a;">L<span data-ka="darkgold"></span>VLIFE</div>
+        <div style="font-size:10px;color:#999;letter-spacing:3px;">LIGHT + ANTIQUE GOLD</div>
+      </div>
+      <div class="concept" style="background:#1a1510;padding:30px 40px;border-radius:4px;">
+        <div class="wordmark" style="color:#d4a849;">L<span data-ka="white"></span>VLIFE</div>
+        <div style="font-size:10px;color:#665a3a;letter-spacing:3px;">GOLD + WHITE KA</div>
+      </div>
+      <div class="concept" style="background:#c45a3c;padding:30px 40px;border-radius:4px;">
+        <div class="wordmark" style="color:#fff;">L<span data-ka="black"></span>VLIFE</div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.5);letter-spacing:3px;">EMBER + BLACK KA</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Sub-brands -->
+  <div class="concept">
+    <div class="section-label">Sub-brands</div>
+    <div style="display:flex;flex-direction:column;gap:24px;align-items:center;">
+      <div class="subbrand">PL<span data-ka="gold"></span>S ONE <span class="subbrand-suffix">RECORDS</span></div>
+      <div class="subbrand">L<span data-ka="gold"></span>VLIFE <span class="subbrand-suffix">MANAGEMENT</span></div>
+      <div class="subbrand" style="color: #4a9eff;">MY CYBERLIFE <span class="subbrand-suffix" style="color:#555;">IT SERVICES</span></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Color palette -->
+  <div class="concept">
+    <div class="section-label">Color Palette</div>
+    <div class="palette">
+      <div class="swatch" style="background:#0a0a0a;color:#555;border:1px solid #222;">VOID<br>#0A0A0A</div>
+      <div class="swatch" style="background:#1a1a1a;color:#555;">OBSIDIAN<br>#1A1A1A</div>
+      <div class="swatch" style="background:#d4a849;color:#1a1a1a;">PHARAOH<br>#D4A849</div>
+      <div class="swatch" style="background:#8b6914;color:#d4a849;">ANTIQUE<br>#8B6914</div>
+      <div class="swatch" style="background:#c45a3c;color:#fff;">EMBER<br>#C45A3C</div>
+      <div class="swatch" style="background:#f5f0e8;color:#1a1a1a;">PAPYRUS<br>#F5F0E8</div>
+      <div class="swatch" style="background:#f0f0f0;color:#1a1a1a;">LINEN<br>#F0F0F0</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Typography -->
+  <div class="concept">
+    <div class="section-label">Typography Direction</div>
+    <div style="max-width:500px;text-align:center;color:#777;font-size:13px;line-height:1.8;">
+      Primary: <strong style="color:#f0f0f0;">Helvetica Now Display Black</strong> or <strong style="color:#f0f0f0;">Arial Black</strong><br>
+      Tight tracking · All caps · Ka glyph replaces U<br><br>
+      Body: <strong style="color:#f0f0f0;">Inter</strong> or <strong style="color:#f0f0f0;">Helvetica Now Text</strong><br>
+      Clean, geometric, readable<br><br>
+      Accent: <strong style="color:#d4a849;">Hieroglyphic marks &amp; Hurufiyya-inspired letterforms</strong><br>
+      Used as decorative borders, section dividers, watermarks
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Brand philosophy -->
+  <div class="concept">
+    <div class="section-label">Brand Philosophy</div>
+    <div style="max-width:550px;text-align:center;color:#999;font-size:14px;line-height:2;">
+      <span style="color:#d4a849;font-weight:900;font-size:18px;">The Ka</span> is the ancient Egyptian life force —<br>
+      the vital spark that persists through everything.<br><br>
+      <em style="color:#f0f0f0;">"You have more life. That is the blessing."</em><br><br>
+      L<span style="color:#d4a849;font-weight:900;">𓂓</span>VLIFE exists to celebrate that truth —<br>
+      through music, through technology, through creation.
+    </div>
+  </div>
+
+</body>
+</html>

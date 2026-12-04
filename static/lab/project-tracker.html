@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Tracker — Plus One Records & My Cyberlife</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,600&family=IM+Fell+English:ital@0;1&family=Courier+Prime:wght@400;700&display=swap');
+
+/* ===== 1930s LEDGER / NOIR MAFIA THEME =====
+   Prohibition-era accounting books.
+   Art deco geometry, sepia tones, fountain pen ink.
+   The Family's books. Handle with discretion.
+   ============================================= */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ledger-cream: #f5eed6;
+  --ledger-line: #c4b896;
+  --ledger-blue: #b8c8d8;
+  --ledger-red: #d4a0a0;
+  --ink: #1a1812;
+  --ink-faded: #4a4438;
+  --ink-light: #7a7262;
+  --sepia: #8b7d5e;
+  --bourbon: #a0784c;
+  --old-gold: #c4a44a;
+  --blood-red: #8b2020;
+  --smoke: #6a6258;
+  --emerald: #2a6a3a;
+  --emerald-faded: #4a7a52;
+  --steel: #4a5a6a;
+  --pinstripe: #3a3832;
+  --deco-gold: #c4a44a;
+  --paper-shadow: rgba(26,24,18,0.15);
+}
+
+html { font-size: 15px; scroll-behavior: smooth; }
+
+body {
+  /* Aged ledger paper with ruled lines */
+  background: var(--ledger-cream);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 31px,
+      var(--ledger-line) 31px,
+      var(--ledger-line) 32px
+    ),
+    /* Red margin line */
+    linear-gradient(90deg, transparent 79px, var(--ledger-red) 79px, var(--ledger-red) 80px, transparent 80px),
+    /* Subtle age spots */
+    radial-gradient(ellipse at 15% 20%, rgba(139,125,94,0.08), transparent 40%),
+    radial-gradient(ellipse at 75% 60%, rgba(139,125,94,0.06), transparent 35%),
+    radial-gradient(ellipse at 50% 80%, rgba(139,125,94,0.05), transparent 30%);
+  color: var(--ink);
+  font-family: 'IM Fell English', serif;
+  font-size: 14px;
+  padding: 48px 24px 48px 100px;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 100vh;
+  line-height: 32px; /* Match the ruled lines */
+}
+
+/* Page edge staining */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    linear-gradient(90deg, rgba(139,125,94,0.1) 0%, transparent 5%),
+    linear-gradient(270deg, rgba(139,125,94,0.06) 0%, transparent 3%),
+    linear-gradient(180deg, rgba(139,125,94,0.08) 0%, transparent 4%),
+    linear-gradient(0deg, rgba(139,125,94,0.1) 0%, transparent 5%);
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Art deco corner ornaments */
+body::after {
+  content: '';
+  position: fixed;
+  top: 16px; left: 16px;
+  width: 60px; height: 60px;
+  border-left: 3px double var(--deco-gold);
+  border-top: 3px double var(--deco-gold);
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* Second corner */
+.corner-br {
+  position: fixed;
+  bottom: 16px; right: 16px;
+  width: 60px; height: 60px;
+  border-right: 3px double var(--deco-gold);
+  border-bottom: 3px double var(--deco-gold);
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Playfair Display', serif;
+  color: var(--ink);
+  letter-spacing: 0.03em;
+}
+
+a { color: var(--bourbon); text-decoration: none; }
+
+/* ===== BACK LINK ===== */
+.back-link {
+  display: inline-block;
+  font-family: 'IM Fell English', serif;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--bourbon);
+  text-decoration: none;
+  margin-bottom: 8px;
+  animation: back-nudge 4s ease-in-out infinite;
+  transition: color 0.2s;
+}
+.back-link:hover { color: var(--blood-red); }
+@keyframes back-nudge {
+  0%, 90%, 100% { transform: translateX(0); }
+  93% { transform: translateX(-3px); }
+  96% { transform: translateX(0); }
+}
+
+/* ===== HEADER ===== */
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 900;
+  font-style: italic;
+  color: var(--ink);
+  margin-bottom: 4px;
+  line-height: 1.2;
+  position: relative;
+}
+/* Art deco underline */
+h1::after {
+  content: '';
+  display: block;
+  width: 200px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--deco-gold), transparent);
+  margin-top: 8px;
+}
+
+.subtitle {
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  color: var(--ink-light);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+  padding-left: 2px;
+}
+
+/* ===== TIME BAR ===== */
+.time-bar {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  background: rgba(26,24,18,0.04);
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  padding: 20px 24px;
+  margin-bottom: 40px;
+  position: relative;
+}
+/* Ledger stamp effect */
+.time-bar::before {
+  content: 'CONFIDENTIAL';
+  position: absolute;
+  top: 50%; right: 24px;
+  transform: translateY(-50%) rotate(-8deg);
+  font-family: 'Courier Prime', monospace;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--blood-red);
+  opacity: 0.12;
+  border: 3px solid var(--blood-red);
+  padding: 4px 12px;
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.time-stat { display: flex; flex-direction: column; gap: 2px; }
+
+.time-label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  color: var(--ink-light);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.time-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--ink);
+  animation: ink-breathe 5s ease-in-out infinite;
+}
+.time-value.secondary {
+  font-size: 18px;
+  color: var(--ink-faded);
+  animation: none;
+}
+@keyframes ink-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* ===== PROGRESS BAR ===== */
+.progress-container {
+  background: rgba(26,24,18,0.08);
+  border: 1px solid var(--ink-light);
+  height: 10px;
+  width: 100%;
+  margin-top: 6px;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--bourbon), var(--old-gold));
+  transition: width 0.5s;
+  position: relative;
+}
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%; width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  animation: ledger-shimmer 4s ease-in-out infinite;
+}
+@keyframes ledger-shimmer {
+  0% { left: -100%; }
+  100% { left: 200%; }
+}
+
+/* ===== SECTION HEADINGS (h2) ===== */
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 48px 0 16px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--ink);
+  position: relative;
+}
+/* Art deco diamond ornament */
+h2::after {
+  content: '◆';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ledger-cream);
+  padding: 0 8px;
+  color: var(--deco-gold);
+  font-size: 10px;
+}
+
+/* ===== TABLES (The Ledger) ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 32px;
+  font-family: 'IM Fell English', serif;
+  background: transparent;
+}
+
+th {
+  text-align: left;
+  padding: 10px 14px;
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  border-bottom: 2px solid var(--ink);
+  font-weight: 700;
+}
+
+td {
+  padding: 8px 14px;
+  border-bottom: 1px solid rgba(26,24,18,0.1);
+  vertical-align: top;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+tr:hover td {
+  background: rgba(196,164,74,0.06);
+}
+
+/* Alternate tint for ledger feel */
+tr:nth-child(even) td {
+  background: rgba(26,24,18,0.02);
+}
+tr:nth-child(even):hover td {
+  background: rgba(196,164,74,0.08);
+}
+
+td strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* ===== STATUS BADGES ===== */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: 1px solid;
+}
+.badge-done {
+  background: rgba(42,106,58,0.08);
+  color: var(--emerald);
+  border-color: var(--emerald-faded);
+}
+.badge-progress {
+  background: rgba(160,120,76,0.08);
+  color: var(--bourbon);
+  border-color: var(--bourbon);
+  animation: badge-pulse 3s ease-in-out infinite;
+}
+@keyframes badge-pulse {
+  0%, 100% { box-shadow: none; }
+  50% { box-shadow: 0 0 6px rgba(160,120,76,0.2); }
+}
+.badge-waiting {
+  background: rgba(74,90,106,0.08);
+  color: var(--steel);
+  border-color: var(--steel);
+}
+.badge-todo {
+  background: rgba(26,24,18,0.04);
+  color: var(--ink-light);
+  border-color: rgba(26,24,18,0.2);
+}
+.badge-blocked {
+  background: rgba(139,32,32,0.06);
+  color: var(--blood-red);
+  border-color: var(--blood-red);
+}
+.badge-user {
+  background: rgba(139,32,32,0.06);
+  color: var(--blood-red);
+  border-color: var(--blood-red);
+  font-weight: 700;
+  animation: badge-urgent 2s ease-in-out infinite;
+}
+@keyframes badge-urgent {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* ===== PRIORITY ===== */
+.pri-high {
+  color: var(--blood-red);
+  font-weight: 700;
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+}
+.pri-med {
+  color: var(--bourbon);
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+}
+.pri-low {
+  color: var(--ink-light);
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+}
+
+/* ===== FINANCIAL ===== */
+.cost {
+  color: var(--emerald);
+  font-weight: 700;
+  font-family: 'Courier Prime', monospace;
+}
+.cost-pending {
+  color: var(--ink-light);
+  font-family: 'Courier Prime', monospace;
+}
+
+/* ===== NOTES ===== */
+.note {
+  font-size: 13px;
+  color: var(--ink-light);
+  font-style: italic;
+  margin-top: 4px;
+}
+
+/* ===== DIVIDER ===== */
+.divider {
+  height: 0;
+  border: none;
+  border-top: 2px solid var(--ink);
+  margin: 48px 0;
+  position: relative;
+}
+.divider::after {
+  content: '◆ ◆ ◆';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ledger-cream);
+  padding: 0 12px;
+  color: var(--deco-gold);
+  font-size: 8px;
+  letter-spacing: 6px;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: 12px;
+  color: var(--ink-light);
+  padding: 32px;
+  opacity: 0.5;
+}
+
+/* ===== AMBIENT: Smoke wisps ===== */
+.smoke-wisp {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.04;
+  font-size: 60px;
+  filter: blur(2px);
+}
+@keyframes smoke-rise-1 {
+  0% { transform: translateY(0) translateX(0) scale(1); opacity: 0.04; }
+  50% { transform: translateY(-80px) translateX(20px) scale(1.3); opacity: 0.06; }
+  100% { transform: translateY(-160px) translateX(-10px) scale(1.5); opacity: 0; }
+}
+@keyframes smoke-rise-2 {
+  0% { transform: translateY(0) translateX(0) scale(1); opacity: 0.03; }
+  50% { transform: translateY(-100px) translateX(-15px) scale(1.2); opacity: 0.05; }
+  100% { transform: translateY(-200px) translateX(10px) scale(1.6); opacity: 0; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  body { padding: 24px 16px 24px 16px; }
+  .time-bar { flex-direction: column; gap: 16px; }
+  .time-bar::before { display: none; }
+  table { font-size: 12px; }
+  td, th { padding: 8px 6px; }
+  h1 { font-size: 28px; }
+  /* Hide margin line on mobile */
+  body {
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 31px, var(--ledger-line) 31px, var(--ledger-line) 32px),
+      radial-gradient(ellipse at 15% 20%, rgba(139,125,94,0.08), transparent 40%),
+      radial-gradient(ellipse at 75% 60%, rgba(139,125,94,0.06), transparent 35%);
+    padding-left: 16px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Art deco corner -->
+<div class="corner-br"></div>
+
+<!-- Smoke wisps -->
+<div class="smoke-wisp" style="bottom:15%;right:8%;animation:smoke-rise-1 12s ease-in-out infinite;">🌫️</div>
+<div class="smoke-wisp" style="bottom:25%;left:5%;animation:smoke-rise-2 15s ease-in-out infinite;animation-delay:-5s;">🌫️</div>
+<div class="smoke-wisp" style="bottom:40%;right:15%;animation:smoke-rise-1 18s ease-in-out infinite;animation-delay:-8s;">🌫️</div>
+
+<a href="apps.html" class="back-link">◄ Return to the Office</a>
+<h1>The Ledger</h1>
+<div class="subtitle">Plus One Records &amp; My Cyberlife — Business Operations</div>
+
+<!-- Time Tracker -->
+<div class="time-bar">
+  <div class="time-stat">
+    <div class="time-label">Project Start</div>
+    <div class="time-value secondary">2 Jun 2026</div>
+  </div>
+  <div class="time-stat">
+    <div class="time-label">Infrastructure Since</div>
+    <div class="time-value secondary">24 Mar 2026</div>
+  </div>
+  <div class="time-stat">
+    <div class="time-label">Session Today</div>
+    <div class="time-value">~8 hrs</div>
+  </div>
+  <div class="time-stat">
+    <div class="time-label">Overall Progress</div>
+    <div class="time-value">25%</div>
+    <div class="progress-container"><div class="progress-fill" style="width:25%"></div></div>
+  </div>
+</div>
+
+<!-- PHASE 0: Infrastructure -->
+<h2>Phase 0 — Infrastructure (VM & Tools)</h2>
+<table>
+  <tr><th>Task</th><th>Status</th><th>Date</th><th>Notes</th></tr>
+  <tr><td>OpenClaw Gateway installed & configured</td><td><span class="badge badge-done">Done</span></td><td>24 Mar</td><td>v2026.5.28, systemd service</td></tr>
+  <tr><td>Nginx reverse proxy + WebSocket</td><td><span class="badge badge-done">Done</span></td><td>24 Mar</td><td>Port 8000 → 18789</td></tr>
+  <tr><td>Telegram bot (@Horusprotobot)</td><td><span class="badge badge-done">Done</span></td><td>24 Mar</td><td>Polling mode, paired with @Gr33dkills</td></tr>
+  <tr><td>Google Gemini API integrated</td><td><span class="badge badge-done">Done</span></td><td>2 Jun</td><td>2.5 Flash (primary) + 2.5 Pro (fallback)</td></tr>
+  <tr><td>IPv6 disabled system-wide</td><td><span class="badge badge-done">Done</span></td><td>2 Jun</td><td>Fixed silent API hangs</td></tr>
+  <tr><td>Usage monitoring + Telegram alerts</td><td><span class="badge badge-done">Done</span></td><td>2 Jun</td><td>Cron: 15min checks + daily 9AM report</td></tr>
+  <tr><td>Whisper audio transcription</td><td><span class="badge badge-done">Done</span></td><td>24 Mar</td><td>Base model, CPU-only, {input} fix applied</td></tr>
+</table>
+
+<!-- PHASE 1: Business Foundations -->
+<h2>Phase 1 — Business Foundations</h2>
+<table>
+  <tr><th>Task</th><th>Status</th><th>Priority</th><th>Owner</th><th>Notes</th></tr>
+  <tr><td>Brand name: <strong>Plus One Records</strong></td><td><span class="badge badge-done">Done</span></td><td></td><td></td><td>Record label. Ka symbol in "U"</td></tr>
+  <tr><td>Brand name: <strong>My Cyberlife</strong></td><td><span class="badge badge-done">Done</span></td><td></td><td></td><td>IT services for music industry</td></tr>
+  <tr><td>Domain availability checked</td><td><span class="badge badge-done">Done</span></td><td></td><td></td><td>All .com.au available for both brands</td></tr>
+  <tr><td>Plus One Records logo concept</td><td><span class="badge badge-done">Done</span></td><td></td><td></td><td>Ka U-glyph, 4 colorways, brand sheet</td></tr>
+  <tr><td>Service tiers defined</td><td><span class="badge badge-done">Done</span></td><td></td><td></td><td>Launch / Grow Into / Future tiers mapped</td></tr>
+  <tr><td>Client acquisition strategy</td><td><span class="badge badge-done">Done</span></td><td></td><td></td><td>3-phase plan: network → presence → content</td></tr>
+  <tr><td>Session recovery knowledge base</td><td><span class="badge badge-done">Done</span></td><td></td><td></td><td>All DAWs, tools, pricing documented</td></tr>
+  <tr>
+    <td>Send Instagram DMs & stories</td>
+    <td><span class="badge badge-user">Your Move</span></td>
+    <td><span class="pri-high">HIGH</span></td>
+    <td>You</td>
+    <td>Templates provided. This is step #1 — do before anything else</td>
+  </tr>
+  <tr>
+    <td>Get first paying client</td>
+    <td><span class="badge badge-waiting">Waiting</span></td>
+    <td><span class="pri-high">HIGH</span></td>
+    <td>You</td>
+    <td>Blocked by: Instagram outreach. Goal: 1 client before registering business</td>
+  </tr>
+</table>
+
+<!-- PHASE 2: Registration & Admin -->
+<h2>Phase 2 — Registration & Admin (after first client)</h2>
+<table>
+  <tr><th>Task</th><th>Status</th><th>Est. Cost</th><th>Owner</th><th>Notes</th></tr>
+  <tr><td>Register ABN (sole trader)</td><td><span class="badge badge-todo">Todo</span></td><td><span class="cost">Free</span></td><td>You</td><td>abr.business.gov.au — 10 min</td></tr>
+  <tr><td>Register business name: My Cyberlife</td><td><span class="badge badge-todo">Todo</span></td><td><span class="cost-pending">$39/yr</span></td><td>You</td><td>Via ASIC</td></tr>
+  <tr><td>Register business name: Plus One Records</td><td><span class="badge badge-todo">Todo</span></td><td><span class="cost-pending">$39/yr</span></td><td>You</td><td>Via ASIC</td></tr>
+  <tr><td>Register GST (optional until $75k)</td><td><span class="badge badge-todo">Todo</span></td><td><span class="cost">Free</span></td><td>You</td><td>Recommended — looks professional</td></tr>
+  <tr><td>Buy domain: mycyberlife.com.au</td><td><span class="badge badge-todo">Todo</span></td><td><span class="cost-pending">~$17/yr</span></td><td>You</td><td>VentraIP or Namecheap</td></tr>
+  <tr><td>Buy domain: mycyberlife.au</td><td><span class="badge badge-todo">Todo</span></td><td><span class="cost-pending">~$17/yr</span></td><td>You</td><td>Redirect to .com.au</td></tr>
+  <tr><td>Buy domain: plusonerecords.com.au</td><td><span class="badge badge-todo">Todo</span></td><td><span class="cost-pending">~$17/yr</span></td><td>You</td><td>Grab now, build later</td></tr>
+  <tr><td>Buy domain: plusonerecords.com</td><td><span class="badge badge-todo">Todo</span></td><td><span class="cost-pending">~$15/yr</span></td><td>You</td><td>Rare clean .com — grab it</td></tr>
+  <tr><td>Open business bank account</td><td><span class="badge badge-todo">Todo</span></td><td><span class="cost">Free</span></td><td>You</td><td>Up, CBA, NAB — separate from personal</td></tr>
+  <tr><td>Set up Google Workspace email</td><td><span class="badge badge-todo">Todo</span></td><td><span class="cost-pending">$10.80/mo</span></td><td>Shelley</td><td>After domain purchase</td></tr>
+  <tr><td>Set up accounting (Wave or Xero)</td><td><span class="badge badge-todo">Todo</span></td><td><span class="cost">Free–$34/mo</span></td><td>You</td><td>Wave is free, Xero is better</td></tr>
+  <tr><td>Public liability insurance</td><td><span class="badge badge-todo">Todo</span></td><td><span class="cost-pending">~$400/yr</span></td><td>You</td><td>Required for on-site work</td></tr>
+  <tr><td>Professional indemnity insurance</td><td><span class="badge badge-todo">Todo</span></td><td><span class="cost-pending">~$500/yr</span></td><td>You</td><td>Covers IT advice liability</td></tr>
+</table>
+
+<!-- PHASE 3: Brand & Web -->
+<h2>Phase 3 — Brand Identity & Website</h2>
+<table>
+  <tr><th>Task</th><th>Status</th><th>Priority</th><th>Owner</th><th>Notes</th></tr>
+  <tr><td>My Cyberlife brand identity</td><td><span class="badge badge-todo">Todo</span></td><td><span class="pri-med">MED</span></td><td>Shelley</td><td>New visual language — music-tech, not Egyptian</td></tr>
+  <tr><td>My Cyberlife website (Next.js)</td><td><span class="badge badge-todo">Todo</span></td><td><span class="pri-med">MED</span></td><td>Shelley</td><td>Service pages, contact, about</td></tr>
+  <tr><td>Privacy policy & terms</td><td><span class="badge badge-todo">Todo</span></td><td><span class="pri-low">LOW</span></td><td>Shelley</td><td>Legally required in AU</td></tr>
+  <tr><td>Client service agreement template</td><td><span class="badge badge-todo">Todo</span></td><td><span class="pri-med">MED</span></td><td>Shelley</td><td>Scope, terms, payment, liability</td></tr>
+  <tr><td>Social media accounts setup</td><td><span class="badge badge-todo">Todo</span></td><td><span class="pri-low">LOW</span></td><td>You</td><td>IG, LinkedIn, FB, TikTok</td></tr>
+  <tr><td>Plus One Records brand identity</td><td><span class="badge badge-progress">In Progress</span></td><td><span class="pri-low">LOW</span></td><td>Shelley</td><td>Logo concept done, full guide pending</td></tr>
+  <tr><td>Plus One Records website</td><td><span class="badge badge-todo">Todo</span></td><td><span class="pri-low">LOW</span></td><td>Shelley</td><td>Phase 2 — after IT business is generating</td></tr>
+      <tr><td>Greedkills artist branding</td><td><span class="badge badge-todo">Todo</span></td><td><span class="pri-low">LOW</span></td><td>Shelley</td><td>Artist name locked. All domains available. Egyptian/dark aesthetic.</td></tr>
+      <tr><td>Greedkills merch — Mega Man villain concept</td><td><span class="badge badge-todo">Todo</span></td><td><span class="pri-low">LOW</span></td><td>Shelley + You</td><td>8-bit boss sprite, retro game art style. T-shirts, posters, stickers. Pixel art pharaoh with ankh weapon. Could do a whole "select your boss" screen with album tracks as stages.</td></tr>
+</table>
+
+<!-- PHASE 4: Growth -->
+<h2>Phase 4 — Growth & Operations</h2>
+<table>
+  <tr><th>Task</th><th>Status</th><th>Priority</th><th>Owner</th><th>Notes</th></tr>
+  <tr><td>Join QMusic (QLD Music Network)</td><td><span class="badge badge-todo">Todo</span></td><td><span class="pri-med">MED</span></td><td>You</td><td>~$55/yr — networking, directory, events</td></tr>
+  <tr><td>Content creation (TikTok/Reels)</td><td><span class="badge badge-todo">Todo</span></td><td><span class="pri-med">MED</span></td><td>You</td><td>Tech tips for producers = free marketing</td></tr>
+  <tr><td>Studio cold outreach (Brisbane)</td><td><span class="badge badge-todo">Todo</span></td><td><span class="pri-med">MED</span></td><td>You</td><td>Visit 5-10 studios, offer free audit</td></tr>
+  <tr><td>Ticketing/CRM system</td><td><span class="badge badge-todo">Todo</span></td><td><span class="pri-low">LOW</span></td><td>Shelley</td><td>Freshdesk free tier or Trello</td></tr>
+  <tr><td>Remote support tool (RustDesk)</td><td><span class="badge badge-todo">Todo</span></td><td><span class="pri-low">LOW</span></td><td>Shelley</td><td>Self-hosted on this VM</td></tr>
+  <tr><td>BIGSOUND 2026 (Brisbane)</td><td><span class="badge badge-todo">Todo</span></td><td><span class="pri-med">MED</span></td><td>You</td><td>Check dates — volunteer or attend</td></tr>
+</table>
+
+<div class="divider"></div>
+
+<!-- Financial Summary -->
+<h2>Financial Summary</h2>
+<table>
+  <tr><th>Category</th><th>Year 1 Cost</th><th>Status</th></tr>
+  <tr><td>Business names (x2)</td><td><span class="cost-pending">$78</span></td><td><span class="badge badge-todo">Todo</span></td></tr>
+  <tr><td>Domains (x4)</td><td><span class="cost-pending">~$66</span></td><td><span class="badge badge-todo">Todo</span></td></tr>
+  <tr><td>Google Workspace</td><td><span class="cost-pending">~$130</span></td><td><span class="badge badge-todo">Todo</span></td></tr>
+  <tr><td>Insurance (PL + PI)</td><td><span class="cost-pending">~$900</span></td><td><span class="badge badge-todo">Todo</span></td></tr>
+  <tr><td>QMusic membership</td><td><span class="cost-pending">~$55</span></td><td><span class="badge badge-todo">Todo</span></td></tr>
+  <tr><td>Accounting (Wave)</td><td><span class="cost">Free</span></td><td><span class="badge badge-todo">Todo</span></td></tr>
+  <tr><td><strong>Total Year 1</strong></td><td><strong><span class="cost-pending">~$1,229</span></strong></td><td></td></tr>
+</table>
+
+<!-- Revenue Goals -->
+<h2>Revenue Goals</h2>
+<table>
+  <tr><th>Milestone</th><th>Target</th><th>Status</th><th>How</th></tr>
+  <tr><td>First client</td><td>$100-200</td><td><span class="badge badge-waiting">Waiting</span></td><td>Instagram outreach → free audit → paid fix</td></tr>
+  <tr><td>5 recurring clients</td><td>$1,000-1,500/mo</td><td><span class="badge badge-todo">Todo</span></td><td>Studio retainers + artist support</td></tr>
+  <tr><td>Break even on costs</td><td>$1,229 total</td><td><span class="badge badge-todo">Todo</span></td><td>~3-4 months at $300-400/mo revenue</td></tr>
+  <tr><td>Replace income</td><td>$5,000/mo</td><td><span class="badge badge-todo">Todo</span></td><td>7 retainers + 4 jobs/mo</td></tr>
+  <tr><td>Scale</td><td>$10,000/mo</td><td><span class="badge badge-todo">Todo</span></td><td>Premium clients + custom dev + label revenue</td></tr>
+</table>
+
+<div class="divider"></div>
+
+<div class="footer">
+  Last entry: 2 June 1926 &mdash; Recorded by the Accountant, Room 808
+</div>
+
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API Usage & Cost Tracker</title>
+<script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0a0a0a; color: #e0e0e0;
+    font-family: 'Inter', sans-serif; font-size: 14px;
+    padding: 40px 20px; max-width: 1100px; margin: 0 auto;
+  }
+  h1 { font-size: 28px; font-weight: 900; margin-bottom: 8px; color: #fff; }
+  .subtitle { color: #666; font-size: 13px; margin-bottom: 40px; letter-spacing: 2px; text-transform: uppercase; }
+  h2 { font-size: 16px; font-weight: 700; color: #d4a849; margin: 40px 0 16px; letter-spacing: 3px; text-transform: uppercase; }
+
+  .summary-bar {
+    display: flex; gap: 24px; flex-wrap: wrap;
+    background: #141414; border-radius: 8px; padding: 20px 24px;
+    margin-bottom: 40px; border: 1px solid #222;
+  }
+  .stat { display: flex; flex-direction: column; gap: 4px; }
+  .stat-label { font-size: 11px; color: #666; letter-spacing: 2px; text-transform: uppercase; }
+  .stat-value { font-size: 24px; font-weight: 900; color: #d4a849; }
+  .stat-value.white { color: #f0f0f0; }
+
+  table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+  th {
+    text-align: left; padding: 10px 12px; font-size: 11px;
+    letter-spacing: 2px; text-transform: uppercase; color: #666;
+    border-bottom: 2px solid #222; font-weight: 600;
+  }
+  td {
+    padding: 10px 12px; border-bottom: 1px solid #1a1a1a;
+    font-variant-numeric: tabular-nums;
+  }
+  tr:hover td { background: #111; }
+  .cost { color: #4ade80; font-weight: 600; }
+  .tokens { color: #d4a849; }
+  .model { color: #6b8afd; }
+
+  #chart { margin: 20px 0 40px; }
+  #cumulative-chart { margin: 20px 0 40px; }
+
+  .divider { height: 1px; background: #222; margin: 40px 0; }
+  .note { font-size: 12px; color: #555; margin-top: 8px; }
+  .footer { color: #444; font-size: 12px; text-align: center; padding: 20px; }
+</style>
+</head>
+<body>
+
+<h1>API Usage & Cost Tracker</h1>
+<div class="subtitle">Google Gemini — Daily Spend Monitoring</div>
+
+<div class="summary-bar">
+  <div class="stat">
+    <div class="stat-label">Today's Spend</div>
+    <div class="stat-value">$0.07</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Cumulative</div>
+    <div class="stat-value">$0.07</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Requests Today</div>
+    <div class="stat-value white">12</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Tokens Today</div>
+    <div class="stat-value white">224,196</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Active Model</div>
+    <div class="stat-value white" style="font-size:16px;">Gemini 2.5 Flash</div>
+  </div>
+</div>
+
+<!-- Daily Cost Chart -->
+<h2>Daily Spend (USD)</h2>
+<div id="chart"></div>
+
+<!-- Cumulative Chart -->
+<h2>Cumulative Spend (USD)</h2>
+<div id="cumulative-chart"></div>
+
+<div class="divider"></div>
+
+<!-- Daily Log Table -->
+<h2>Daily Log</h2>
+<table>
+  <tr>
+    <th>Date</th>
+    <th>Model</th>
+    <th>Requests</th>
+    <th>Input Tokens</th>
+    <th>Output Tokens</th>
+    <th>Thinking Tokens (est)</th>
+    <th>Total Tokens</th>
+    <th>Cost (USD)</th>
+    <th>Cumulative</th>
+  </tr>
+  <tr>
+    <td>2 Jun 2026</td>
+    <td><span class="model">gemini-2.5-flash</span></td>
+    <td>12</td>
+    <td><span class="tokens">49,475</span></td>
+    <td><span class="tokens">2,771</span></td>
+    <td><span class="tokens">~15,571</span></td>
+    <td><span class="tokens">224,196</span></td>
+    <td><span class="cost">$0.07</span></td>
+    <td><span class="cost">$0.07</span></td>
+  </tr>
+</table>
+
+<div class="note">
+  * Thinking tokens estimated from cost difference (OpenClaw doesn't expose thinking usage).<br>
+  * Cost verified against Google AI Studio dashboard.<br>
+  * Pricing: Input $0.15/1M · Output $0.60/1M · Cache Read $0.0375/1M · Thinking Output $3.50/1M
+</div>
+
+<div class="divider"></div>
+
+<!-- Cost Breakdown -->
+<h2>Cost Breakdown — 2 Jun 2026</h2>
+<table>
+  <tr><th>Component</th><th>Tokens</th><th>Rate (per 1M)</th><th>Cost</th><th>% of Total</th></tr>
+  <tr><td>Input tokens</td><td><span class="tokens">49,475</span></td><td>$0.15</td><td><span class="cost">$0.0074</span></td><td>10.6%</td></tr>
+  <tr><td>Output tokens</td><td><span class="tokens">2,771</span></td><td>$0.60</td><td><span class="cost">$0.0017</span></td><td>2.4%</td></tr>
+  <tr><td>Cache read</td><td><span class="tokens">171,950</span></td><td>$0.0375</td><td><span class="cost">$0.0064</span></td><td>9.2%</td></tr>
+  <tr><td>Thinking output (est)</td><td><span class="tokens">~15,571</span></td><td>$3.50</td><td><span class="cost">$0.0545</span></td><td>77.8%</td></tr>
+  <tr><td><strong>Total</strong></td><td></td><td></td><td><strong><span class="cost">$0.07</span></strong></td><td>100%</td></tr>
+</table>
+
+<div class="note">💡 Thinking tokens are 78% of your cost. For simple tasks, turning off thinking would cut spend by ~4x.</div>
+
+<div class="divider"></div>
+<div class="footer">Last updated: 2 June 2026 · Auto-updated by usage-monitor.sh</div>
+
+<script>
+const dailyData = [
+  {"date": "2026-06-02", "cost": 0.07, "requests": 12, "tokens": 224196}
+];
+
+const cumulativeData = dailyData.reduce((acc, d, i) => {
+  const prev = i > 0 ? acc[i-1].cumulative : 0;
+  acc.push({date: d.date, cumulative: prev + d.cost});
+  return acc;
+}, []);
+
+// Daily spend bar chart
+vegaEmbed('#chart', {
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "data": {"values": dailyData},
+  "width": "container",
+  "height": 250,
+  "background": "#0a0a0a",
+  "mark": {"type": "bar", "color": "#d4a849", "cornerRadiusEnd": 4},
+  "encoding": {
+    "x": {"field": "date", "type": "temporal", "axis": {"title": null, "labelColor": "#666", "gridColor": "#1a1a1a", "domainColor": "#333", "format": "%d %b"}},
+    "y": {"field": "cost", "type": "quantitative", "axis": {"title": "USD", "labelColor": "#666", "gridColor": "#1a1a1a", "domainColor": "#333", "format": "$.2f"}},
+    "tooltip": [
+      {"field": "date", "type": "temporal", "title": "Date", "format": "%d %b %Y"},
+      {"field": "cost", "type": "quantitative", "title": "Cost", "format": "$.4f"},
+      {"field": "requests", "type": "quantitative", "title": "Requests"},
+      {"field": "tokens", "type": "quantitative", "title": "Tokens", "format": ","}
+    ]
+  },
+  "config": {"view": {"stroke": null}}
+}, {actions: false});
+
+// Cumulative line chart
+vegaEmbed('#cumulative-chart', {
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "data": {"values": cumulativeData},
+  "width": "container",
+  "height": 250,
+  "background": "#0a0a0a",
+  "layer": [
+    {
+      "mark": {"type": "area", "color": "#d4a849", "opacity": 0.15, "line": {"color": "#d4a849", "strokeWidth": 2}},
+      "encoding": {
+        "x": {"field": "date", "type": "temporal", "axis": {"title": null, "labelColor": "#666", "gridColor": "#1a1a1a", "domainColor": "#333", "format": "%d %b"}},
+        "y": {"field": "cumulative", "type": "quantitative", "axis": {"title": "Cumulative USD", "labelColor": "#666", "gridColor": "#1a1a1a", "domainColor": "#333", "format": "$.2f"}}
+      }
+    },
+    {
+      "mark": {"type": "point", "color": "#d4a849", "size": 60, "filled": true},
+      "encoding": {
+        "x": {"field": "date", "type": "temporal"},
+        "y": {"field": "cumulative", "type": "quantitative"},
+        "tooltip": [
+          {"field": "date", "type": "temporal", "title": "Date", "format": "%d %b %Y"},
+          {"field": "cumulative", "type": "quantitative", "title": "Cumulative", "format": "$.4f"}
+        ]
+      }
+    }
+  ],
+  "config": {"view": {"stroke": null}}
+}, {actions: false});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greedkills — Brand Hub</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@400;600;700;800&family=Instrument+Serif&family=Climate+Crisis&family=Pixelify+Sans:wght@400;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --sidebar-w: 260px;
+    --bg: #0A0A0A;
+    --bg2: #111;
+    --accent: #C9A84C;
+    --accent-muted: rgba(201,168,76,0.3);
+    --text: #e0e0e0;
+    --text-muted: #555;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: var(--sidebar-w);
+    height: 100vh;
+    background: #0d0d0d;
+    border-right: 1px solid #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+    transition: transform 0.3s;
+  }
+  .sidebar::-webkit-scrollbar { display: none; }
+
+  .sidebar-header {
+    padding: 24px 20px 20px;
+    border-bottom: 1px solid #1a1a1a;
+  }
+
+  .logo-mark {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+
+  .logo-icon {
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .logo-text {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    color: #fff;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+
+  .logo-sub {
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  /* NAV SECTIONS */
+  .nav-section {
+    padding: 16px 12px 8px;
+  }
+
+  .nav-section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 0 8px 8px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+    margin-bottom: 2px;
+  }
+
+  .nav-item:hover {
+    background: rgba(255,255,255,0.03);
+    border-color: rgba(255,255,255,0.05);
+  }
+
+  .nav-item.active {
+    background: rgba(201,168,76,0.08);
+    border-color: rgba(201,168,76,0.15);
+  }
+
+  .nav-icon {
+    width: 32px; height: 32px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+
+  .nav-item.active .nav-icon {
+    background: rgba(201,168,76,0.15);
+  }
+
+  .nav-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #999;
+    transition: color 0.2s;
+  }
+
+  .nav-item.active .nav-label {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .nav-item:hover .nav-label {
+    color: #ccc;
+  }
+
+  .nav-badge {
+    margin-left: auto;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: rgba(201,168,76,0.1);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .nav-badge-new {
+    background: rgba(74,222,128,0.1);
+    color: #4ade80;
+  }
+
+  /* SIDEBAR FOOTER */
+  .sidebar-footer {
+    margin-top: auto;
+    padding: 16px 20px;
+    border-top: 1px solid #1a1a1a;
+  }
+
+  .sidebar-footer-text {
+    font-size: 10px;
+    color: #333;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    line-height: 1.6;
+  }
+
+  .status-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #4ade80;
+    display: inline-block;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+
+  /* MAIN CONTENT */
+  .main {
+    flex: 1;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--bg);
+  }
+
+  /* TOP BAR */
+  .topbar {
+    height: 48px;
+    background: rgba(10,10,10,0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #1a1a1a;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .topbar-hamburger {
+    display: none;
+    background: none; border: none;
+    color: #888; font-size: 20px;
+    cursor: pointer; padding: 4px;
+  }
+
+  .topbar-breadcrumb {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+  }
+
+  .topbar-breadcrumb .crumb-active {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .topbar-actions {
+    margin-left: auto;
+    display: flex; gap: 8px;
+  }
+
+  .topbar-btn {
+    padding: 6px 12px;
+    background: transparent;
+    border: 1px solid #222;
+    color: #888;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+
+  .topbar-btn:hover {
+    border-color: rgba(201,168,76,0.3);
+    color: var(--accent);
+  }
+
+  /* IFRAME CONTAINER */
+  .content-frame {
+    flex: 1;
+    width: 100%;
+    border: none;
+    background: var(--bg);
+  }
+
+  /* WELCOME SCREEN */
+  .welcome {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    overflow-y: auto;
+  }
+
+  .welcome-title {
+    font-family: 'Climate Crisis', cursive;
+    font-size: clamp(36px, 6vw, 64px);
+    color: var(--accent);
+    text-align: center;
+    line-height: 0.9;
+  }
+
+  .welcome-sub {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--accent-muted);
+    margin-top: 16px;
+    text-align: center;
+  }
+
+  .welcome-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    max-width: 800px;
+    width: 100%;
+    margin-top: 48px;
+  }
+
+  .welcome-card {
+    background: #111;
+    border: 1px solid #1a1a1a;
+    border-radius: 8px;
+    padding: 24px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+  }
+
+  .welcome-card:hover {
+    border-color: rgba(201,168,76,0.3);
+    transform: translateY(-2px);
+  }
+
+  .welcome-card-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+  }
+
+  .welcome-card-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: #fff;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .welcome-card-desc {
+    font-size: 11px;
+    color: #666;
+    line-height: 1.5;
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .sidebar {
+      position: fixed;
+      z-index: 1000;
+      transform: translateX(-100%);
+    }
+    .sidebar.open {
+      transform: translateX(0);
+    }
+    .topbar-hamburger {
+      display: block;
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 999;
+      display: none;
+    }
+    .overlay.show {
+      display: block;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo-mark">
+      <div class="logo-icon">
+        <svg width="32" height="40" viewBox="0 0 180 180">
+          <path d="M30 110 L30 55 L55 30 L90 15 L125 30 L150 55 L150 110" fill="none" stroke="#C9A84C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M30 110 Q30 160, 50 165 Q60 140, 70 165 Q80 140, 90 165 Q100 140, 110 165 Q120 140, 130 165 Q150 160, 150 110" fill="none" stroke="#C9A84C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="70" cy="75" r="8" fill="#C9A84C"/>
+          <circle cx="110" cy="75" r="8" fill="#C9A84C"/>
+        </svg>
+      </div>
+      <div class="logo-text">GREED<br>KILLS</div>
+    </div>
+    <div class="logo-sub">Brand Hub</div>
+  </div>
+
+  <!-- Artist Brand -->
+  <div class="nav-section">
+    <div class="nav-section-title">Artist Brand</div>
+    <div class="nav-item active" onclick="navigate('home', this)">
+      <div class="nav-icon">⌂</div>
+      <div class="nav-label">Dashboard</div>
+    </div>
+    <div class="nav-item" onclick="navigate('moodboard', this)">
+      <div class="nav-icon">🎨</div>
+      <div class="nav-label">Mood Board</div>
+      <div class="nav-badge nav-badge-new">5 dirs</div>
+    </div>
+    <div class="nav-item" onclick="navigate('logos', this)">
+      <div class="nav-icon">⬣</div>
+      <div class="nav-label">Logo Concepts</div>
+      <div class="nav-badge nav-badge-new">10</div>
+    </div>
+    <div class="nav-item" onclick="navigate('palettes', this)">
+      <div class="nav-icon">🌈</div>
+      <div class="nav-label">Palette Explorer</div>
+      <div class="nav-badge nav-badge-new">10</div>
+    </div>
+    <div class="nav-item" onclick="navigate('crown', this)">
+      <div class="nav-icon">👑</div>
+      <div class="nav-label">Phantom Crown</div>
+    </div>
+  </div>
+
+  <!-- Record Label -->
+  <div class="nav-section">
+    <div class="nav-section-title">Plus One Records</div>
+    <div class="nav-item" onclick="navigate('plusone', this)">
+      <div class="nav-icon">𓂓</div>
+      <div class="nav-label">Ka Logo + Colorways</div>
+    </div>
+  </div>
+
+  <!-- Resources -->
+  <div class="nav-section">
+    <div class="nav-section-title">Resources</div>
+    <div class="nav-item" onclick="navigate('planner', this)">
+      <div class="nav-icon">📐</div>
+      <div class="nav-label">Release Planner</div>
+    </div>
+    <div class="nav-item" onclick="navigate('command', this)">
+      <div class="nav-icon">🎯</div>
+      <div class="nav-label">Release Command</div>
+      <div class="nav-badge nav-badge-new">New</div>
+    </div>
+    <div class="nav-item" onclick="navigate('handbook', this)">
+      <div class="nav-icon">✍️</div>
+      <div class="nav-label">Lyric Handbook</div>
+    </div>
+    <div class="nav-item" onclick="navigate('release', this)">
+      <div class="nav-icon">🚀</div>
+      <div class="nav-label">EP Release Strategy</div>
+    </div>
+    <div class="nav-item" onclick="navigate('brands', this)">
+      <div class="nav-icon">🤝</div>
+      <div class="nav-label">Brand Partnerships</div>
+    </div>
+    <a class="nav-item" href="apps.html" style="text-decoration:none;color:inherit;">
+      <div class="nav-icon">🧩</div>
+      <div class="nav-label">All Apps →</div>
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-footer-text">
+      <span class="status-dot"></span> Horus VM Online<br>
+      Brisbane · 2026
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <button class="topbar-hamburger" onclick="toggleSidebar()">☰</button>
+    <div class="topbar-breadcrumb">
+      Greedkills <span style="color:#333;">/</span> <span class="crumb-active" id="breadcrumb">Dashboard</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="topbar-btn" onclick="window.open(getCurrentUrl(), '_blank')">Open in New Tab ↗</button>
+    </div>
+  </div>
+
+  <!-- Welcome / Dashboard -->
+  <div class="welcome" id="welcomeScreen">
+    <div class="welcome-title">GREED<br>KILLS</div>
+    <div class="welcome-sub">Brand hub — everything in one place.</div>
+    <div class="welcome-grid">
+      <div class="welcome-card" onclick="navigate('moodboard', document.querySelectorAll('.nav-item')[1])">
+        <div class="welcome-card-icon">🎨</div>
+        <div class="welcome-card-title">Mood Board</div>
+        <div class="welcome-card-desc">Collage-style brand identity with 8 switchable palettes</div>
+      </div>
+      <div class="welcome-card" onclick="navigate('logos', document.querySelectorAll('.nav-item')[2])">
+        <div class="welcome-card-icon">⬣</div>
+        <div class="welcome-card-title">Logo Concepts</div>
+        <div class="welcome-card-desc">6 icon directions with size tests</div>
+      </div>
+      <div class="welcome-card" onclick="navigate('palettes', document.querySelectorAll('.nav-item')[3])">
+        <div class="welcome-card-icon">🌈</div>
+        <div class="welcome-card-title">Palette Explorer</div>
+        <div class="welcome-card-desc">Preview palettes on live mockups</div>
+      </div>
+      <div class="welcome-card" onclick="navigate('plusone', document.querySelectorAll('.nav-item')[4])">
+        <div class="welcome-card-icon">𓂓</div>
+        <div class="welcome-card-title">Plus One Records</div>
+        <div class="welcome-card-desc">Ka logo, colorways, sub-brands</div>
+      </div>
+      <div class="welcome-card" onclick="navigate('tracker', document.querySelectorAll('.nav-item')[5])">
+        <div class="welcome-card-icon">📋</div>
+        <div class="welcome-card-title">Project Tracker</div>
+        <div class="welcome-card-desc">Tasks, phases, revenue goals</div>
+      </div>
+      <div class="welcome-card" onclick="navigate('handbook', document.querySelectorAll('.nav-item')[7])">
+        <div class="welcome-card-icon">✍️</div>
+        <div class="welcome-card-title">Lyric Handbook</div>
+        <div class="welcome-card-desc">Writing techniques & exercises</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content iframe (hidden until navigation) -->
+  <iframe class="content-frame" id="contentFrame" style="display:none;"></iframe>
+</div>
+
+<script>
+const pages = {
+  home:      { title: 'Dashboard', url: null },
+  moodboard: { title: 'Mood Board', url: 'greedkills-moodboard.html' },
+  logos:     { title: 'Logo Concepts', url: 'greedkills-logos.html' },
+  palettes:  { title: 'Palette Explorer', url: 'greedkills-palettes.html' },
+  crown:     { title: 'Phantom Crown', url: 'phantom-crown-logo.html' },
+  crownv2:   { title: 'Crown V2 Explorations', url: 'phantom-crown-v2.html' },
+  plusone:   { title: 'Plus One Records', url: 'luvlife-logo-concept.html' },
+  tracker:   { title: 'Project Tracker', url: 'project-tracker.html' },
+  handbook:  { title: 'Lyric Handbook', url: 'lyric-writing-handbook.html' },
+  planner:   { title: 'Release Planner', url: 'release-planner.html' },
+  command:   { title: 'Release Command Center', url: 'release-command.html' },
+  release:   { title: 'EP Release Strategy', url: 'ep-release-strategy.html' },
+  brands:    { title: 'Brand Partnerships', url: 'greedkills-brand-strategy.html' },
+};
+
+let currentPage = 'home';
+
+function navigate(page, navEl) {
+  currentPage = page;
+  const p = pages[page];
+  if (!p) return;
+
+  // Update breadcrumb
+  document.getElementById('breadcrumb').textContent = p.title;
+
+  // Update active nav
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  if (navEl) navEl.classList.add('active');
+
+  const welcome = document.getElementById('welcomeScreen');
+  const frame = document.getElementById('contentFrame');
+
+  if (page === 'home') {
+    welcome.style.display = 'flex';
+    frame.style.display = 'none';
+    frame.src = '';
+  } else if (false) { // markdown pages now replaced with styled HTML
+    const mdFile = '';
+    welcome.style.display = 'none';
+    frame.style.display = 'block';
+    frame.src = 'about:blank';
+    fetch(mdFile)
+      .then(r => r.text())
+      .then(md => {
+        const html = renderMarkdown(md);
+        frame.contentDocument.open();
+        frame.contentDocument.write(`
+          <html><head><style>
+            @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Instrument+Serif&display=swap');
+            body { background: #0A0A0A; color: #d0d0d0; font-family: 'Space Grotesk', sans-serif; padding: 60px 40px; max-width: 800px; margin: 0 auto; line-height: 1.8; font-size: 15px; }
+            h1 { font-size: 32px; color: #C9A84C; margin-bottom: 4px; }
+            h2 { font-size: 20px; color: #C9A84C; margin-top: 48px; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid rgba(201,168,76,0.15); }
+            h3 { font-size: 16px; color: #fff; margin-top: 32px; margin-bottom: 12px; }
+            em { font-family: 'Instrument Serif', serif; font-size: 1.05em; color: rgba(201,168,76,0.5); }
+            blockquote { border-left: 3px solid rgba(201,168,76,0.3); padding: 12px 20px; margin: 16px 0; background: rgba(201,168,76,0.03); color: #aaa; }
+            code { background: #1a1a1a; padding: 2px 6px; border-radius: 3px; font-size: 13px; color: #C9A84C; }
+            pre { background: #111; border: 1px solid #1a1a1a; border-radius: 6px; padding: 20px; overflow-x: auto; margin: 16px 0; }
+            pre code { background: none; padding: 0; font-size: 13px; color: #aaa; white-space: pre; }
+            table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+            th { text-align: left; padding: 8px 12px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #666; border-bottom: 2px solid #222; }
+            td { padding: 8px 12px; border-bottom: 1px solid #1a1a1a; }
+            ul, ol { padding-left: 24px; }
+            li { margin-bottom: 4px; }
+            li.ol { list-style-type: decimal; }
+            hr { border: none; border-top: 1px solid rgba(201,168,76,0.1); margin: 40px 0; }
+            strong { color: #fff; }
+            input[type="checkbox"] { accent-color: #C9A84C; margin-right: 8px; }
+          </style></head><body>${html}</body></html>
+        `);
+        frame.contentDocument.close();
+      });
+  } else {
+    welcome.style.display = 'none';
+    frame.style.display = 'block';
+    frame.src = p.url;
+  }
+
+  // Close sidebar on mobile
+  if (window.innerWidth <= 768) toggleSidebar();
+}
+
+function getCurrentUrl() {
+  const p = pages[currentPage];
+  return p && p.url ? p.url : '';
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+
+// Basic markdown to HTML
+function renderMarkdown(md) {
+  // 1. Extract code blocks first
+  const codeBlocks = [];
+  let processed = md.replace(/```[\w]*\n([\s\S]*?)```/g, function(match, code) {
+    codeBlocks.push(code);
+    return '%%CODEBLOCK' + (codeBlocks.length - 1) + '%%';
+  });
+
+  // 2. Extract tables before any other processing
+  const tableBlocks = [];
+  const lines = processed.split('\n');
+  let i = 0;
+  const outLines = [];
+  while (i < lines.length) {
+    if (lines[i].trim().startsWith('|') && lines[i].trim().endsWith('|')) {
+      // Collect consecutive table lines
+      const tbl = [];
+      while (i < lines.length && lines[i].trim().startsWith('|') && lines[i].trim().endsWith('|')) {
+        tbl.push(lines[i].trim());
+        i++;
+      }
+      // Build HTML table
+      let html = '<table>';
+      let headerDone = false;
+      tbl.forEach((row, ri) => {
+        const cells = row.split('|').slice(1, -1);
+        if (!cells.length) return;
+        if (cells.every(c => c.trim().match(/^[-:]+$/))) { headerDone = true; return; }
+        const tag = (ri === 0) ? 'th' : 'td';
+        html += '<tr>' + cells.map(c => '<' + tag + '>' + c.trim() + '</' + tag + '>').join('') + '</tr>';
+      });
+      html += '</table>';
+      tableBlocks.push(html);
+      outLines.push('%%TABLE' + (tableBlocks.length - 1) + '%%');
+    } else {
+      outLines.push(lines[i]);
+      i++;
+    }
+  }
+  processed = outLines.join('\n');
+
+  // 3. Inline + block formatting
+  let html = processed
+    .replace(/^### (.+)$/gm, '<h3>$1</h3>')
+    .replace(/^## (.+)$/gm, '<h2>$1</h2>')
+    .replace(/^# (.+)$/gm, '<h1>$1</h1>')
+    .replace(/^---$/gm, '<hr>')
+    .replace(/^> (.+)$/gm, '<blockquote>$1</blockquote>')
+    .replace(/^- \[ \] (.+)$/gm, '<div><input type="checkbox"> $1</div>')
+    .replace(/^- \[x\] (.+)$/gm, '<div><input type="checkbox" checked> $1</div>')
+    .replace(/^- (.+)$/gm, '<li>$1</li>')
+    .replace(/^\* (.+)$/gm, '<li>$1</li>')
+    .replace(/^\d+\. (.+)$/gm, '<li class="ol">$1</li>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/`(.+?)`/g, '<code>$1</code>')
+    .replace(/\n\n/g, '<br><br>');
+
+  // 4. Restore tables (with inline formatting applied)
+  html = html.replace(/%%TABLE(\d+)%%/g, function(m, idx) {
+    return tableBlocks[parseInt(idx)]
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.+?)\*/g, '<em>$1</em>')
+      .replace(/`(.+?)`/g, '<code>$1</code>');
+  });
+
+  // Restore code blocks
+  html = html.replace(/%%CODEBLOCK(\d+)%%/g, function(match, idx) {
+    const code = codeBlocks[parseInt(idx)].replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return '<pre><code>' + code + '</code></pre>';
+  });
+
+  // Wrap consecutive <li> in <ul>/<ol>
+  html = html.replace(/((?:<li class="ol">[\s\S]*?<\/li>\s*)+)/g, '<ol>$1</ol>');
+  html = html.replace(/((?:<li>(?!.*class)[\s\S]*?<\/li>\s*)+)/g, function(match) {
+    if (match.includes('<li class=')) return match;
+    return '<ul>' + match + '</ul>';
+  });
+
+  return html;
+}
+
+// Handle hash-based deep linking
+function checkHash() {
+  const hash = window.location.hash.replace('#', '');
+  if (hash && pages[hash]) {
+    const navItems = document.querySelectorAll('.nav-item');
+    const idx = Object.keys(pages).indexOf(hash);
+    navigate(hash, navItems[idx] || null);
+  }
+}
+
+window.addEventListener('hashchange', checkHash);
+checkHash();
+</script>
+
+</body>
+</html>

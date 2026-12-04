@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GREEDKILLS — BRAND PARTNERSHIP STRATEGY</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Special+Elite&family=Caveat:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #0A0A0A;
+            color: #E5E5E5;
+            font-family: 'Special Elite', serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Film grain overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,.03) 2px, rgba(255,255,255,.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(255,255,255,.03) 2px, rgba(255,255,255,.03) 4px);
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: 9999;
+            animation: grain 8s steps(10) infinite;
+        }
+        
+        @keyframes grain {
+            0%, 100% { transform: translate(0, 0); }
+            10% { transform: translate(-5%, -10%); }
+            20% { transform: translate(-15%, 5%); }
+            30% { transform: translate(7%, -25%); }
+            40% { transform: translate(-5%, 25%); }
+            50% { transform: translate(-15%, 10%); }
+            60% { transform: translate(15%, 0%); }
+            70% { transform: translate(0%, 15%); }
+            80% { transform: translate(3%, 25%); }
+            90% { transform: translate(-10%, 10%); }
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            position: relative;
+        }
+        
+        /* Xerox texture overlay */
+        .xerox-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255,255,255,0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(0,0,0,0.4) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(255,255,255,0.02) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 80px;
+            transform: rotate(-0.5deg);
+            position: relative;
+        }
+        
+        .crown-svg {
+            margin: 0 auto 30px;
+            display: block;
+            filter: drop-shadow(0 0 20px rgba(201, 168, 76, 0.3));
+            animation: flicker 4s infinite;
+        }
+        
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.85; }
+        }
+        
+        h1 {
+            font-family: 'Permanent Marker', cursive;
+            font-weight: 800;
+            font-size: 4rem;
+            color: #C9A84C;
+            letter-spacing: -2px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            position: relative;
+        }
+        
+        h1 span {
+            display: inline-block;
+        }
+        
+        h1 span:nth-child(1) { transform: rotate(-2deg) translateY(-5px); font-size: 3.5rem; }
+        h1 span:nth-child(2) { transform: rotate(1deg); font-size: 4.2rem; }
+        h1 span:nth-child(3) { transform: rotate(-1deg) translateY(3px); font-size: 3.8rem; }
+        
+        .subtitle {
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            color: #888;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            transform: rotate(0.3deg);
+        }
+        
+        .divider {
+            width: 100%;
+            height: 3px;
+            background: #C9A84C;
+            margin: 60px 0;
+            transform: rotate(-0.2deg);
+            box-shadow: 0 0 10px rgba(201, 168, 76, 0.5);
+        }
+        
+        /* Sections */
+        .section {
+            margin-bottom: 80px;
+            padding: 40px;
+            background: rgba(20, 20, 20, 0.6);
+            border: 2px solid rgba(201, 168, 76, 0.3);
+            position: relative;
+            backdrop-filter: blur(5px);
+        }
+        
+        .section:nth-child(odd) {
+            transform: rotate(-0.8deg);
+            border-left: 5px solid #C9A84C;
+        }
+        
+        .section:nth-child(even) {
+            transform: rotate(0.6deg);
+            border-right: 5px solid #C9A84C;
+        }
+        
+        /* Torn paper effect */
+        .section::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 10px,
+                #0A0A0A 10px,
+                #0A0A0A 15px
+            );
+        }
+        
+        .section-stamp {
+            position: absolute;
+            top: -15px;
+            right: 40px;
+            background: #C9A84C;
+            color: #0A0A0A;
+            padding: 8px 20px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            transform: rotate(3deg);
+            border: 3px dashed #0A0A0A;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+        
+        h2 {
+            font-family: 'Permanent Marker', cursive;
+            font-weight: 700;
+            font-size: 2.5rem;
+            color: #C9A84C;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #C9A84C;
+            transform: rotate(-0.5deg);
+        }
+        
+        h3 {
+            font-family: 'Permanent Marker', cursive;
+            font-weight: 600;
+            font-size: 1.5rem;
+            color: #E5E5E5;
+            margin: 30px 0 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        h4 {
+            font-family: 'Special Elite', serif;
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #C9A84C;
+            margin: 20px 0 10px;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+            color: #CCC;
+        }
+        
+        /* Lists */
+        ul {
+            margin: 20px 0 20px 30px;
+            list-style: none;
+        }
+        
+        ul li {
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 25px;
+            color: #CCC;
+        }
+        
+        ul li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: #C9A84C;
+            font-size: 0.8rem;
+        }
+        
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: rgba(0, 0, 0, 0.4);
+            transform: rotate(-0.3deg);
+            box-shadow: 5px 5px 0 rgba(201, 168, 76, 0.2);
+        }
+        
+        thead {
+            background: #C9A84C;
+            color: #0A0A0A;
+        }
+        
+        th {
+            padding: 15px;
+            text-align: left;
+            font-family: 'Permanent Marker', cursive;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.95rem;
+            border: 2px solid #0A0A0A;
+        }
+        
+        td {
+            padding: 15px;
+            border: 1px solid rgba(201, 168, 76, 0.2);
+            color: #DDD;
+            font-size: 0.95rem;
+        }
+        
+        tbody tr:nth-child(odd) {
+            background: rgba(201, 168, 76, 0.05);
+        }
+        
+        tbody tr:hover {
+            background: rgba(201, 168, 76, 0.15);
+        }
+        
+        /* Code blocks / templates */
+        .template {
+            background: #000;
+            border-left: 5px solid #C9A84C;
+            padding: 25px;
+            margin: 25px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #0F0;
+            line-height: 1.8;
+            transform: rotate(0.4deg);
+            box-shadow: inset 0 0 20px rgba(0, 255, 0, 0.1);
+            position: relative;
+        }
+        
+        .template::before {
+            content: '▶';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: #C9A84C;
+            font-size: 1.5rem;
+        }
+        
+        /* Checkboxes */
+        .checklist {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px dashed #C9A84C;
+            transform: rotate(-0.5deg);
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            color: #DDD;
+        }
+        
+        .checklist-item::before {
+            content: '☐';
+            color: #C9A84C;
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+        
+        /* Ink splatter */
+        .splatter {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(201, 168, 76, 0.3) 0%, transparent 70%);
+            filter: blur(10px);
+            pointer-events: none;
+        }
+        
+        .splatter-1 { top: 10%; left: 5%; transform: scale(1.5); }
+        .splatter-2 { top: 40%; right: 8%; transform: scale(2); }
+        .splatter-3 { bottom: 20%; left: 15%; transform: scale(1.2); }
+        
+        /* Timeline */
+        .timeline {
+            background: #000;
+            padding: 30px;
+            margin: 30px 0;
+            border: 3px solid #C9A84C;
+            font-family: 'Courier New', monospace;
+            color: #0F0;
+            line-height: 2;
+            transform: rotate(-0.6deg);
+            box-shadow: 10px 10px 0 rgba(201, 168, 76, 0.2);
+        }
+        
+        .timeline-phase {
+            margin: 15px 0;
+            padding-left: 20px;
+            border-left: 3px solid #C9A84C;
+        }
+        
+        /* Sticker labels */
+        .sticker {
+            display: inline-block;
+            background: #C9A84C;
+            color: #0A0A0A;
+            padding: 5px 15px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transform: rotate(-2deg);
+            margin: 5px;
+            border: 2px solid #0A0A0A;
+            box-shadow: 3px 3px 0 rgba(0,0,0,0.5);
+        }
+        
+        /* Highlight boxes */
+        .insight-box {
+            background: linear-gradient(135deg, rgba(201, 168, 76, 0.1) 0%, rgba(201, 168, 76, 0.05) 100%);
+            border: 3px solid #C9A84C;
+            padding: 30px;
+            margin: 30px 0;
+            transform: rotate(0.8deg);
+            position: relative;
+        }
+        
+        .insight-box::before {
+            content: '!';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            background: #C9A84C;
+            color: #0A0A0A;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: 3px solid #0A0A0A;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 100px;
+            padding: 40px;
+            border-top: 2px solid #C9A84C;
+            font-family: 'Courier New', monospace;
+            color: #888;
+            transform: rotate(-0.3deg);
+        }
+        
+        .footer-line {
+            margin: 5px 0;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.8rem; }
+            .container { padding: 30px 20px; }
+            .section { padding: 25px; }
+            table { font-size: 0.85rem; }
+            th, td { padding: 10px; }
+        }
+        
+        /* Tape effect */
+        .tape {
+            position: absolute;
+            width: 100px;
+            height: 30px;
+            background: rgba(255, 255, 200, 0.3);
+            border: 1px solid rgba(255, 255, 200, 0.4);
+            transform: rotate(-45deg);
+            top: -15px;
+            left: -20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="xerox-overlay"></div>
+    
+    <div class="container">
+        <div class="splatter splatter-1"></div>
+        <div class="splatter splatter-2"></div>
+        <div class="splatter splatter-3"></div>
+        
+        <div class="header">
+            <svg class="crown-svg" width="60" height="60" viewBox="0 0 200 200"><path d="M28 118 L28 58 L55 32 L100 16 L145 32 L172 58 L172 118" fill="none" stroke="#C9A84C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 118 Q28 172, 48 178 Q58 152, 68 178 Q78 152, 88 178 Q98 155, 108 178 Q118 152, 128 178 Q138 152, 148 178 Q172 172, 172 118" fill="none" stroke="#C9A84C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="74" cy="82" r="7" fill="#C9A84C"/><circle cx="126" cy="82" r="7" fill="#C9A84C"/></svg>
+            
+            <h1>
+                <span>PHANTOM</span> <span>PHARAOH</span>
+            </h1>
+            <div class="subtitle">BRAND PARTNERSHIP STRATEGY</div>
+            <div class="subtitle">From Zero Budget to Paid Campaigns · 2026</div>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <div class="section">
+            <div class="section-stamp">STATUS</div>
+            <h2>WHERE YOU STAND</h2>
+            <ul>
+                <li><strong>Instagram:</strong> ~2K followers, 4-5% engagement rate (strong)</li>
+                <li><strong>Credentials:</strong> Triple J airplay (multiple), national tours, festival stages</li>
+                <li><strong>Network:</strong> Connected to established Australian artists (Birds of Tokyo, Violent Soho tier)</li>
+                <li><strong>Label:</strong> Plus One Records (launching with EP)</li>
+                <li><strong>IT Business:</strong> My Cyberlife (music industry tech)</li>
+                <li><strong>Budget:</strong> $0 — everything bootstrapped</li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <div class="tape"></div>
+            <h2>THE CORE INSIGHT</h2>
+            <div class="insight-box">
+                <p>At under 2K followers, nobody is paying for your reach. But your credentials and network are worth more than most accounts with 50K followers. The strategy is:</p>
+                <ol style="margin-left: 40px; color: #C9A84C; font-weight: 600;">
+                    <li style="margin: 15px 0;"><span style="color: #DDD; font-weight: 400;"><strong>Leverage credentials</strong> — not follower count — for product partnerships now</span></li>
+                    <li style="margin: 15px 0;"><span style="color: #DDD; font-weight: 400;"><strong>Package your network</strong> — you're the connector, not just one account</span></li>
+                    <li style="margin: 15px 0;"><span style="color: #DDD; font-weight: 400;"><strong>Grow to 5-10K</strong> through the EP rollout — then paid deals unlock</span></li>
+                    <li style="margin: 15px 0;"><span style="color: #DDD; font-weight: 400;"><strong>Sell access to rooms</strong> — event sponsorship needs zero followers</span></li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <div class="section">
+            <div class="section-stamp">PHASE 01</div>
+            <h2>PRODUCT PARTNERSHIPS (Start Now)</h2>
+            <p style="font-style: italic; color: #C9A84C;">Get brands sending you free gear/product in exchange for organic content.</p>
+            
+            <h3>Why This Works at Your Level</h3>
+            <ul>
+                <li>Brand risk = one product (not a budget allocation)</li>
+                <li>Your Triple J / touring history makes you credible — you're not some random asking for free stuff</li>
+                <li>Content featuring products looks natural in studio/live context</li>
+                <li>Builds a portfolio of brand work for later paid pitches</li>
+            </ul>
+            
+            <h3>Target Brands (Product-for-Content)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Brands to Approach</th>
+                        <th>Why They'd Care</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Audio Gear</strong></td>
+                        <td>Shure, Audio-Technica, Rode, Sennheiser, Mackie</td>
+                        <td>Artist using their gear in studio/live = credibility content</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Instruments/Gear</strong></td>
+                        <td>Fender, Gibson, Boss, Ernie Ball, Elixir Strings</td>
+                        <td>Same — real artist, real use</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Music Software</strong></td>
+                        <td>Ableton, Native Instruments, Splice, iZotope</td>
+                        <td>Artist workflows, tutorials, studio content</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Headphones/Earbuds</strong></td>
+                        <td>Shure, Sennheiser, 1MORE, Skullcandy</td>
+                        <td>Worn in content, studio shots, everyday carry</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Local Streetwear</strong></td>
+                        <td>RVCA, Afends, Thrills, Insight (all Aus-based or Aus-rooted)</td>
+                        <td>Music × fashion crossover</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Local Breweries</strong></td>
+                        <td>Young Henrys, Balter, Stone & Wood, 4 Pines, Newstead Brewing (BNE)</td>
+                        <td>They all sponsor gigs already</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Music Retailers</strong></td>
+                        <td>Mannys, Better Music, Guitar Factory</td>
+                        <td>Local, support local artists</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tech/Accessories</strong></td>
+                        <td>Peak Design, Bellroy (Aus), Incase</td>
+                        <td>Creative lifestyle content</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>The Pitch Template (Product-for-Content)</h3>
+            <div class="template">
+Subject: Content partnership — [Your Name] / Triple J artist / Brisbane
+
+Hey [Name/Team],
+
+I'm [Name], a Brisbane-based artist and founder of Plus One Records. 
+I've had multiple plays on Triple J, toured nationally, and played 
+[2-3 specific festivals].
+
+I'm gearing up for a new release — 4-track EP, two lead singles, 
+live shows, and an east coast tour. Lots of studio and live content 
+coming across Instagram, TikTok, and YouTube.
+
+I genuinely rate [product/brand] and I'd love to feature it in my 
+content — studio sessions, live shows, behind-the-scenes. Happy to 
+tag, create dedicated posts, and provide usage content you can 
+repost. Just looking for a product partnership at this stage.
+
+Happy to chat further or send examples of my content.
+
+[Name]
+[Instagram handle]
+[Link to your best reel or post]
+Plus One Records · Brisbane
+            </div>
+            
+            <h3>How to Find the Right Contact</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>How</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Website</strong></td>
+                        <td>Look for "Partnerships", "Ambassadors", "Endorsements", or "Press" page</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Instagram</strong></td>
+                        <td>DM the brand account — many monitor DMs for this</td>
+                    </tr>
+                    <tr>
+                        <td><strong>LinkedIn</strong></td>
+                        <td>Search "[Brand] partnerships manager" or "influencer marketing"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Email</strong></td>
+                        <td>Try partnerships@brand.com, press@brand.com, or hello@brand.com</td>
+                    </tr>
+                    <tr>
+                        <td><strong>For gear brands</strong></td>
+                        <td>Most have an "Artist Relations" or "Endorsement" application form</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Targets: Send 10 Pitches This Month</h3>
+            <div class="checklist">
+                <div class="checklist-item">3 audio/gear brands</div>
+                <div class="checklist-item">2 clothing/streetwear brands</div>
+                <div class="checklist-item">2 local breweries (Brisbane-based first)</div>
+                <div class="checklist-item">2 music software companies</div>
+                <div class="checklist-item">1 wildcard (any brand you genuinely use daily)</div>
+            </div>
+            
+            <p style="font-family: 'Courier New', monospace; background: rgba(201, 168, 76, 0.1); padding: 15px; margin: 20px 0;"><strong>Follow up once after 5 business days. If no response, move on.</strong></p>
+            
+            <h3>What to Post When You Get Product</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Content Type</th>
+                        <th>Example</th>
+                        <th>Tag Strategy</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Unboxing/first impression</strong></td>
+                        <td>Story series, casual, authentic</td>
+                        <td>Tag brand + location</td>
+                    </tr>
+                    <tr>
+                        <td><strong>In-use studio shot</strong></td>
+                        <td>Photo/reel of you working with the product</td>
+                        <td>Tag brand, use their hashtag</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Live performance</strong></td>
+                        <td>Product visible in live context</td>
+                        <td>Tag brand in story recap</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Behind-the-scenes</strong></td>
+                        <td>Product as part of your workflow</td>
+                        <td>Tag brand, mention in caption</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Review/recommendation</strong></td>
+                        <td>"Gear I use" style post</td>
+                        <td>Tag brand, offer to be reposted</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <p style="font-family: 'Courier New', monospace; background: #000; color: #0F0; padding: 20px; margin: 20px 0; border-left: 5px solid #C9A84C;"><strong>Rule:</strong> Never make it look like an ad. It should look like you just happen to use this stuff — because you do. The moment it feels sponsored, it's worthless at your level.</p>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <div class="section">
+            <div class="section-stamp">PHASE 02</div>
+            <h2>THE NETWORK PLAY (Start Now, Execute in 4-6 Weeks)</h2>
+            <p style="font-style: italic; color: #C9A84C;">Package your artist network as a media channel for brands.</p>
+            
+            <h3>The Concept</h3>
+            <div class="insight-box">
+                <p>You don't need 50K followers to broker a deal worth thousands. You need <strong>relationships with people who have followers</strong> and the ability to organise them.</p>
+                <p>Brands can't get to your mates. They don't have Violent Soho's bass player's phone number. You do. That's the asset.</p>
+            </div>
+            
+            <h3>Step 1: Build Your Roster (This Week)</h3>
+            <p>DM 10-15 artists in your network. Keep it casual:</p>
+            <div class="template">
+hey mate — quick question. if i brought a brand deal 
+to the table (paid, easy content, nothing weird), 
+would you be keen? nothing locked in yet, just 
+sounding people out. no stress either way
+            </div>
+            
+            <p>Track responses:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Artist</th>
+                        <th>Followers</th>
+                        <th>Genre</th>
+                        <th>Response</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                    <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                    <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                    <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                </tbody>
+            </table>
+            
+            <h3>Step 2: Calculate Combined Reach</h3>
+            <p>Once you have your roster:</p>
+            <ul>
+                <li>Add up total followers across all confirmed artists</li>
+                <li>Note combined engagement (average likes × number of artists)</li>
+                <li>Note genre spread and audience demographics</li>
+                <li>Note credentials ("3 of 5 artists have been played on Triple J")</li>
+            </ul>
+            
+            <div style="background: rgba(201, 168, 76, 0.1); padding: 20px; margin: 20px 0; border: 2px dashed #C9A84C; font-family: 'Courier New', monospace;">
+                <strong>Example package:</strong><br>
+                5 Australian artists · 85K combined followers · Triple J alumni ·<br>
+                Brisbane / Sydney / Melbourne · 18-34 music-engaged audience
+            </div>
+            
+            <p style="color: #C9A84C; font-weight: 600;">That's a real media buy. Brands will listen to that.</p>
+            
+            <h3>Step 3: Create a One-Page Pitch Deck</h3>
+            <p>Keep it dead simple — one page, PDF:</p>
+            
+            <div style="background: #FFF; color: #000; padding: 30px; margin: 30px 0; transform: rotate(-0.5deg); box-shadow: 10px 10px 0 rgba(201, 168, 76, 0.3);">
+                <h4 style="color: #0A0A0A; font-size: 1.8rem; margin-bottom: 20px; border-bottom: 3px solid #C9A84C; padding-bottom: 10px;">Reach the Australian Music Scene — Authentically</h4>
+                
+                <p style="color: #333; margin: 15px 0;"><strong>What we offer:</strong></p>
+                <ul style="color: #333; margin-left: 20px;">
+                    <li style="color: #333; margin: 8px 0;">Coordinated multi-artist content campaigns</li>
+                    <li style="color: #333; margin: 8px 0;">Authentic product placement across [X] artists, [X] combined followers</li>
+                    <li style="color: #333; margin: 8px 0;">Story series, reels, feed posts, live event integration</li>
+                    <li style="color: #333; margin: 8px 0;">All artists are legitimate working musicians (Triple J, festival stages, national tours)</li>
+                </ul>
+                
+                <p style="color: #333; margin: 15px 0;"><strong>The roster:</strong> Names, follower counts, credentials (one line each)</p>
+                
+                <p style="color: #333; margin: 15px 0;"><strong>How it works:</strong></p>
+                <ol style="color: #333; margin-left: 20px;">
+                    <li style="color: #333; margin: 8px 0;">Brand provides product + fee</li>
+                    <li style="color: #333; margin: 8px 0;">Each artist creates organic content featuring the product/brand</li>
+                    <li style="color: #333; margin: 8px 0;">All content drops within the same campaign window (1-2 weeks)</li>
+                    <li style="color: #333; margin: 8px 0;">Brand gets authentic multi-touchpoint exposure across the music community</li>
+                </ol>
+                
+                <p style="color: #333; margin: 15px 0;"><strong>Contact:</strong> Your name, email, Instagram</p>
+            </div>
+            
+            <h3>Step 4: Pitch to Brands</h3>
+            <p>Target brands that already spend in the music space:</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Brand</th>
+                        <th>Why</th>
+                        <th>Entry Point</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Young Henrys</strong></td>
+                        <td>They literally exist in the Aus music scene</td>
+                        <td>partnerships@younghenrys.com or DM</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Balter Brewing</strong></td>
+                        <td>Gold Coast, music culture core brand</td>
+                        <td>Website partnership page</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Converse</strong></td>
+                        <td>"Rubber Tracks" program, music-first brand</td>
+                        <td>Converse Music partnerships</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Levi's</strong></td>
+                        <td>"Music Project" — they fund artist content</td>
+                        <td>Levi's Music on IG</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dr. Martens</strong></td>
+                        <td>Punk/alt DNA, artist programs</td>
+                        <td>Artist partnerships page</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Red Bull</strong></td>
+                        <td>Red Bull Music, massive music investment</td>
+                        <td>redbull.com/au - music section</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Jägermeister</strong></td>
+                        <td>JägerMusic — they run entire venue programs</td>
+                        <td>jagermusic.com.au</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Spotify</strong></td>
+                        <td>Always running artist campaigns</td>
+                        <td>Spotify for Artists portal</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Telstra</strong></td>
+                        <td>Telstra Live Music — major Aus music sponsor</td>
+                        <td>Via their agency</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>The Network Pitch Email</h3>
+            <div class="template">
+Subject: Multi-artist content campaign — [X]K reach across 
+Australian music scene
+
+Hey [Name/Team],
+
+I represent a collective of Australian artists with a combined 
+reach of [X]K followers across Instagram. Our roster includes 
+[2-3 notable names/credentials — e.g. "Triple J alumni, 
+Splendour performers, nationally touring acts"].
+
+We're offering coordinated content campaigns — multiple artists 
+creating authentic content featuring your brand within the same 
+window. No scripts, no forced endorsements — just real artists 
+genuinely integrating your product into their world.
+
+This isn't something you can buy through an ad platform. It's 
+access to the Australian music community through the people 
+who make it.
+
+I've attached a one-pager with our roster and how it works. 
+Happy to jump on a call.
+
+[Your Name]
+Plus One Records · Brisbane
+[email] · [phone]
+            </div>
+            
+            <h3>Pricing (Multi-Artist Campaigns)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Package</th>
+                        <th>Includes</th>
+                        <th>Price Range (AUD)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Starter</strong></td>
+                        <td>3 artists × story series + 1 feed post each</td>
+                        <td>$1,500 - $3,000</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Standard</strong></td>
+                        <td>5 artists × story series + reel + feed post each</td>
+                        <td>$3,000 - $6,000</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Premium</strong></td>
+                        <td>5+ artists × full content suite + live event integration</td>
+                        <td>$5,000 - $10,000+</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <p style="background: rgba(201, 168, 76, 0.1); padding: 20px; margin: 20px 0; border-left: 5px solid #C9A84C;"><strong>Your cut:</strong> 15-20% agency fee on top of what you pay the artists. So if 5 artists each get $400 ($2,000 total), you charge the brand $2,500 and keep $500 for organising. As campaigns grow, so does your cut.</p>
+            
+            <p style="background: rgba(201, 168, 76, 0.1); padding: 20px; margin: 20px 0; border-left: 5px solid #C9A84C;"><strong>Artist payment split:</strong> Equal unless follower counts are wildly different. Keep it simple and fair — these are your mates, not employees.</p>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <div class="section">
+            <div class="section-stamp">PHASE 03</div>
+            <h2>EVENT SPONSORSHIP (When Shows Are Booked)</h2>
+            <p style="font-style: italic; color: #C9A84C;">Sell access to the room, not the feed.</p>
+            
+            <h3>Why This Works</h3>
+            <ul>
+                <li>Brands that sponsor live music don't care about your follower count</li>
+                <li>They care about <strong>people in a physical space</strong> engaging with their product</li>
+                <li>A 100-person show at Crowbar is 100 real humans holding a drink, wearing clothes, taking photos</li>
+                <li>Every photo from the night is organic brand content</li>
+            </ul>
+            
+            <h3>What You're Selling</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sponsorship Tier</th>
+                        <th>What Brand Gets</th>
+                        <th>What You Get</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Product Sponsor</strong></td>
+                        <td>Product at venue (free beer, merch on display), mentioned in stories</td>
+                        <td>Free product for the event</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Presenting Sponsor</strong></td>
+                        <td>Logo on poster, mentioned in all promo, product at venue, tagged in all content</td>
+                        <td>$200-500 cash or equivalent product</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Title Sponsor</strong></td>
+                        <td>"[Brand] presents Greedkills" — logo on everything, branded content package, product at venue, dedicated post</td>
+                        <td>$500-2,000 depending on brand</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Who to Approach for Shows</h3>
+            <p><strong>Brisbane specifically:</strong></p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Brand</th>
+                        <th>Type</th>
+                        <th>Why</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Newstead Brewing Co</strong></td>
+                        <td>Local brewery</td>
+                        <td>Based in Brisbane, supports local music</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Balter</strong></td>
+                        <td>Brewery</td>
+                        <td>GC-based, music culture brand</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Young Henrys</strong></td>
+                        <td>Brewery</td>
+                        <td>Sydney-based but national, huge in music</td>
+                    </tr>
+                    <tr>
+                        <td><strong>4 Pines</strong></td>
+                        <td>Brewery</td>
+                        <td>Active in music sponsorship</td>
+                    </tr>
+                    <tr>
+                        <td><strong>RVCA</strong></td>
+                        <td>Streetwear</td>
+                        <td>Aus roots, artist programs</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Jägermeister</strong></td>
+                        <td>Spirits</td>
+                        <td>JägerMusic runs venue partnerships</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Local music shops</strong></td>
+                        <td>Retail</td>
+                        <td>Mannys, local stores — community support</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Newstead/Fortitude Valley businesses</strong></td>
+                        <td>Local</td>
+                        <td>Near Crowbar, mutual interest in foot traffic</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Event Sponsorship Pitch</h3>
+            <div class="template">
+Subject: Sponsorship opportunity — Greedkills EP launch 
+at [Venue], [Date]
+
+Hey [Name/Team],
+
+I'm hosting the launch show for my debut EP at [Venue] on [Date]. 
+Expecting [X] people across [X] supporting acts.
+
+I'm looking for a beverage partner / presenting sponsor for the 
+night. In exchange for [product/cash], I'm offering:
+
+- Logo on all promotional material (poster, social, event pages)
+- Tagged in all Instagram content (stories, posts, reels)
+- Product placement / visibility at the venue
+- Post-event recap content featuring your brand
+- Professional photos from the night available for your use
+
+This is the debut release on Plus One Records — a new independent 
+label based in Brisbane. Good story, good content, good crowd.
+
+Happy to chat further.
+
+[Name]
+Plus One Records · Brisbane
+            </div>
+            
+            <h3>Tour Sponsorship (Scale Up)</h3>
+            <p>Once you've done one show with a sponsor, pitch the <strong>whole tour</strong>:</p>
+            <ul>
+                <li>"[Brand] presents the Greedkills East Coast Tour"</li>
+                <li>3-5 shows across Brisbane, Sydney, Melbourne</li>
+                <li>Brand gets coverage across every city, every show, every piece of content</li>
+                <li>Price: $2,000-5,000 for the whole run (depends on brand)</li>
+                <li>Use the Brisbane show as your proof of concept</li>
+            </ul>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <div class="section">
+            <div class="section-stamp">PHASE 04</div>
+            <h2>GROW TO 5K+ (During EP Rollout)</h2>
+            <p style="font-style: italic; color: #C9A84C;">Unlock paid individual partnerships.</p>
+            
+            <h3>Growth Targets</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Milestone</th>
+                        <th>When</th>
+                        <th>What Unlocks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>2K → 3K</strong></td>
+                        <td>Single 1 release</td>
+                        <td>Product partnerships become easier</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3K → 5K</strong></td>
+                        <td>Single 2 + EP pre-save push</td>
+                        <td>Micro-influencer platforms accept you</td>
+                    </tr>
+                    <tr>
+                        <td><strong>5K → 10K</strong></td>
+                        <td>EP launch + live show content</td>
+                        <td>Paid brand deals become realistic</td>
+                    </tr>
+                    <tr>
+                        <td><strong>10K+</strong></td>
+                        <td>Tour content + sustained posting</td>
+                        <td>Proper rate card, incoming enquiries</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Growth Tactics (Free)</h3>
+            <ul>
+                <li><strong>Post consistently:</strong> 3-4 feed posts/week, daily stories during release periods</li>
+                <li><strong>Reels over photos:</strong> Reels get 3-5x the reach of static posts</li>
+                <li><strong>Collaborate:</strong> Duets, features, joint content with bigger accounts in your network</li>
+                <li><strong>Use your network:</strong> Ask artist mates to tag you, share your release, co-create content</li>
+                <li><strong>Hashtag strategy:</strong> Mix of broad (#australianmusic #poppunk) and niche (#brisbanepunk #ausmusic)</li>
+                <li><strong>Engage genuinely:</strong> Comment on other artists' posts, reply to everyone on yours</li>
+                <li><strong>Cross-post:</strong> TikTok reels → Instagram reels (same content, two platforms)</li>
+            </ul>
+            
+            <h3>Micro-Influencer Platforms (Join at 3-5K)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Platform</th>
+                        <th>Minimum</th>
+                        <th>How It Works</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Tribe</strong> (Australian!)</td>
+                        <td>3K</td>
+                        <td>Brands post briefs, you pitch for them</td>
+                    </tr>
+                    <tr>
+                        <td><strong>The Right Fit</strong></td>
+                        <td>2K</td>
+                        <td>Aus-based, connects creators with brands</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Collabstr</strong></td>
+                        <td>1K</td>
+                        <td>Marketplace for paid collabs</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Aspire</strong></td>
+                        <td>2K</td>
+                        <td>Brand campaigns you can apply to</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Social Soup</strong></td>
+                        <td>~1K</td>
+                        <td>Aus-based, product gifting + paid</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <p style="background: rgba(201, 168, 76, 0.1); padding: 20px; margin: 20px 0; border-left: 5px solid #C9A84C;">Sign up to <strong>Tribe</strong> and <strong>The Right Fit</strong> first — they're Australian and understand the local market.</p>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <div class="section">
+            <div class="section-stamp">PHASE 05</div>
+            <h2>PAID PARTNERSHIPS (5K+ Followers)</h2>
+            <p style="font-style: italic; color: #C9A84C;">Transition from free product to actual money.</p>
+            
+            <h3>Your Rate Card (When You're Ready)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Deliverable</th>
+                        <th>5-10K Range (AUD)</th>
+                        <th>10K+ Range (AUD)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Instagram Story (3-5 frames)</td>
+                        <td>$100-250</td>
+                        <td>$200-400</td>
+                    </tr>
+                    <tr>
+                        <td>Instagram Reel (branded)</td>
+                        <td>$200-500</td>
+                        <td>$400-800</td>
+                    </tr>
+                    <tr>
+                        <td>Feed Post (permanent)</td>
+                        <td>$150-350</td>
+                        <td>$300-500</td>
+                    </tr>
+                    <tr>
+                        <td>Full Package (story + reel + post)</td>
+                        <td>$400-900</td>
+                        <td>$700-1,500</td>
+                    </tr>
+                    <tr>
+                        <td>Event appearance / product integration</td>
+                        <td>$300-600</td>
+                        <td>$500-1,000</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <p style="background: rgba(201, 168, 76, 0.1); padding: 20px; margin: 20px 0; border-left: 5px solid #C9A84C;"><strong>Credentials premium:</strong> Add 20-30% to standard rates. You're not a lifestyle blogger — you're a Triple J artist with touring history. That costs more.</p>
+            
+            <h3>The Media Kit (Build at 5K)</h3>
+            <p>One-page PDF:</p>
+            <ul>
+                <li><strong>Header:</strong> Greedkills · Plus One Records · Brisbane</li>
+                <li><strong>Bio:</strong> 2-3 lines — artist, label founder, credentials</li>
+                <li><strong>Stats:</strong> Follower count, engagement rate, audience demographics (age, location, gender from IG Insights)</li>
+                <li><strong>Credentials:</strong> Triple J plays, festivals, tours (name them specifically)</li>
+                <li><strong>Content examples:</strong> 3-4 screenshots of your best performing posts</li>
+                <li><strong>What I offer:</strong> Stories, reels, posts, event integration, multi-artist campaigns</li>
+                <li><strong>Rate card:</strong> Listed or "rates on request"</li>
+                <li><strong>Contact:</strong> Email, Instagram, phone</li>
+            </ul>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <div class="section">
+            <h2>MASTER TIMELINE</h2>
+            <div class="timeline">
+<strong>NOW (Pre-EP)</strong>
+  ├── Send 10 product-for-content pitches
+  ├── DM 10-15 artist mates about network deals
+  ├── Sign up to Tribe + The Right Fit
+  └── Start posting consistently (3-4x/week)
+
+<strong>SINGLE 1 (Week -8)</strong>
+  ├── Content ramp-up → growth push
+  ├── First product partnerships start showing in content
+  └── Follow up on any brand responses
+
+<strong>SINGLE 2 (Week -4)</strong>
+  ├── Network roster confirmed (4-5 artists locked in)
+  ├── One-page network pitch deck created
+  └── Send first network campaign pitch to 3-5 brands
+
+<strong>EP LAUNCH (Week 0)</strong>
+  ├── Brisbane show booked → approach local brands for event sponsorship
+  ├── Target: at least 1 product sponsor for the show
+  └── Growth target: 3-5K followers
+
+<strong>LIVE SHOW (Week +2 to +4)</strong>
+  ├── First sponsored event (even if it's just free beer)
+  ├── Document everything → brand content portfolio
+  └── Use footage in future pitches
+
+<strong>TOUR (Week +8 to +16)</strong>
+  ├── Pitch tour sponsorship package to brands
+  ├── Use Brisbane show as proof of concept
+  └── Growth target: 5-10K followers
+
+<strong>POST-TOUR</strong>
+  ├── Build media kit with real numbers and brand work
+  ├── Transition to paid partnerships
+  ├── First proper network campaign for a brand
+  └── Growth target: 10K+
+            </div>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <div class="section">
+            <h2>TRACKING</h2>
+            
+            <h3>Brand Outreach Tracker</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Brand</th>
+                        <th>Category</th>
+                        <th>Date Pitched</th>
+                        <th>Contact Used</th>
+                        <th>Response</th>
+                        <th>Status</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                    <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                    <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                </tbody>
+            </table>
+            
+            <h3>Network Roster</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Artist</th>
+                        <th>Followers</th>
+                        <th>Engagement</th>
+                        <th>Genre</th>
+                        <th>Confirmed?</th>
+                        <th>Contact</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                    <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                    <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                </tbody>
+            </table>
+            
+            <h3>Partnership Portfolio</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Brand</th>
+                        <th>Type</th>
+                        <th>Date</th>
+                        <th>Deliverables</th>
+                        <th>Value (Product/Cash)</th>
+                        <th>Content Links</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                    <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                    <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <div class="section">
+            <h2>KEY PRINCIPLES</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 30px;">
+                <div style="background: rgba(201, 168, 76, 0.1); padding: 20px; border-left: 5px solid #C9A84C; transform: rotate(-0.5deg);">
+                    <strong style="color: #C9A84C; font-size: 1.1rem;">1.</strong> Credentials over followers. You're not a micro-influencer — you're an artist with a resume. Lead with that.
+                </div>
+                
+                <div style="background: rgba(201, 168, 76, 0.1); padding: 20px; border-left: 5px solid #C9A84C; transform: rotate(0.3deg);">
+                    <strong style="color: #C9A84C; font-size: 1.1rem;">2.</strong> Never beg. You're offering value, not asking for charity. If they say no, move on.
+                </div>
+                
+                <div style="background: rgba(201, 168, 76, 0.1); padding: 20px; border-left: 5px solid #C9A84C; transform: rotate(-0.4deg);">
+                    <strong style="color: #C9A84C; font-size: 1.1rem;">3.</strong> Only pitch brands you'd actually use. The moment it feels fake, you've lost.
+                </div>
+                
+                <div style="background: rgba(201, 168, 76, 0.1); padding: 20px; border-left: 5px solid #C9A84C; transform: rotate(0.6deg);">
+                    <strong style="color: #C9A84C; font-size: 1.1rem;">4.</strong> Start with product, graduate to cash. Build the portfolio first.
+                </div>
+                
+                <div style="background: rgba(201, 168, 76, 0.1); padding: 20px; border-left: 5px solid #C9A84C; transform: rotate(-0.3deg);">
+                    <strong style="color: #C9A84C; font-size: 1.1rem;">5.</strong> Your network is your superpower. One artist with 2K can't move the needle. Five artists with 20K each can.
+                </div>
+                
+                <div style="background: rgba(201, 168, 76, 0.1); padding: 20px; border-left: 5px solid #C9A84C; transform: rotate(0.4deg);">
+                    <strong style="color: #C9A84C; font-size: 1.1rem;">6.</strong> Every show is a sponsorship opportunity. Even 50 people in a room is valuable to the right local brand.
+                </div>
+                
+                <div style="background: rgba(201, 168, 76, 0.1); padding: 20px; border-left: 5px solid #C9A84C; transform: rotate(-0.5deg);">
+                    <strong style="color: #C9A84C; font-size: 1.1rem;">7.</strong> Document everything. Every brand post, every sponsored event, every campaign — screenshot it, save it. That's your portfolio.
+                </div>
+                
+                <div style="background: rgba(201, 168, 76, 0.1); padding: 20px; border-left: 5px solid #C9A84C; transform: rotate(0.3deg);">
+                    <strong style="color: #C9A84C; font-size: 1.1rem;">8.</strong> Reinvest. First brand money goes back into content (better photos, video, merch) which gets you more brand money.
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-line" style="color: #C9A84C; font-size: 1.2rem; font-weight: bold; margin-bottom: 15px;">GREEDKILLS · PLUS ONE RECORDS · BRISBANE · 2026</div>
+            <div class="footer-line" style="margin-top: 20px; font-size: 0.9rem;">Built by Shelley</div>
+        </div>
+    </div>
+</body>
+</html>

@@ -7,6 +7,13 @@ compatibility_date = "2025-11-01"
 [build]
 command = "node scripts/build.mjs"
 
+# Static files (the /lab/ pages, images, fonts) served straight from Cloudflare's
+# asset store. A request that matches a file in static/ is answered with that file;
+# everything else (/, /style.css, /api/runner) falls through to the Worker above.
+# Keep static/ free of a root index.html so the portfolio home still comes from the Worker.
+[assets]
+directory = "static"
+
 # Leaderboard database (Cloudflare D1).
 [[d1_databases]]
 binding = "DB"

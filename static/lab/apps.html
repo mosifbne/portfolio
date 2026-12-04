@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barra's Apps</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Architects+Daughter&family=Coming+Soon&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: #f5f0e8;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: 'Coming Soon', 'Gaegu', cursive;
+}
+
+/* Squiggly grid background */
+canvas#gridBg {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Header */
+.header {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 60px 24px 20px;
+}
+.header h1 {
+  font-family: 'Gaegu', cursive;
+  font-size: 52px;
+  font-weight: 700;
+  color: #2d2d2d;
+  letter-spacing: -1px;
+  transform: rotate(-1.5deg);
+  display: inline-block;
+}
+.header h1 span {
+  color: #e74c3c;
+}
+.back-link {
+  display: block;
+  font-family: 'Architects Daughter', cursive;
+  font-size: 14px;
+  color: #e74c3c;
+  text-decoration: none;
+  margin-bottom: 12px;
+  transition: transform 0.2s;
+}
+.back-link:hover {
+  transform: translateX(-6px);
+}
+.header .tagline {
+  font-family: 'Architects Daughter', cursive;
+  font-size: 16px;
+  color: #888;
+  margin-top: 4px;
+  transform: rotate(0.8deg);
+}
+
+/* Bubble grid */
+.bubble-grid {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  padding: 40px 40px 100px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Each app bubble — wrapper handles idle float, inner handles hover lift */
+.bubble-wrap {
+  animation: float-idle 4s ease-in-out infinite;
+  display: inline-block;
+}
+.bubble-wrap:nth-child(1) { animation-delay: 0s; }
+.bubble-wrap:nth-child(2) { animation-delay: -0.7s; }
+.bubble-wrap:nth-child(3) { animation-delay: -1.4s; }
+.bubble-wrap:nth-child(4) { animation-delay: -2.1s; }
+.bubble-wrap:nth-child(5) { animation-delay: -2.8s; }
+.bubble-wrap:nth-child(6) { animation-delay: -0.3s; }
+.bubble-wrap:nth-child(7) { animation-delay: -1.8s; }
+.bubble-wrap:nth-child(8) { animation-delay: -3.2s; }
+
+@keyframes float-idle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.bubble {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: #fff;
+  position: relative;
+  cursor: pointer;
+  /* Hover lift uses transition — layers on top of wrapper's idle float */
+  transform: translateY(0) scale(1);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.45s ease;
+  /* Subtle idle glow pulse — always alive */
+  animation: bubble-breathe 3s ease-in-out infinite;
+  /* Squiggly border via filter */
+  filter: url(#squiggle);
+}
+
+@keyframes bubble-breathe {
+  0%, 100% { box-shadow: 0 8px 25px rgba(0,0,0,0.08); }
+  50% { box-shadow: 0 12px 30px rgba(0,0,0,0.14); }
+}
+
+.bubble::before {
+  content: '';
+  position: absolute;
+  top: 8px; left: 8px;
+  width: 35%; height: 25%;
+  background: rgba(255,255,255,0.25);
+  border-radius: 50%;
+  transform: rotate(-30deg);
+  pointer-events: none;
+}
+
+.bubble:hover {
+  transform: translateY(-22px) scale(1.1);
+  box-shadow: 0 24px 48px rgba(0,0,0,0.18);
+  z-index: 10;
+}
+
+.bubble-icon {
+  font-size: 44px;
+  margin-bottom: 8px;
+  line-height: 1;
+}
+.bubble-name {
+  font-family: 'Gaegu', cursive;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.2;
+  padding: 0 12px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+.bubble-desc {
+  font-family: 'Coming Soon', cursive;
+  font-size: 11px;
+  opacity: 0.7;
+  margin-top: 4px;
+  text-align: center;
+  padding: 0 16px;
+}
+
+/* Bubble colors */
+.bubble.red     { background: radial-gradient(circle at 35% 35%, #ff6b6b, #c0392b); }
+.bubble.blue    { background: radial-gradient(circle at 35% 35%, #74b9ff, #2980b9); }
+.bubble.green   { background: radial-gradient(circle at 35% 35%, #55efc4, #00b894); }
+.bubble.purple  { background: radial-gradient(circle at 35% 35%, #a29bfe, #6c5ce7); }
+.bubble.orange  { background: radial-gradient(circle at 35% 35%, #ffeaa7, #fdcb6e); color: #2d2d2d; }
+.bubble.pink    { background: radial-gradient(circle at 35% 35%, #fd79a8, #e84393); }
+.bubble.teal    { background: radial-gradient(circle at 35% 35%, #81ecec, #00cec9); color: #2d2d2d; }
+.bubble.dark    { background: radial-gradient(circle at 35% 35%, #636e72, #2d3436); }
+.bubble.cyan    { background: radial-gradient(circle at 35% 35%, #53a8b6, #0f3460); }
+
+/* Aura pulse ring — always subtly alive, intensifies on hover */
+.bubble::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  pointer-events: none;
+  border: 3px solid currentColor;
+  /* Always running — subtle idle pulse */
+  animation: aura-idle 3s ease-in-out infinite;
+}
+
+.bubble.red::after    { border-color: #ff6b6b; box-shadow: 0 0 20px #ff6b6b; }
+.bubble.blue::after   { border-color: #74b9ff; box-shadow: 0 0 20px #74b9ff; }
+.bubble.green::after  { border-color: #55efc4; box-shadow: 0 0 20px #55efc4; }
+.bubble.purple::after { border-color: #a29bfe; box-shadow: 0 0 20px #a29bfe; }
+.bubble.orange::after { border-color: #fdcb6e; box-shadow: 0 0 20px #fdcb6e; }
+.bubble.pink::after   { border-color: #fd79a8; box-shadow: 0 0 20px #fd79a8; }
+.bubble.teal::after   { border-color: #81ecec; box-shadow: 0 0 20px #81ecec; }
+.bubble.dark::after   { border-color: #636e72; box-shadow: 0 0 20px #636e72; }
+
+/* Idle: gentle breathing glow, never fully invisible */
+@keyframes aura-idle {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.08;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.08);
+    opacity: 0.18;
+  }
+}
+
+/* On hover — JS adds .aura-active, plays one full ring expansion then loops */
+.bubble.aura-active::after {
+  animation: aura-burst 1s ease-out forwards;
+}
+
+@keyframes aura-burst {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Pop effect on click — spring back, don't snap */
+.bubble:active {
+  transform: translateY(-18px) scale(0.92) !important;
+  transition: transform 0.1s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Footer doodle */
+.footer {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 20px;
+  font-family: 'Architects Daughter', cursive;
+  font-size: 13px;
+  color: #bbb;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .bubble { width: 150px; height: 150px; }
+  .bubble-icon { font-size: 32px; }
+  .bubble-name { font-size: 14px; }
+  .bubble-desc { display: none; }
+  .header h1 { font-size: 36px; }
+  .bubble-grid { gap: 24px; padding: 24px 16px 80px; }
+}
+</style>
+</head>
+<body>
+
+<!-- SVG filter for squiggly edges -->
+<svg style="position:absolute;width:0;height:0;">
+  <defs>
+    <filter id="squiggle">
+      <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="3" result="noise" seed="2"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<canvas id="gridBg"></canvas>
+
+<div class="header">
+  <a href="brand-hub.html" class="back-link">← back to the hub</a>
+  <h1>barra's <span>apps</span></h1>
+  <div class="tagline">things i made that actually work (mostly)</div>
+</div>
+
+<div class="bubble-grid" id="bubbleGrid">
+  <!-- Bubbles injected by JS -->
+</div>
+
+<div class="footer"><a href="brand-hub.html" style="color:#e74c3c;text-decoration:none;">← back to the hub</a> &nbsp;•&nbsp; ~ part of the lab ~</div>
+
+<script>
+// === App Registry ===
+const apps = [
+  {
+    name: 'Release Planner',
+    icon: '🌿',
+    desc: 'Campaign scheduler — Solarpunk Edition',
+    url: 'release-planner.html',
+    color: 'blue'
+  },
+  {
+    name: 'Release Command',
+    icon: '🪨',
+    desc: 'EP asset checklist — Western Edition',
+    url: 'release-command.html',
+    color: 'purple'
+  },
+  {
+    name: 'The Ledger',
+    icon: '📖',
+    desc: 'Business ops — 1930s Noir Edition',
+    url: 'project-tracker.html',
+    color: 'orange'
+  },
+  {
+    name: 'Grant Planner',
+    icon: '📝',
+    desc: '9-step grant document builder with SMART goals',
+    url: 'grant-planner/index.html',
+    color: 'lime'
+  },
+  {
+    name: 'Plus One Productions',
+    icon: '🎬',
+    desc: 'Business website — music + visual production',
+    url: 'plus-one-productions/index.html',
+    color: 'purple'
+  }
+];
+
+// Render bubbles — each wrapped for layered animation
+const grid = document.getElementById('bubbleGrid');
+apps.forEach(app => {
+  const wrap = document.createElement('div');
+  wrap.className = 'bubble-wrap';
+  const a = document.createElement('a');
+  a.className = `bubble ${app.color}`;
+  a.href = app.url;
+  a.innerHTML = `
+    <div class="bubble-icon">${app.icon}</div>
+    <div class="bubble-name">${app.name}</div>
+    <div class="bubble-desc">${app.desc}</div>
+  `;
+  wrap.appendChild(a);
+  grid.appendChild(wrap);
+});
+
+// === Layered Aura Animation ===
+// Principle: animations must layer, not reset.
+// When hovering, we add .aura-active. When the animation ends,
+// we check if still hovered — if yes, re-trigger. If no, let it
+// finish gracefully and return to idle pulse.
+document.querySelectorAll('.bubble').forEach(bubble => {
+  let isHovered = false;
+
+  function triggerAura() {
+    // Remove and re-add class to restart animation
+    // But only after current animation completes (handled by animationend)
+    bubble.classList.remove('aura-active');
+    // Force reflow so the re-add actually restarts
+    void bubble.offsetWidth;
+    bubble.classList.add('aura-active');
+  }
+
+  bubble.addEventListener('mouseenter', () => {
+    isHovered = true;
+    triggerAura();
+  });
+
+  bubble.addEventListener('mouseleave', () => {
+    isHovered = false;
+    // Don't remove .aura-active — let current animation finish
+  });
+
+  bubble.addEventListener('animationend', (e) => {
+    if (e.animationName === 'aura-burst') {
+      bubble.classList.remove('aura-active');
+      if (isHovered) {
+        // Still hovered? Queue another burst after a tiny gap
+        requestAnimationFrame(() => triggerAura());
+      }
+      // If not hovered, it gracefully returns to aura-idle
+    }
+  });
+});
+
+// === Squiggly Grid Background ===
+const canvas = document.getElementById('gridBg');
+const ctx = canvas.getContext('2d');
+let seed = 42;
+
+function pseudoRandom() {
+  seed = (seed * 16807 + 0) % 2147483647;
+  return (seed - 1) / 2147483646;
+}
+
+function drawSquigglyLine(x1, y1, x2, y2) {
+  const segments = 20;
+  const dx = (x2 - x1) / segments;
+  const dy = (y2 - y1) / segments;
+  const isHorizontal = Math.abs(x2 - x1) > Math.abs(y2 - y1);
+
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+
+  for (let i = 1; i <= segments; i++) {
+    const x = x1 + dx * i;
+    const y = y1 + dy * i;
+    const wobble = (pseudoRandom() - 0.5) * 6;
+
+    if (isHorizontal) {
+      ctx.lineTo(x, y + wobble);
+    } else {
+      ctx.lineTo(x + wobble, y);
+    }
+  }
+
+  ctx.stroke();
+}
+
+function drawGrid() {
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = window.innerWidth * dpr;
+  canvas.height = Math.max(document.body.scrollHeight, window.innerHeight) * dpr;
+  canvas.style.width = window.innerWidth + 'px';
+  canvas.style.height = Math.max(document.body.scrollHeight, window.innerHeight) + 'px';
+  ctx.scale(dpr, dpr);
+
+  const w = window.innerWidth;
+  const h = Math.max(document.body.scrollHeight, window.innerHeight);
+  const spacing = 60;
+
+  ctx.strokeStyle = 'rgba(0,0,0,0.06)';
+  ctx.lineWidth = 1.2;
+  ctx.lineCap = 'round';
+
+  seed = 42; // Reset for consistent grid
+
+  // Vertical lines
+  for (let x = spacing; x < w; x += spacing) {
+    drawSquigglyLine(x, 0, x, h);
+  }
+
+  // Horizontal lines
+  for (let y = spacing; y < h; y += spacing) {
+    drawSquigglyLine(0, y, w, y);
+  }
+}
+
+window.addEventListener('resize', drawGrid);
+window.addEventListener('load', () => {
+  drawGrid();
+  // Redraw after fonts load
+  setTimeout(drawGrid, 500);
+});
+</script>
+</body>
+</html>

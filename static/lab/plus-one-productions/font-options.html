@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Font Options — Plus One Productions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@400;600;700;800&family=Archivo+Black&family=Archivo:wght@400;500&family=Space+Mono:wght@400;700&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Anybody:wght@400;700;900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #f5f5f0;
+    color: #111;
+    font-family: Arial, sans-serif;
+    padding: 40px 20px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .page-title {
+    font-family: Impact, sans-serif;
+    font-size: clamp(32px, 6vw, 56px);
+    text-transform: uppercase;
+    letter-spacing: -.02em;
+    margin-bottom: 8px;
+  }
+  .page-sub {
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    color: #666;
+    letter-spacing: .05em;
+    margin-bottom: 50px;
+    max-width: 600px;
+    line-height: 1.6;
+  }
+
+  /* === CARDS === */
+  .card {
+    background: #fff;
+    border: 3px solid #000;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card-number {
+    position: absolute;
+    top: 0; right: 0;
+    background: #000; color: #fff;
+    font-family: 'Courier New', monospace;
+    font-size: 13px; font-weight: 700;
+    padding: 6px 14px;
+    letter-spacing: .1em;
+  }
+  .card-header {
+    padding: 30px 30px 20px;
+    border-bottom: 2px solid #000;
+  }
+  .card-font-name {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .2em;
+    color: #888;
+    margin-bottom: 6px;
+  }
+  .card-vibe {
+    display: inline-block;
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    background: #ff0;
+    padding: 2px 8px;
+    margin-top: 8px;
+    letter-spacing: .05em;
+  }
+
+  .card-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  @media (max-width: 700px) {
+    .card-body { grid-template-columns: 1fr; }
+  }
+
+  /* Left: dark specimen */
+  .card-specimen {
+    background: #0a0a0a;
+    color: #fff;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 320px;
+  }
+
+  /* Right: light specimen */
+  .card-usage {
+    padding: 30px;
+    border-left: 2px solid #000;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  @media (max-width: 700px) {
+    .card-usage { border-left: none; border-top: 2px solid #000; }
+  }
+
+  .usage-label {
+    font-family: 'Courier New', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: .2em;
+    color: #999;
+    margin-bottom: 4px;
+  }
+
+  .card-notes {
+    padding: 20px 30px;
+    border-top: 2px solid #000;
+    background: #fafaf5;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #555;
+  }
+  .card-notes strong { color: #000; }
+
+  /* Pairing info */
+  .pairing {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .pair-tag {
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    border: 1.5px solid #000;
+    padding: 2px 8px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+  }
+
+  /* OPTION-SPECIFIC FONT STACKS */
+
+  /* 1: Bebas Neue */
+  .opt1-heading { font-family: 'Bebas Neue', Impact, sans-serif; }
+  .opt1-body { font-family: 'Space Mono', 'Courier New', monospace; }
+
+  /* 2: Syne */
+  .opt2-heading { font-family: 'Syne', Arial, sans-serif; }
+  .opt2-body { font-family: 'DM Mono', 'Courier New', monospace; }
+
+  /* 3: Space Grotesk */
+  .opt3-heading { font-family: 'Space Grotesk', Arial, sans-serif; }
+  .opt3-body { font-family: 'Space Grotesk', Arial, sans-serif; }
+
+  /* 4: Archivo Black */
+  .opt4-heading { font-family: 'Archivo Black', Impact, sans-serif; }
+  .opt4-body { font-family: 'Archivo', Arial, sans-serif; }
+
+  /* 5: Instrument Sans + Serif */
+  .opt5-heading { font-family: 'Instrument Sans', Arial, sans-serif; }
+  .opt5-accent { font-family: 'Instrument Serif', 'Times New Roman', serif; }
+  .opt5-body { font-family: 'Instrument Sans', Arial, sans-serif; }
+
+</style>
+</head>
+<body>
+
+<h1 class="page-title">Font Options</h1>
+<p class="page-sub">Five type directions for Plus One Productions. Each option shows how it’d look across the site — hero title, nav, body copy, metadata labels. Pick the one that feels right and I’ll drop it in.</p>
+
+
+<!-- ============================================================
+     OPTION 1: BEBAS NEUE + SPACE MONO
+     ============================================================ -->
+<div class="card">
+  <span class="card-number">01</span>
+  <div class="card-header">
+    <div class="card-font-name">Heading: Bebas Neue &nbsp;·&nbsp; Body: Space Mono</div>
+    <div style="font-family:'Bebas Neue',sans-serif; font-size: clamp(28px,5vw,48px); letter-spacing:.02em; line-height:.95; margin-top:8px;">
+      The Classic Poster Stack
+    </div>
+    <div class="pairing">
+      <span class="pair-tag">Condensed</span>
+      <span class="pair-tag">Monospace</span>
+      <span class="pair-tag">High contrast</span>
+    </div>
+    <div class="card-vibe">gig poster · screenprint · skate shop flyer</div>
+  </div>
+  <div class="card-body">
+    <div class="card-specimen">
+      <div class="usage-label" style="color:#666">Hero Title</div>
+      <div class="opt1-heading" style="font-size:clamp(48px,10vw,90px); line-height:.9; letter-spacing:.02em; text-transform:uppercase; margin-bottom:16px;">
+        PLUS ONE<br>PRODUCTIONS
+      </div>
+      <div class="opt1-body" style="font-size:12px; color:#888; letter-spacing:.05em;">
+        BRISBANE • AUSTRALIA
+      </div>
+      <div style="font-family:'Times New Roman',serif; font-style:italic; font-size:16px; color:#aaa; margin-top:12px;">
+        independent music + visual production
+      </div>
+    </div>
+    <div class="card-usage">
+      <div>
+        <div class="usage-label">Navigation</div>
+        <div class="opt1-body" style="font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;">
+          WORK &nbsp;&nbsp; SERVICES &nbsp;&nbsp; CONTACT
+        </div>
+      </div>
+      <div>
+        <div class="usage-label">Project Title</div>
+        <div class="opt1-heading" style="font-size:36px; letter-spacing:.02em; text-transform:uppercase;">CABRANK</div>
+        <div class="opt1-body" style="font-size:11px; color:#888; letter-spacing:.08em; margin-top:2px;">Music Video — 2024</div>
+      </div>
+      <div>
+        <div class="usage-label">Section Heading</div>
+        <div class="opt1-heading" style="font-size:48px; letter-spacing:.02em; text-transform:uppercase; line-height:.95;">WHAT WE DO</div>
+      </div>
+      <div>
+        <div class="usage-label">Body Copy</div>
+        <div class="opt1-body" style="font-size:13px; line-height:1.7; color:#444;">
+          Plus One Productions is an independent creative production business working across music, video and artist-led visual projects.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-notes">
+    <strong>Why this works:</strong> Bebas Neue is the definitive DIY condensed typeface — you see it on gig posters, skate decks, and zine covers everywhere. Paired with Space Mono for body/labels, it’s high contrast and immediately reads as independent/underground. Very close to your current Impact usage but more refined. <strong>Free on Google Fonts.</strong>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     OPTION 2: SYNE
+     ============================================================ -->
+<div class="card">
+  <span class="card-number">02</span>
+  <div class="card-header">
+    <div class="card-font-name">Heading: Syne (Variable) &nbsp;·&nbsp; Body: DM Mono</div>
+    <div style="font-family:'Syne',sans-serif; font-weight:800; font-size: clamp(28px,5vw,48px); letter-spacing:-.02em; line-height:.95; margin-top:8px;">
+      The Art-School Bruiser
+    </div>
+    <div class="pairing">
+      <span class="pair-tag">Variable weight</span>
+      <span class="pair-tag">Geometric</span>
+      <span class="pair-tag">Experimental</span>
+    </div>
+    <div class="card-vibe">art school · experimental music · NTS radio</div>
+  </div>
+  <div class="card-body">
+    <div class="card-specimen">
+      <div class="usage-label" style="color:#666">Hero Title</div>
+      <div class="opt2-heading" style="font-weight:800; font-size:clamp(48px,10vw,90px); line-height:.88; letter-spacing:-.02em; text-transform:uppercase; margin-bottom:16px;">
+        PLUS ONE<br>PRODUCTIONS
+      </div>
+      <div class="opt2-body" style="font-size:12px; color:#888; letter-spacing:.05em;">
+        BRISBANE • AUSTRALIA
+      </div>
+      <div class="opt2-heading" style="font-weight:400; font-style:normal; font-size:16px; color:#aaa; margin-top:12px; letter-spacing:.01em;">
+        independent music + visual production
+      </div>
+    </div>
+    <div class="card-usage">
+      <div>
+        <div class="usage-label">Navigation</div>
+        <div class="opt2-heading" style="font-weight:600; font-size:12px; letter-spacing:.08em; text-transform:uppercase;">
+          WORK &nbsp;&nbsp; SERVICES &nbsp;&nbsp; CONTACT
+        </div>
+      </div>
+      <div>
+        <div class="usage-label">Project Title</div>
+        <div class="opt2-heading" style="font-weight:800; font-size:36px; letter-spacing:-.01em; text-transform:uppercase;">CABRANK</div>
+        <div class="opt2-body" style="font-size:11px; color:#888; letter-spacing:.08em; margin-top:2px;">Music Video — 2024</div>
+      </div>
+      <div>
+        <div class="usage-label">Section Heading</div>
+        <div class="opt2-heading" style="font-weight:800; font-size:48px; letter-spacing:-.01em; text-transform:uppercase; line-height:.9;">WHAT WE DO</div>
+      </div>
+      <div>
+        <div class="usage-label">Body Copy</div>
+        <div class="opt2-body" style="font-size:13px; line-height:1.7; color:#444;">
+          Plus One Productions is an independent creative production business working across music, video and artist-led visual projects.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-notes">
+    <strong>Why this works:</strong> Syne was designed for the Synthèse art biennale. It’s got geometric bones but with this slightly aggressive, irregular personality at heavier weights. The variable weight range (400–800) gives you tons of flexibility. Paired with DM Mono it feels like an experimental music label’s website. <strong>Free on Google Fonts.</strong>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     OPTION 3: SPACE GROTESK
+     ============================================================ -->
+<div class="card">
+  <span class="card-number">03</span>
+  <div class="card-header">
+    <div class="card-font-name">All-purpose: Space Grotesk (Variable)</div>
+    <div style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size: clamp(28px,5vw,48px); letter-spacing:-.02em; line-height:.95; margin-top:8px;">
+      The One-Font System
+    </div>
+    <div class="pairing">
+      <span class="pair-tag">Geometric</span>
+      <span class="pair-tag">Quirky details</span>
+      <span class="pair-tag">Single font</span>
+    </div>
+    <div class="card-vibe">indie studio · lo-fi production house · tape label</div>
+  </div>
+  <div class="card-body">
+    <div class="card-specimen">
+      <div class="usage-label" style="color:#666">Hero Title</div>
+      <div class="opt3-heading" style="font-weight:700; font-size:clamp(48px,10vw,90px); line-height:.88; letter-spacing:-.03em; text-transform:uppercase; margin-bottom:16px;">
+        PLUS ONE<br>PRODUCTIONS
+      </div>
+      <div class="opt3-body" style="font-weight:400; font-size:12px; color:#888; letter-spacing:.1em; text-transform:uppercase;">
+        BRISBANE • AUSTRALIA
+      </div>
+      <div class="opt3-body" style="font-weight:400; font-size:16px; color:#aaa; margin-top:12px;">
+        independent music + visual production
+      </div>
+    </div>
+    <div class="card-usage">
+      <div>
+        <div class="usage-label">Navigation</div>
+        <div class="opt3-body" style="font-weight:500; font-size:12px; letter-spacing:.08em; text-transform:uppercase;">
+          WORK &nbsp;&nbsp; SERVICES &nbsp;&nbsp; CONTACT
+        </div>
+      </div>
+      <div>
+        <div class="usage-label">Project Title</div>
+        <div class="opt3-heading" style="font-weight:700; font-size:36px; letter-spacing:-.02em; text-transform:uppercase;">CABRANK</div>
+        <div class="opt3-body" style="font-weight:400; font-size:11px; color:#888; letter-spacing:.08em; margin-top:2px;">Music Video — 2024</div>
+      </div>
+      <div>
+        <div class="usage-label">Section Heading</div>
+        <div class="opt3-heading" style="font-weight:700; font-size:48px; letter-spacing:-.02em; text-transform:uppercase; line-height:.9;">WHAT WE DO</div>
+      </div>
+      <div>
+        <div class="usage-label">Body Copy</div>
+        <div class="opt3-body" style="font-weight:400; font-size:14px; line-height:1.7; color:#444;">
+          Plus One Productions is an independent creative production business working across music, video and artist-led visual projects.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-notes">
+    <strong>Why this works:</strong> Space Grotesk is a proportional companion to Space Mono. It has these subtle quirks in the letterforms (look at the G and the R) that stop it feeling generic. Using one font for everything keeps things simple and DIY-feeling — you just shift weight and size. At heavy weights it’s punchy; at regular weight the body copy is very legible. <strong>Free on Google Fonts.</strong>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     OPTION 4: ARCHIVO BLACK + ARCHIVO
+     ============================================================ -->
+<div class="card">
+  <span class="card-number">04</span>
+  <div class="card-header">
+    <div class="card-font-name">Heading: Archivo Black &nbsp;·&nbsp; Body: Archivo</div>
+    <div style="font-family:'Archivo Black',sans-serif; font-size: clamp(28px,5vw,48px); letter-spacing:-.01em; line-height:.95; margin-top:8px;">
+      The Industrial Heavyweight
+    </div>
+    <div class="pairing">
+      <span class="pair-tag">Grotesque</span>
+      <span class="pair-tag">Heavy</span>
+      <span class="pair-tag">Same family</span>
+    </div>
+    <div class="card-vibe">warehouse show · industrial design · punk zine</div>
+  </div>
+  <div class="card-body">
+    <div class="card-specimen">
+      <div class="usage-label" style="color:#666">Hero Title</div>
+      <div class="opt4-heading" style="font-size:clamp(48px,10vw,88px); line-height:.9; letter-spacing:-.01em; text-transform:uppercase; margin-bottom:16px;">
+        PLUS ONE<br>PRODUCTIONS
+      </div>
+      <div class="opt4-body" style="font-weight:500; font-size:12px; color:#888; letter-spacing:.1em; text-transform:uppercase;">
+        BRISBANE • AUSTRALIA
+      </div>
+      <div class="opt4-body" style="font-weight:400; font-size:16px; color:#aaa; margin-top:12px; font-style:italic;">
+        independent music + visual production
+      </div>
+    </div>
+    <div class="card-usage">
+      <div>
+        <div class="usage-label">Navigation</div>
+        <div class="opt4-body" style="font-weight:500; font-size:12px; letter-spacing:.06em; text-transform:uppercase;">
+          WORK &nbsp;&nbsp; SERVICES &nbsp;&nbsp; CONTACT
+        </div>
+      </div>
+      <div>
+        <div class="usage-label">Project Title</div>
+        <div class="opt4-heading" style="font-size:36px; letter-spacing:-.01em; text-transform:uppercase;">CABRANK</div>
+        <div class="opt4-body" style="font-size:11px; color:#888; letter-spacing:.06em; margin-top:2px;">Music Video — 2024</div>
+      </div>
+      <div>
+        <div class="usage-label">Section Heading</div>
+        <div class="opt4-heading" style="font-size:48px; letter-spacing:-.01em; text-transform:uppercase; line-height:.9;">WHAT WE DO</div>
+      </div>
+      <div>
+        <div class="usage-label">Body Copy</div>
+        <div class="opt4-body" style="font-size:14px; line-height:1.7; color:#444;">
+          Plus One Productions is an independent creative production business working across music, video and artist-led visual projects.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-notes">
+    <strong>Why this works:</strong> Archivo Black is like a modernised, slightly wider Impact — same brutalist energy but with better proportions and legibility. The regular-weight Archivo for body copy means you stay in the same family, keeping everything cohesive without looking "designed". The letterforms have this industrial, no-bullshit quality. <strong>Free on Google Fonts.</strong>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     OPTION 5: INSTRUMENT SANS + INSTRUMENT SERIF
+     ============================================================ -->
+<div class="card">
+  <span class="card-number">05</span>
+  <div class="card-header">
+    <div class="card-font-name">Heading: Instrument Sans &nbsp;·&nbsp; Accent: Instrument Serif</div>
+    <div style="font-family:'Instrument Sans',sans-serif; font-weight:700; font-size: clamp(28px,5vw,48px); letter-spacing:-.03em; line-height:.95; margin-top:8px;">
+      The Contemporary Indie
+    </div>
+    <div class="pairing">
+      <span class="pair-tag">Sans + Serif</span>
+      <span class="pair-tag">Contemporary</span>
+      <span class="pair-tag">Editorial</span>
+    </div>
+    <div class="card-vibe">indie mag · creative studio · Pitchfork-adjacent</div>
+  </div>
+  <div class="card-body">
+    <div class="card-specimen">
+      <div class="usage-label" style="color:#666">Hero Title</div>
+      <div class="opt5-heading" style="font-weight:700; font-size:clamp(48px,10vw,88px); line-height:.88; letter-spacing:-.04em; text-transform:uppercase; margin-bottom:16px;">
+        PLUS ONE<br>PRODUCTIONS
+      </div>
+      <div class="opt5-body" style="font-weight:500; font-size:12px; color:#888; letter-spacing:.1em; text-transform:uppercase;">
+        BRISBANE • AUSTRALIA
+      </div>
+      <div class="opt5-accent" style="font-style:italic; font-size:18px; color:#aaa; margin-top:12px;">
+        independent music + visual production
+      </div>
+    </div>
+    <div class="card-usage">
+      <div>
+        <div class="usage-label">Navigation</div>
+        <div class="opt5-body" style="font-weight:600; font-size:12px; letter-spacing:.06em; text-transform:uppercase;">
+          WORK &nbsp;&nbsp; SERVICES &nbsp;&nbsp; CONTACT
+        </div>
+      </div>
+      <div>
+        <div class="usage-label">Project Title</div>
+        <div class="opt5-heading" style="font-weight:700; font-size:36px; letter-spacing:-.02em; text-transform:uppercase;">CABRANK</div>
+        <div class="opt5-body" style="font-weight:400; font-size:11px; color:#888; letter-spacing:.06em; margin-top:2px;">Music Video — 2024</div>
+      </div>
+      <div>
+        <div class="usage-label">Section Heading</div>
+        <div class="opt5-heading" style="font-weight:700; font-size:48px; letter-spacing:-.02em; text-transform:uppercase; line-height:.9;">WHAT WE DO</div>
+      </div>
+      <div>
+        <div class="usage-label">Body Copy</div>
+        <div class="opt5-body" style="font-weight:400; font-size:14px; line-height:1.7; color:#444;">
+          Plus One Productions is an independent creative production business working across music, 
+          <span class="opt5-accent" style="font-style:italic;">video</span> and artist-led visual projects.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-notes">
+    <strong>Why this works:</strong> Instrument Sans has tight, contemporary letterforms with very slight humanist touches — it’s what a lot of actual independent labels and music publications are using right now. Paired with its serif companion for accent text (taglines, pull quotes), you get an editorial contrast that feels current without being corporate. The most “professional” option here but still with character. <strong>Free on Google Fonts.</strong>
+  </div>
+</div>
+
+
+<!-- SUMMARY -->
+<div style="margin-top:60px; padding:30px; border:3px solid #000; background:#fff;">
+  <div style="font-family:Impact,sans-serif; font-size:28px; text-transform:uppercase; margin-bottom:16px;">TL;DR</div>
+  <table style="width:100%; font-family:'Courier New',monospace; font-size:12px; border-collapse:collapse; line-height:1.6;">
+    <tr style="border-bottom:2px solid #000; font-weight:700;">
+      <td style="padding:8px 0;">#</td>
+      <td>FONTS</td>
+      <td>VIBE</td>
+      <td>CLOSEST TO CURRENT</td>
+    </tr>
+    <tr style="border-bottom:1px solid #ddd;">
+      <td style="padding:8px 0; font-weight:700;">01</td>
+      <td>Bebas Neue + Space Mono</td>
+      <td>Gig poster / screenprint</td>
+      <td>★★★★☆</td>
+    </tr>
+    <tr style="border-bottom:1px solid #ddd;">
+      <td style="padding:8px 0; font-weight:700;">02</td>
+      <td>Syne + DM Mono</td>
+      <td>Art school / experimental</td>
+      <td>★★★☆☆</td>
+    </tr>
+    <tr style="border-bottom:1px solid #ddd;">
+      <td style="padding:8px 0; font-weight:700;">03</td>
+      <td>Space Grotesk (single font)</td>
+      <td>Lo-fi studio / tape label</td>
+      <td>★★☆☆☆</td>
+    </tr>
+    <tr style="border-bottom:1px solid #ddd;">
+      <td style="padding:8px 0; font-weight:700;">04</td>
+      <td>Archivo Black + Archivo</td>
+      <td>Industrial / punk zine</td>
+      <td>★★★★★</td>
+    </tr>
+    <tr>
+      <td style="padding:8px 0; font-weight:700;">05</td>
+      <td>Instrument Sans + Serif</td>
+      <td>Contemporary indie editorial</td>
+      <td>★★☆☆☆</td>
+    </tr>
+  </table>
+  <div style="font-family:'Courier New',monospace; font-size:11px; color:#888; margin-top:16px;">
+    “Closest to current” = how similar it feels to the Impact/system font stack already on the site.
+    All options are free via Google Fonts. Pick one and I’ll swap it in.
+  </div>
+</div>
+
+</body>
+</html>

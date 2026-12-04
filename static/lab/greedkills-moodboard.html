@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GREEDKILLS — Moodboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Anton&family=Inter:wght@300;400;700;900&family=Space+Mono:wght@400;700&family=Cinzel:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* ============ RESET & BASE ============ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y mandatory;overflow-x:hidden}
+body{background:#0A0A0A;color:#fff;font-family:'Inter',sans-serif;overflow-x:hidden}
+section{min-height:100vh;width:100%;position:relative;overflow:hidden;scroll-snap-align:start}
+
+/* ============ NAV DOTS ============ */
+.nav-dots{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:9999;display:flex;flex-direction:column;gap:16px}
+.nav-dots a{display:block;width:12px;height:12px;border-radius:50%;border:2px solid rgba(255,255,255,.4);background:transparent;transition:all .3s ease;text-decoration:none}
+.nav-dots a:hover,.nav-dots a.active{background:#fff;border-color:#fff;transform:scale(1.4)}
+.nav-dots a[data-section="1"].active{background:#C9A84C;border-color:#C9A84C}
+.nav-dots a[data-section="2"].active{background:#FF3333;border-color:#FF3333}
+.nav-dots a[data-section="3"].active{background:#0066FF;border-color:#0066FF}
+.nav-dots a[data-section="4"].active{background:#39FF14;border-color:#39FF14}
+.nav-dots a[data-section="5"].active{background:#006D6F;border-color:#006D6F}
+
+/* ============ FLOATING KEYWORD TAGS ============ */
+.keyword-tag{
+  display:inline-block;padding:6px 18px;border:1px solid;
+  font-size:clamp(.65rem,1vw,.85rem);letter-spacing:3px;text-transform:uppercase;
+  position:absolute;animation:floatTag 6s ease-in-out infinite;
+  backdrop-filter:blur(4px);z-index:10;
+}
+@keyframes floatTag{
+  0%,100%{transform:translateY(0) rotate(0deg)}
+  50%{transform:translateY(-12px) rotate(.5deg)}
+}
+
+.vibe-text{font-style:italic;opacity:.6;font-size:clamp(.85rem,1.3vw,1.1rem);letter-spacing:2px}
+
+/* ============ DUALITY SPLIT ============ */
+.duality{
+  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+  display:flex;gap:0;width:min(620px,85vw);height:80px;z-index:10;
+}
+.duality-side{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:clamp(.55rem,.9vw,.75rem);letter-spacing:4px;text-transform:uppercase;
+  position:relative;
+}
+.duality-aggressive{clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}
+.duality-beautiful{clip-path:polygon(12% 0,100% 0,100% 100%,0 100%)}
+.duality-label{font-weight:700;margin-bottom:4px}
+.duality-sub{opacity:.6;font-size:clamp(.45rem,.7vw,.6rem);letter-spacing:1px;font-style:italic;text-transform:none}
+
+/* ========================================================
+   SECTION 1: LUXURY ROT
+   ======================================================== */
+#luxury-rot{
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%,rgba(201,168,76,.03) 0deg,transparent 1deg,transparent 3deg) 0 0/200px 200px,
+    radial-gradient(ellipse at 20% 80%,rgba(139,0,0,.4),transparent 60%),
+    radial-gradient(ellipse at 80% 20%,rgba(201,168,76,.2),transparent 50%),
+    radial-gradient(ellipse at 50% 50%,rgba(139,0,0,.15),transparent 70%),
+    linear-gradient(135deg,#0A0A0A 0%,#1a1008 40%,#0d0505 70%,#0A0A0A 100%);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+}
+
+/* Marble noise texture */
+#luxury-rot::before{
+  content:'';position:absolute;inset:0;
+  background:
+    repeating-linear-gradient(90deg,transparent,transparent 49%,rgba(201,168,76,.03) 49%,rgba(201,168,76,.03) 51%,transparent 51%) 0 0/clamp(60px,10vw,120px) clamp(60px,10vw,120px),
+    repeating-linear-gradient(0deg,transparent,transparent 49%,rgba(139,0,0,.02) 49%,rgba(139,0,0,.02) 51%,transparent 51%) 0 0/clamp(80px,12vw,150px) clamp(80px,12vw,150px);
+  pointer-events:none;
+}
+
+/* CSS Cracks overlay */
+#luxury-rot::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(137deg,transparent 48.5%,rgba(201,168,76,.1) 48.5%,rgba(201,168,76,.1) 49%,transparent 49%) 0 0/100% 100%,
+    linear-gradient(42deg,transparent 30%,rgba(139,0,0,.07) 30%,rgba(139,0,0,.07) 30.3%,transparent 30.3%) 0 0/100% 100%,
+    linear-gradient(165deg,transparent 60%,rgba(201,168,76,.06) 60%,rgba(201,168,76,.06) 60.2%,transparent 60.2%) 0 0/100% 100%,
+    linear-gradient(78deg,transparent 20%,rgba(139,0,0,.05) 20%,rgba(139,0,0,.05) 20.15%,transparent 20.15%) 0 0/100% 100%,
+    linear-gradient(195deg,transparent 75%,rgba(201,168,76,.07) 75%,rgba(201,168,76,.07) 75.2%,transparent 75.2%) 0 0/100% 100%,
+    linear-gradient(112deg,transparent 45%,rgba(201,168,76,.04) 45%,rgba(201,168,76,.04) 45.15%,transparent 45.15%) 0 0/100% 100%;
+}
+
+.luxury-title{position:relative;z-index:5}
+
+.luxury-title span{
+  font-family:'Playfair Display',serif;
+  font-weight:900;
+  font-size:clamp(3.5rem,12vw,10rem);
+  color:transparent;
+  background:linear-gradient(180deg,#C9A84C 0%,#a8872e 30%,#8B0000 75%,#3d0000 100%);
+  -webkit-background-clip:text;background-clip:text;
+  display:inline-block;
+  position:relative;
+  line-height:1;
+  filter:drop-shadow(0 0 30px rgba(201,168,76,.3));
+}
+
+/* Drip/Melt effect on individual letters */
+.luxury-title span:nth-child(1){transform:scaleY(1.02) translateY(1px)}
+.luxury-title span:nth-child(2){transform:scaleY(1.04) translateY(2px)}
+.luxury-title span:nth-child(3){transform:scaleY(1.1) translateY(5px);animation:meltLetter 4s ease-in-out infinite}
+.luxury-title span:nth-child(4){transform:scaleY(1.03) translateY(1px)}
+.luxury-title span:nth-child(5){transform:scaleY(1.14) translateY(8px);animation:meltLetter 4s ease-in-out .5s infinite}
+.luxury-title span:nth-child(6){transform:scaleY(1.02) translateY(0px)}
+.luxury-title span:nth-child(7){transform:scaleY(1.06) translateY(3px)}
+.luxury-title span:nth-child(8){transform:scaleY(1.16) translateY(10px);animation:meltLetter 4s ease-in-out 1s infinite}
+.luxury-title span:nth-child(9){transform:scaleY(1.04) translateY(2px)}
+.luxury-title span:nth-child(10){transform:scaleY(1.18) translateY(12px);animation:meltLetter 4s ease-in-out 1.5s infinite}
+
+/* Drip pseudo-element on select letters */
+.luxury-title span:nth-child(3)::after,
+.luxury-title span:nth-child(5)::after,
+.luxury-title span:nth-child(8)::after,
+.luxury-title span:nth-child(10)::after{
+  content:'';position:absolute;bottom:-8px;left:50%;width:3px;
+  height:clamp(20px,4vw,50px);
+  background:linear-gradient(180deg,#8B0000,transparent);
+  border-radius:0 0 50% 50%;
+  animation:dripDrop 3s ease-in-out infinite;
+  transform:translateX(-50%);
+}
+.luxury-title span:nth-child(5)::after{animation-delay:.8s;height:clamp(25px,5vw,60px)}
+.luxury-title span:nth-child(8)::after{animation-delay:1.6s;height:clamp(30px,6vw,70px)}
+.luxury-title span:nth-child(10)::after{animation-delay:2.4s;height:clamp(15px,3vw,35px)}
+
+@keyframes meltLetter{
+  0%,100%{transform:scaleY(1.1) translateY(6px)}
+  50%{transform:scaleY(1.22) translateY(16px)}
+}
+@keyframes dripDrop{
+  0%,100%{opacity:.7;transform:translateX(-50%) scaleY(1)}
+  50%{opacity:1;transform:translateX(-50%) scaleY(1.5)}
+}
+
+#luxury-rot .keyword-tag{color:#C9A84C;border-color:rgba(201,168,76,.35);font-family:'Playfair Display',serif;background:rgba(10,10,10,.5)}
+#luxury-rot .kt1{top:12%;left:8%;animation-delay:0s}
+#luxury-rot .kt2{top:18%;right:10%;animation-delay:1.5s}
+#luxury-rot .kt3{bottom:28%;left:12%;animation-delay:3s}
+#luxury-rot .kt4{bottom:24%;right:8%;animation-delay:4.5s}
+
+.luxury-vibe{position:absolute;bottom:130px;z-index:10;color:rgba(201,168,76,.5);font-family:'Playfair Display',serif}
+
+#luxury-rot .duality-aggressive{background:linear-gradient(90deg,#8B0000,#5a0000);color:#C9A84C}
+#luxury-rot .duality-beautiful{background:linear-gradient(90deg,#C9A84C,#e8d5a0);color:#0A0A0A}
+
+/* ========================================================
+   SECTION 2: STREET SERMON
+   ======================================================== */
+#street-sermon{
+  background:#0A0A0A;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+}
+
+/* Torn paper layers */
+.torn-layer{position:absolute;z-index:1}
+.torn-layer-1{
+  top:-5%;left:-5%;width:55%;height:65%;
+  background:#F5F0E6;
+  clip-path:polygon(0 0,95% 0,100% 8%,92% 15%,98% 25%,88% 35%,95% 50%,90% 65%,96% 78%,85% 90%,90% 100%,0 100%);
+  opacity:.07;
+}
+.torn-layer-2{
+  bottom:-5%;right:-5%;width:50%;height:55%;
+  background:#FF3333;
+  clip-path:polygon(10% 0,100% 0,100% 100%,0 100%,5% 92%,12% 80%,3% 68%,15% 55%,8% 42%,18% 30%,5% 18%,15% 5%);
+  opacity:.1;
+}
+.torn-layer-3{
+  top:20%;right:8%;width:38%;height:45%;
+  background:#F5F0E6;
+  clip-path:polygon(5% 0,100% 0,95% 12%,100% 25%,90% 38%,100% 50%,92% 65%,100% 80%,88% 92%,100% 100%,0 100%,8% 88%,0 75%,10% 60%,0 45%,12% 32%,0 18%,8% 5%);
+  opacity:.05;
+}
+
+/* Splatter dots */
+.splatter{position:absolute;border-radius:50%;z-index:2}
+.sp1{width:8px;height:8px;background:#FF3333;top:15%;left:25%}
+.sp2{width:14px;height:14px;background:#FF3333;top:30%;right:20%;opacity:.6}
+.sp3{width:5px;height:5px;background:#F5F0E6;top:55%;left:18%;opacity:.4}
+.sp4{width:18px;height:18px;background:radial-gradient(circle,#FF3333 30%,transparent 70%);bottom:35%;right:12%;opacity:.5}
+.sp5{width:6px;height:6px;background:#FF3333;top:12%;right:35%}
+.sp6{width:10px;height:10px;background:rgba(245,240,230,.2);bottom:45%;left:30%}
+.sp7{width:22px;height:22px;background:radial-gradient(circle,rgba(255,51,51,.4) 0%,transparent 70%);top:42%;left:55%}
+.sp8{width:4px;height:4px;background:#FF3333;top:68%;right:30%}
+.sp9{width:28px;height:28px;background:radial-gradient(circle,rgba(255,51,51,.3) 0%,transparent 70%);top:22%;left:45%}
+.sp10{width:7px;height:7px;background:#F5F0E6;bottom:25%;left:42%;opacity:.3}
+
+.street-title{
+  font-family:'Anton',sans-serif;
+  font-size:clamp(4.5rem,16vw,14rem);
+  color:#FF3333;
+  transform:rotate(-2deg);
+  position:relative;z-index:5;
+  text-shadow:4px 4px 0 #0A0A0A,-2px -2px 0 rgba(245,240,230,.15);
+  letter-spacing:clamp(2px,.5vw,8px);
+  line-height:.9;
+}
+
+.street-sub{
+  font-family:'Anton',sans-serif;
+  font-size:clamp(.8rem,2vw,1.5rem);
+  color:#F5F0E6;
+  transform:rotate(-2deg);
+  letter-spacing:8px;
+  margin-top:10px;
+  position:relative;z-index:5;
+  opacity:.5;
+}
+
+#street-sermon .keyword-tag{color:#F5F0E6;border-color:rgba(245,240,230,.25);font-family:'Anton',sans-serif;background:rgba(10,10,10,.5)}
+#street-sermon .kt1{top:10%;left:8%;animation-delay:.3s}
+#street-sermon .kt2{top:14%;right:12%;animation-delay:1s}
+#street-sermon .kt3{bottom:28%;left:10%;animation-delay:2s}
+#street-sermon .kt4{bottom:24%;right:8%;animation-delay:3s}
+
+.street-vibe{position:absolute;bottom:130px;z-index:10;color:rgba(245,240,230,.35);font-family:'Anton',sans-serif;letter-spacing:3px}
+
+#street-sermon .duality-aggressive{background:#FF3333;color:#0A0A0A}
+#street-sermon .duality-beautiful{background:#F5F0E6;color:#0A0A0A}
+
+/* ========================================================
+   SECTION 3: CORPORATE CORRUPTION
+   ======================================================== */
+#corporate-corruption{
+  background:#fff;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+}
+
+/* Scanline overlay */
+#corporate-corruption::after{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:3;
+  background:repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 2px,
+    rgba(0,0,0,.03) 2px,
+    rgba(0,0,0,.03) 4px
+  );
+}
+
+/* Corporate grid lines */
+.corp-grid{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(0,102,255,.06) 1px,transparent 1px) 0 0/60px 60px,
+    linear-gradient(0deg,rgba(0,102,255,.06) 1px,transparent 1px) 0 0/60px 60px;
+}
+
+.corp-accent{position:absolute;height:4px;background:#0066FF;z-index:2}
+.ca1{top:25%;left:5%;width:clamp(80px,15vw,200px)}
+.ca2{bottom:30%;right:5%;width:clamp(60px,10vw,150px)}
+.ca3{top:60%;left:8%;width:clamp(40px,8vw,100px);height:2px;opacity:.5}
+
+.glitch-title{
+  font-family:'Inter',sans-serif;
+  font-weight:900;
+  font-size:clamp(3.5rem,12vw,10rem);
+  color:#000;
+  position:relative;z-index:4;
+  letter-spacing:clamp(-2px,.3vw,4px);
+  animation:glitchShift 4s ease-in-out infinite;
+}
+
+.glitch-title::before,.glitch-title::after{
+  content:'GREEDKILLS';
+  position:absolute;top:0;left:0;
+  width:100%;height:100%;
+  font-family:inherit;font-weight:inherit;font-size:inherit;
+  letter-spacing:inherit;
+}
+
+.glitch-title::before{
+  color:#00ffff;
+  z-index:-1;
+  animation:glitchBefore 3s ease-in-out infinite;
+  clip-path:polygon(0 0,100% 0,100% 35%,0 35%);
+}
+
+.glitch-title::after{
+  color:#ff0040;
+  z-index:-1;
+  animation:glitchAfter 3s ease-in-out infinite;
+  clip-path:polygon(0 65%,100% 65%,100% 100%,0 100%);
+}
+
+@keyframes glitchShift{
+  0%,85%,100%{transform:translate(0)}
+  87%{transform:translate(-4px,2px)}
+  89%{transform:translate(4px,-1px)}
+  91%{transform:translate(-2px,3px)}
+  93%{transform:translate(3px,-2px)}
+  95%{transform:translate(0)}
+}
+
+@keyframes glitchBefore{
+  0%,82%,100%{transform:translate(0);clip-path:polygon(0 0,100% 0,100% 35%,0 35%)}
+  84%{transform:translate(-8px,0);clip-path:polygon(0 15%,100% 15%,100% 30%,0 30%)}
+  86%{transform:translate(6px,0);clip-path:polygon(0 5%,100% 5%,100% 22%,0 22%)}
+  88%{transform:translate(-4px,0);clip-path:polygon(0 42%,100% 42%,100% 58%,0 58%)}
+  90%{transform:translate(7px,0);clip-path:polygon(0 0,100% 0,100% 12%,0 12%)}
+  92%{transform:translate(-5px,0);clip-path:polygon(0 62%,100% 62%,100% 78%,0 78%)}
+  94%{transform:translate(0);clip-path:polygon(0 0,100% 0,100% 35%,0 35%)}
+}
+
+@keyframes glitchAfter{
+  0%,82%,100%{transform:translate(0);clip-path:polygon(0 65%,100% 65%,100% 100%,0 100%)}
+  84%{transform:translate(8px,0);clip-path:polygon(0 72%,100% 72%,100% 88%,0 88%)}
+  86%{transform:translate(-6px,0);clip-path:polygon(0 48%,100% 48%,100% 62%,0 62%)}
+  88%{transform:translate(4px,0);clip-path:polygon(0 82%,100% 82%,100% 95%,0 95%)}
+  90%{transform:translate(-7px,0);clip-path:polygon(0 38%,100% 38%,100% 55%,0 55%)}
+  92%{transform:translate(5px,0);clip-path:polygon(0 18%,100% 18%,100% 35%,0 35%)}
+  94%{transform:translate(0);clip-path:polygon(0 65%,100% 65%,100% 100%,0 100%)}
+}
+
+#corporate-corruption .keyword-tag{color:#000;border-color:rgba(0,0,0,.15);font-family:'Inter',sans-serif;font-weight:700;background:rgba(255,255,255,.6)}
+#corporate-corruption .kt1{top:8%;left:8%;animation-delay:.5s}
+#corporate-corruption .kt2{top:8%;right:10%;animation-delay:1.5s}
+#corporate-corruption .kt3{bottom:30%;right:15%;animation-delay:2.5s}
+
+.corp-vibe{position:absolute;bottom:130px;z-index:10;color:rgba(0,0,0,.3);font-family:'Inter',sans-serif;font-weight:300}
+
+#corporate-corruption .duality-aggressive{background:#000;color:#0066FF}
+#corporate-corruption .duality-beautiful{background:#0066FF;color:#fff}
+
+/* ========================================================
+   SECTION 4: TOXIC / CHEMICAL
+   ======================================================== */
+#toxic-chemical{
+  background:#0A0A0A;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+}
+
+/* Hazard diagonal stripes bg */
+#toxic-chemical::before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      transparent 0px,
+      transparent 20px,
+      rgba(57,255,20,.04) 20px,
+      rgba(57,255,20,.04) 40px
+    );
+}
+
+/* Hazard stripe borders */
+.hazard-border{
+  position:absolute;left:0;right:0;height:clamp(22px,4vw,40px);z-index:5;
+  background:repeating-linear-gradient(
+    45deg,
+    #FFE700 0px,
+    #FFE700 15px,
+    #0A0A0A 15px,
+    #0A0A0A 30px
+  );
+}
+.hb-top{top:0}
+.hb-bottom{bottom:0}
+
+.toxic-title{
+  font-family:'Space Mono',monospace;
+  font-weight:700;
+  font-size:clamp(2.5rem,10vw,8rem);
+  color:#39FF14;
+  position:relative;z-index:6;
+  text-shadow:
+    0 0 7px rgba(57,255,20,.9),
+    0 0 15px rgba(57,255,20,.7),
+    0 0 30px rgba(57,255,20,.5),
+    0 0 60px rgba(57,255,20,.3),
+    0 0 100px rgba(57,255,20,.15);
+  animation:neonPulse 2s ease-in-out infinite;
+  letter-spacing:clamp(3px,1.2vw,12px);
+}
+
+@keyframes neonPulse{
+  0%,100%{text-shadow:0 0 7px rgba(57,255,20,.9),0 0 15px rgba(57,255,20,.7),0 0 30px rgba(57,255,20,.5),0 0 60px rgba(57,255,20,.3);filter:brightness(1)}
+  50%{text-shadow:0 0 4px rgba(57,255,20,.6),0 0 8px rgba(57,255,20,.4),0 0 15px rgba(57,255,20,.2),0 0 30px rgba(57,255,20,.1);filter:brightness(.85)}
+}
+
+/* Biohazard symbol — trefoil */
+.biohazard{
+  position:absolute;
+  width:clamp(150px,22vw,280px);height:clamp(150px,22vw,280px);
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  z-index:2;
+  opacity:.1;
+  animation:bioSpin 40s linear infinite;
+}
+@keyframes bioSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+.bio-circle{
+  position:absolute;
+  width:42%;height:42%;
+  border:clamp(4px,.6vw,7px) solid #39FF14;
+  border-radius:50%;
+}
+.bio-circle:nth-child(1){top:0;left:50%;transform:translateX(-50%)}
+.bio-circle:nth-child(2){bottom:8%;left:8%}
+.bio-circle:nth-child(3){bottom:8%;right:8%}
+.bio-center{
+  position:absolute;top:50%;left:50%;width:16%;height:16%;
+  background:#39FF14;border-radius:50%;
+  transform:translate(-50%,-50%);
+}
+
+#toxic-chemical .keyword-tag{color:#39FF14;border-color:rgba(57,255,20,.25);font-family:'Space Mono',monospace;background:rgba(10,10,10,.6)}
+#toxic-chemical .kt1{top:12%;left:8%;animation-delay:.2s}
+#toxic-chemical .kt2{top:12%;right:10%;animation-delay:1.2s}
+#toxic-chemical .kt3{bottom:30%;left:10%;animation-delay:2.2s}
+#toxic-chemical .kt4{bottom:28%;right:8%;animation-delay:3.2s}
+
+.toxic-vibe{position:absolute;bottom:130px;z-index:10;color:rgba(255,231,0,.35);font-family:'Space Mono',monospace}
+
+#toxic-chemical .duality-aggressive{background:#39FF14;color:#0A0A0A}
+#toxic-chemical .duality-beautiful{background:linear-gradient(90deg,#004d00,#002200);color:#39FF14;border:1px solid rgba(57,255,20,.2)}
+
+/* ========================================================
+   SECTION 5: PHARAOH'S TOMB
+   ======================================================== */
+#pharaohs-tomb{
+  background:
+    radial-gradient(ellipse at 50% 100%,rgba(201,168,76,.12),transparent 55%),
+    radial-gradient(ellipse at 50% 0%,rgba(0,109,111,.08),transparent 45%),
+    linear-gradient(180deg,#0A0A0A 0%,#0f0d08 50%,#0A0A0A 100%);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+}
+
+/* Egyptian border pattern */
+.egypt-border{
+  position:absolute;left:0;right:0;height:clamp(30px,5vw,50px);z-index:5;
+  overflow:hidden;
+}
+.eb-top{top:0}
+.eb-bottom{bottom:0;transform:scaleY(-1)}
+
+.egypt-border::before{
+  content:'';position:absolute;inset:0;
+  background:
+    linear-gradient(90deg,#C9A84C 2px,transparent 2px) 0 0/clamp(20px,4vw,40px) 100%,
+    linear-gradient(0deg,#C9A84C 2px,transparent 2px) 0 bottom/100% clamp(15px,2.5vw,25px),
+    linear-gradient(0deg,transparent,transparent 40%,#C9A84C 40%,#C9A84C 60%,transparent 60%) 0 0/clamp(20px,4vw,40px) 100%;
+  opacity:.4;
+}
+
+.egypt-side{
+  position:absolute;top:0;bottom:0;width:clamp(20px,3vw,40px);z-index:5;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(201,168,76,.25) 0px,
+      rgba(201,168,76,.25) 2px,
+      transparent 2px,
+      transparent clamp(18px,3vw,30px)
+    );
+}
+.es-left{left:0;border-right:2px solid rgba(201,168,76,.25)}
+.es-right{right:0;border-left:2px solid rgba(201,168,76,.25)}
+
+/* Cartouche shape */
+.cartouche{
+  position:relative;z-index:6;
+  padding:clamp(18px,3vw,35px) clamp(35px,7vw,90px);
+  border:3px solid #C9A84C;
+  border-radius:clamp(35px,6vw,65px);
+  box-shadow:0 0 40px rgba(201,168,76,.12),inset 0 0 40px rgba(201,168,76,.04);
+}
+.cartouche::before,.cartouche::after{
+  content:'';position:absolute;top:50%;
+  width:clamp(14px,2vw,22px);height:clamp(28px,5vw,48px);
+  border:3px solid #C9A84C;border-radius:3px;
+  transform:translateY(-50%);
+}
+.cartouche::before{left:calc(-1 * clamp(22px,3.5vw,38px))}
+.cartouche::after{right:calc(-1 * clamp(22px,3.5vw,38px))}
+
+.pharaoh-title{
+  font-family:'Cinzel',serif;
+  font-weight:900;
+  font-size:clamp(2.2rem,8vw,7rem);
+  color:#C9A84C;
+  text-shadow:0 0 25px rgba(201,168,76,.25);
+  letter-spacing:clamp(3px,1vw,12px);
+}
+
+/* Pyramid shapes */
+.pyramid{position:absolute;z-index:2;background:#C9A84C}
+.pyr1{
+  width:clamp(120px,22vw,320px);height:clamp(95px,18vw,260px);
+  clip-path:polygon(50% 0%,100% 100%,0% 100%);
+  bottom:12%;left:8%;
+  opacity:.07;
+}
+.pyr2{
+  width:clamp(170px,28vw,420px);height:clamp(135px,22vw,340px);
+  clip-path:polygon(50% 0%,100% 100%,0% 100%);
+  bottom:10%;left:22%;
+  opacity:.04;
+}
+.pyr3{
+  width:clamp(90px,14vw,200px);height:clamp(70px,11vw,160px);
+  clip-path:polygon(50% 0%,100% 100%,0% 100%);
+  bottom:15%;right:10%;
+  opacity:.05;
+}
+
+/* Teal accent glow */
+.tomb-glow{
+  position:absolute;z-index:1;
+  width:clamp(220px,40vw,520px);height:clamp(220px,40vw,520px);
+  background:radial-gradient(circle,rgba(0,109,111,.12),transparent 55%);
+  top:25%;right:8%;
+}
+
+#pharaohs-tomb .keyword-tag{color:#C9A84C;border-color:rgba(201,168,76,.25);font-family:'Cinzel',serif;background:rgba(10,10,10,.5)}
+#pharaohs-tomb .kt1{top:10%;left:10%;animation-delay:.4s}
+#pharaohs-tomb .kt2{top:12%;right:12%;animation-delay:1.4s}
+#pharaohs-tomb .kt3{bottom:32%;left:15%;animation-delay:2.4s}
+#pharaohs-tomb .kt4{bottom:28%;right:10%;animation-delay:3.4s}
+
+.pharaoh-vibe{position:absolute;bottom:130px;z-index:10;color:rgba(0,109,111,.45);font-family:'Cinzel',serif}
+
+#pharaohs-tomb .duality-aggressive{background:#0A0A0A;color:#C9A84C;border:1px solid rgba(201,168,76,.3)}
+#pharaohs-tomb .duality-beautiful{background:linear-gradient(90deg,#006D6F,#004d4f);color:#C9A84C}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:768px){
+  .nav-dots{right:10px;gap:12px}
+  .nav-dots a{width:9px;height:9px}
+  .duality{width:92vw;height:65px;bottom:15px}
+  .keyword-tag{padding:4px 10px;font-size:.55rem !important;letter-spacing:1px}
+  .luxury-vibe,.street-vibe,.corp-vibe,.toxic-vibe,.pharaoh-vibe{bottom:88px;font-size:.7rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV DOTS -->
+<nav class="nav-dots">
+  <a href="#luxury-rot" data-section="1" title="Luxury Rot"></a>
+  <a href="#street-sermon" data-section="2" title="Street Sermon"></a>
+  <a href="#corporate-corruption" data-section="3" title="Corporate Corruption"></a>
+  <a href="#toxic-chemical" data-section="4" title="Toxic Chemical"></a>
+  <a href="#pharaohs-tomb" data-section="5" title="Pharaoh's Tomb"></a>
+</nav>
+
+<!-- ==================== SECTION 1: LUXURY ROT ==================== -->
+<section id="luxury-rot">
+  <div class="keyword-tag kt1">decadence</div>
+  <div class="keyword-tag kt2">decay</div>
+  <div class="keyword-tag kt3">gold dust</div>
+  <div class="keyword-tag kt4">hollow crowns</div>
+
+  <div class="luxury-title" aria-label="GREEDKILLS">
+    <span>G</span><span>R</span><span>E</span><span>E</span><span>D</span><span>K</span><span>I</span><span>L</span><span>L</span><span>S</span>
+  </div>
+
+  <p class="luxury-vibe vibe-text">&ldquo;Versace left in acid rain&rdquo;</p>
+
+  <div class="duality">
+    <div class="duality-side duality-aggressive">
+      <span class="duality-label">⚡ Aggressive</span>
+      <span class="duality-sub">blood on marble floors</span>
+    </div>
+    <div class="duality-side duality-beautiful">
+      <span class="duality-label">✦ Beautiful</span>
+      <span class="duality-sub">golden hour through broken glass</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 2: STREET SERMON ==================== -->
+<section id="street-sermon">
+  <div class="torn-layer torn-layer-1"></div>
+  <div class="torn-layer torn-layer-2"></div>
+  <div class="torn-layer torn-layer-3"></div>
+
+  <div class="splatter sp1"></div>
+  <div class="splatter sp2"></div>
+  <div class="splatter sp3"></div>
+  <div class="splatter sp4"></div>
+  <div class="splatter sp5"></div>
+  <div class="splatter sp6"></div>
+  <div class="splatter sp7"></div>
+  <div class="splatter sp8"></div>
+  <div class="splatter sp9"></div>
+  <div class="splatter sp10"></div>
+
+  <div class="keyword-tag kt1">revolt</div>
+  <div class="keyword-tag kt2">truth</div>
+  <div class="keyword-tag kt3">raw</div>
+  <div class="keyword-tag kt4">analog</div>
+
+  <div class="street-title">GREEDKILLS</div>
+  <div class="street-sub">STREET SERMON</div>
+
+  <p class="street-vibe vibe-text">&ldquo;Punk flyer on a telephone pole&rdquo;</p>
+
+  <div class="duality">
+    <div class="duality-side duality-aggressive">
+      <span class="duality-label">⚡ Aggressive</span>
+      <span class="duality-sub">screaming into a megaphone</span>
+    </div>
+    <div class="duality-side duality-beautiful">
+      <span class="duality-label">✦ Beautiful</span>
+      <span class="duality-sub">poetry on a crumbling wall</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 3: CORPORATE CORRUPTION ==================== -->
+<section id="corporate-corruption">
+  <div class="corp-grid"></div>
+  <div class="corp-accent ca1"></div>
+  <div class="corp-accent ca2"></div>
+  <div class="corp-accent ca3"></div>
+
+  <div class="keyword-tag kt1">hostile takeover</div>
+  <div class="keyword-tag kt2">fine print</div>
+  <div class="keyword-tag kt3">margin call</div>
+
+  <div class="glitch-title">GREEDKILLS</div>
+
+  <p class="corp-vibe vibe-text">&ldquo;Goldman Sachs possessed by a demon&rdquo;</p>
+
+  <div class="duality">
+    <div class="duality-side duality-aggressive">
+      <span class="duality-label">⚡ Aggressive</span>
+      <span class="duality-sub">leveraged buyout of your soul</span>
+    </div>
+    <div class="duality-side duality-beautiful">
+      <span class="duality-label">✦ Beautiful</span>
+      <span class="duality-sub">the elegance of a perfect fraud</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 4: TOXIC / CHEMICAL ==================== -->
+<section id="toxic-chemical">
+  <div class="hazard-border hb-top"></div>
+  <div class="hazard-border hb-bottom"></div>
+
+  <div class="biohazard">
+    <div class="bio-circle"></div>
+    <div class="bio-circle"></div>
+    <div class="bio-circle"></div>
+    <div class="bio-center"></div>
+  </div>
+
+  <div class="keyword-tag kt1">contaminated</div>
+  <div class="keyword-tag kt2">volatile</div>
+  <div class="keyword-tag kt3">exposure</div>
+  <div class="keyword-tag kt4">half-life</div>
+
+  <div class="toxic-title">GREEDKILLS</div>
+
+  <p class="toxic-vibe vibe-text">&ldquo;Chemical spill meets rave flyer&rdquo;</p>
+
+  <div class="duality">
+    <div class="duality-side duality-aggressive">
+      <span class="duality-label">⚡ Aggressive</span>
+      <span class="duality-sub">meltdown in progress</span>
+    </div>
+    <div class="duality-side duality-beautiful">
+      <span class="duality-label">✦ Beautiful</span>
+      <span class="duality-sub">bioluminescence in the dark</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 5: PHARAOH'S TOMB ==================== -->
+<section id="pharaohs-tomb">
+  <div class="egypt-border eb-top"></div>
+  <div class="egypt-border eb-bottom"></div>
+  <div class="egypt-side es-left"></div>
+  <div class="egypt-side es-right"></div>
+
+  <div class="pyramid pyr1"></div>
+  <div class="pyramid pyr2"></div>
+  <div class="pyramid pyr3"></div>
+  <div class="tomb-glow"></div>
+
+  <div class="keyword-tag kt1">dynasty</div>
+  <div class="keyword-tag kt2">buried treasure</div>
+  <div class="keyword-tag kt3">eternal</div>
+  <div class="keyword-tag kt4">cursed gold</div>
+
+  <div class="cartouche">
+    <div class="pharaoh-title">GREEDKILLS</div>
+  </div>
+
+  <p class="pharaoh-vibe vibe-text">&ldquo;A pharaoh&rsquo;s tomb if it was a nightclub&rdquo;</p>
+
+  <div class="duality">
+    <div class="duality-side duality-aggressive">
+      <span class="duality-label">⚡ Aggressive</span>
+      <span class="duality-sub">armies on gold-paved roads</span>
+    </div>
+    <div class="duality-side duality-beautiful">
+      <span class="duality-label">✦ Beautiful</span>
+      <span class="duality-sub">starlight through a temple skylight</span>
+    </div>
+  </div>
+</section>
+
+<script>
+// Active nav dot on scroll
+const sections = document.querySelectorAll('section');
+const dots = document.querySelectorAll('.nav-dots a');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      dots.forEach(d => d.classList.remove('active'));
+      const activeDot = document.querySelector(`.nav-dots a[href="#${id}"]`);
+      if (activeDot) activeDot.classList.add('active');
+    }
+  });
+}, { threshold: 0.5 });
+
+sections.forEach(s => observer.observe(s));
+dots[0]?.classList.add('active');
+</script>
+</body>
+</html>

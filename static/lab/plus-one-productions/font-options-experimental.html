@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experimental Font Options — Plus One Productions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Dirt&family=Rubik+Distressed&family=Rubik+Glitch&family=Climate+Crisis&family=Bungee&family=Bungee+Shade&family=Bungee+Inline&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Anybody:wdth,wght@50..150,100..900&family=Fragment+Mono&family=Space+Mono:wght@400;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0a0a0a;
+    color: #e0e0e0;
+    font-family: 'Fragment Mono', 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 40px 20px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  ::selection { background: #f00; color: #fff; }
+
+  .page-title {
+    font-family: 'Rubik Glitch', Impact, sans-serif;
+    font-size: clamp(36px, 7vw, 72px);
+    color: #fff;
+    margin-bottom: 8px;
+    line-height: 1;
+  }
+  .page-sub {
+    font-size: 12px;
+    color: #555;
+    letter-spacing: .04em;
+    margin-bottom: 60px;
+    max-width: 550px;
+    line-height: 1.7;
+  }
+  .page-sub em { color: #888; font-style: normal; }
+
+  /* === CARD === */
+  .card {
+    margin-bottom: 60px;
+    border: 2px solid #222;
+    background: #111;
+    position: relative;
+    overflow: hidden;
+  }
+  .card-tag {
+    position: absolute; top: 0; right: 0;
+    font-family: 'Fragment Mono', monospace;
+    font-size: 11px; font-weight: 700;
+    padding: 5px 12px;
+    letter-spacing: .15em;
+    z-index: 2;
+  }
+  .tag-red { background: #f00; color: #fff; }
+  .tag-yellow { background: #ff0; color: #000; }
+  .tag-green { background: #0f0; color: #000; }
+  .tag-cyan { background: #0ff; color: #000; }
+  .tag-magenta { background: #f0f; color: #000; }
+
+  .card-header {
+    padding: 24px 28px 20px;
+    border-bottom: 1px solid #222;
+  }
+  .card-font-id {
+    font-size: 10px; letter-spacing: .25em;
+    color: #444; text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .card-vibe {
+    font-size: 11px; color: #666;
+    margin-top: 6px;
+    letter-spacing: .03em;
+  }
+
+  /* Specimen area */
+  .card-specimen {
+    padding: 40px 28px;
+    min-height: 300px;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .spec-bg-white {
+    background: #fff; color: #000;
+  }
+  .spec-bg-black {
+    background: #000; color: #fff;
+  }
+  .spec-bg-red {
+    background: #f00; color: #fff;
+  }
+
+  .usage-label {
+    font-family: 'Fragment Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: .25em;
+    color: #555;
+    margin-bottom: 6px;
+  }
+  .spec-bg-white .usage-label { color: #aaa; }
+  .spec-bg-red .usage-label { color: rgba(255,255,255,.5); }
+
+  /* Usage grid */
+  .card-usage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid #222;
+  }
+  @media (max-width: 640px) { .card-usage { grid-template-columns: 1fr; } }
+  .usage-cell {
+    padding: 20px 28px;
+    border-right: 1px solid #222;
+    border-bottom: 1px solid #222;
+  }
+  .usage-cell:nth-child(even) { border-right: none; }
+  @media (max-width: 640px) { .usage-cell { border-right: none; } }
+
+  /* Notes */
+  .card-notes {
+    padding: 20px 28px;
+    border-top: 1px solid #222;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #555;
+  }
+  .card-notes strong { color: #ccc; }
+  .card-notes a { color: #888; }
+
+  /* Tags */
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .tag {
+    font-size: 9px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    border: 1px solid #333;
+    padding: 2px 8px;
+    color: #666;
+  }
+
+  /* Live variable controls */
+  .var-control {
+    display: flex; align-items: center; gap: 12px;
+    margin-top: 12px;
+    font-size: 11px; color: #555;
+  }
+  .var-control input[type=range] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 200px; height: 4px;
+    background: #333;
+    outline: none;
+    border-radius: 0;
+  }
+  .var-control input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px; height: 14px;
+    background: #fff;
+    cursor: pointer;
+  }
+  .var-val {
+    font-family: 'Fragment Mono', monospace;
+    font-size: 11px;
+    color: #888;
+    min-width: 40px;
+  }
+
+</style>
+</head>
+<body>
+
+<h1 class="page-title">WEIRD FONTS</h1>
+<p class="page-sub">Five <em>actually experimental</em> type options. These aren’t safe choices. They’re variable, textured, broken, or just strange. All free. All Google Fonts. Drag the sliders to see the variable axes in real time.</p>
+
+
+<!-- ============================================================
+     01: RUBIK DIRT + RUBIK DISTRESSED
+     ============================================================ -->
+<div class="card">
+  <span class="card-tag tag-red">01</span>
+  <div class="card-header">
+    <div class="card-font-id">Rubik Dirt + Rubik Distressed + Fragment Mono</div>
+    <div style="font-family:'Rubik Dirt',sans-serif; font-size:clamp(28px,5vw,44px); line-height:1; margin-top:6px; color:#fff;">
+      Xerox Machine Energy
+    </div>
+    <div class="card-vibe">photocopied-to-death · punk flyer found on the ground · grunge texture baked into the letterforms</div>
+    <div class="tags">
+      <span class="tag">Textured</span>
+      <span class="tag">Grunge</span>
+      <span class="tag">No-clean-version</span>
+    </div>
+  </div>
+  <div class="card-specimen spec-bg-white">
+    <div class="usage-label">Hero Title — Rubik Dirt</div>
+    <div style="font-family:'Rubik Dirt',sans-serif; font-size:clamp(52px,12vw,110px); line-height:.88; letter-spacing:-.01em; text-transform:uppercase; color:#000; margin-bottom:20px;">
+      PLUS ONE<br>PRODUCTIONS
+    </div>
+    <div style="font-family:'Fragment Mono',monospace; font-size:12px; color:#999; letter-spacing:.1em; text-transform:uppercase;">BRISBANE • AUSTRALIA</div>
+    <div style="font-family:'Rubik Distressed',sans-serif; font-size:20px; color:#888; margin-top:12px;">independent music + visual production</div>
+  </div>
+  <div class="card-usage">
+    <div class="usage-cell">
+      <div class="usage-label">Project Title — Rubik Dirt</div>
+      <div style="font-family:'Rubik Dirt',sans-serif; font-size:38px; text-transform:uppercase; color:#fff;">CABRANK</div>
+      <div style="font-family:'Fragment Mono',monospace; font-size:10px; color:#555; letter-spacing:.08em; margin-top:4px;">Music Video — 2024</div>
+    </div>
+    <div class="usage-cell">
+      <div class="usage-label">Section Heading — Rubik Distressed</div>
+      <div style="font-family:'Rubik Distressed',sans-serif; font-size:42px; text-transform:uppercase; color:#fff; line-height:.95;">WHAT WE DO</div>
+    </div>
+    <div class="usage-cell">
+      <div class="usage-label">Nav</div>
+      <div style="font-family:'Fragment Mono',monospace; font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#fff;">
+        WORK &nbsp;&middot;&nbsp; SERVICES &nbsp;&middot;&nbsp; CONTACT
+      </div>
+    </div>
+    <div class="usage-cell">
+      <div class="usage-label">Body Copy</div>
+      <div style="font-family:'Fragment Mono',monospace; font-size:13px; line-height:1.7; color:#888;">
+        Plus One Productions is an independent creative production business working across music, video and artist-led visual projects.
+      </div>
+    </div>
+  </div>
+  <div class="card-notes">
+    <strong>The idea:</strong> The texture is IN the font itself. Every letter looks like it’s been through a photocopier 15 times. Rubik Dirt is heavier/grimier, Rubik Distressed is more worn-out. Use Dirt for hero titles, Distressed for secondary headings, Fragment Mono for everything else. It’s aggressively lo-fi without needing any CSS effects. <strong>The dirt is the design.</strong>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     02: CLIMATE CRISIS
+     ============================================================ -->
+<div class="card">
+  <span class="card-tag tag-yellow">02</span>
+  <div class="card-header">
+    <div class="card-font-id">Climate Crisis (Variable) + DM Mono</div>
+    <div style="font-family:'Climate Crisis',sans-serif; font-size:clamp(28px,5vw,44px); line-height:1; margin-top:6px; color:#fff; font-variation-settings:'YEAR' 1950;">
+      Melting Display
+    </div>
+    <div class="card-vibe">letters that literally melt as you adjust the axis · one variable axis: YEAR (1979–2050) · the further you go the more distorted</div>
+    <div class="tags">
+      <span class="tag">Variable</span>
+      <span class="tag">Morphing</span>
+      <span class="tag">Political</span>
+      <span class="tag">Uppercase only</span>
+    </div>
+  </div>
+  <div class="card-specimen spec-bg-black">
+    <div class="usage-label">Hero Title — drag the slider</div>
+    <div id="climate-demo" style="font-family:'Climate Crisis',sans-serif; font-size:clamp(52px,12vw,110px); line-height:.85; text-transform:uppercase; color:#fff; margin-bottom:16px; font-variation-settings:'YEAR' 1990; transition: font-variation-settings .3s;">
+      PLUS ONE<br>PRODUCTIONS
+    </div>
+    <div class="var-control">
+      <span>YEAR axis</span>
+      <input type="range" id="climate-slider" min="1979" max="2050" value="1990">
+      <span class="var-val" id="climate-val">1990</span>
+    </div>
+    <div style="font-family:'DM Mono',monospace; font-size:12px; color:#555; letter-spacing:.08em; margin-top:16px;">BRISBANE • AUSTRALIA</div>
+  </div>
+  <div class="card-usage">
+    <div class="usage-cell">
+      <div class="usage-label">Clean (YEAR: 1979)</div>
+      <div style="font-family:'Climate Crisis',sans-serif; font-size:36px; text-transform:uppercase; color:#fff; font-variation-settings:'YEAR' 1979;">CABRANK</div>
+    </div>
+    <div class="usage-cell">
+      <div class="usage-label">Melting (YEAR: 2040)</div>
+      <div style="font-family:'Climate Crisis',sans-serif; font-size:36px; text-transform:uppercase; color:#fff; font-variation-settings:'YEAR' 2040;">CABRANK</div>
+    </div>
+    <div class="usage-cell">
+      <div class="usage-label">Section heading (moderate melt)</div>
+      <div style="font-family:'Climate Crisis',sans-serif; font-size:42px; text-transform:uppercase; color:#fff; line-height:.95; font-variation-settings:'YEAR' 2010;">WHAT WE DO</div>
+    </div>
+    <div class="usage-cell">
+      <div class="usage-label">Body Copy (DM Mono)</div>
+      <div style="font-family:'DM Mono',monospace; font-size:13px; line-height:1.7; color:#888;">
+        Plus One Productions is an independent creative production business working across music, video and artist-led visual projects.
+      </div>
+    </div>
+  </div>
+  <div class="card-notes">
+    <strong>The idea:</strong> One variable axis called YEAR. At 1979 the letters are solid and geometric. As you push toward 2050 they literally melt and drip. You could keep the hero at a moderate melt (2000–2010) and use the axis for hover effects — letters dissolving as you interact. <strong>Uppercase only. Deeply weird. Absolutely not corporate.</strong> Designed by Daniel Coull and Badges of Shame.
+  </div>
+</div>
+
+
+<!-- ============================================================
+     03: BUNGEE
+     ============================================================ -->
+<div class="card">
+  <span class="card-tag tag-green">03</span>
+  <div class="card-header">
+    <div class="card-font-id">Bungee + Bungee Shade + Bungee Inline + Space Mono</div>
+    <div style="font-family:'Bungee',sans-serif; font-size:clamp(28px,5vw,44px); line-height:1; margin-top:6px; color:#fff;">
+      SIGNAGE SYSTEM
+    </div>
+    <div class="card-vibe">designed for signage and vertical text · three layerable styles · works stacked, rotated, at any angle</div>
+    <div class="tags">
+      <span class="tag">Signage</span>
+      <span class="tag">Layerable</span>
+      <span class="tag">Vertical</span>
+      <span class="tag">3 styles</span>
+    </div>
+  </div>
+  <div class="card-specimen spec-bg-red">
+    <div class="usage-label">Hero Title — Bungee</div>
+    <div style="font-family:'Bungee',sans-serif; font-size:clamp(52px,12vw,100px); line-height:.95; text-transform:uppercase; color:#fff; margin-bottom:20px;">
+      PLUS ONE<br>PRODUCTIONS
+    </div>
+    <div style="font-family:'Space Mono',monospace; font-size:12px; color:rgba(255,255,255,.6); letter-spacing:.1em;">BRISBANE • AUSTRALIA</div>
+    <div style="font-family:'Bungee Inline',sans-serif; font-size:18px; color:rgba(255,255,255,.8); margin-top:12px;">INDEPENDENT MUSIC + VISUAL PRODUCTION</div>
+  </div>
+  <div class="card-usage">
+    <div class="usage-cell">
+      <div class="usage-label">Bungee (solid)</div>
+      <div style="font-family:'Bungee',sans-serif; font-size:38px; text-transform:uppercase; color:#fff;">CABRANK</div>
+    </div>
+    <div class="usage-cell">
+      <div class="usage-label">Bungee Shade (3D drop)</div>
+      <div style="font-family:'Bungee Shade',sans-serif; font-size:38px; text-transform:uppercase; color:#fff;">CABRANK</div>
+    </div>
+    <div class="usage-cell">
+      <div class="usage-label">Bungee Inline (lined)</div>
+      <div style="font-family:'Bungee Inline',sans-serif; font-size:38px; text-transform:uppercase; color:#fff;">WHAT WE DO</div>
+    </div>
+    <div class="usage-cell">
+      <div class="usage-label">Body Copy (Space Mono)</div>
+      <div style="font-family:'Space Mono',monospace; font-size:13px; line-height:1.7; color:#888;">
+        Plus One Productions is an independent creative production business working across music, video and artist-led visual projects.
+      </div>
+    </div>
+  </div>
+  <div class="card-notes">
+    <strong>The idea:</strong> Bungee was designed by David Jonathan Ross specifically for signage — it’s engineered to work at any orientation, including vertical and rotated. Three interchangeable styles: solid, inline (with horizontal stripes cut through), and shade (with a 3D drop shadow baked in). You could use different styles for different sections. On a red or black background this looks like the sign outside a warehouse venue. <strong>Zero subtlety. Maximum graphic impact.</strong>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     04: ANYBODY (Variable Width)
+     ============================================================ -->
+<div class="card">
+  <span class="card-tag tag-cyan">04</span>
+  <div class="card-header">
+    <div class="card-font-id">Anybody (Variable Width + Weight) + Fragment Mono</div>
+    <div style="font-family:'Anybody',sans-serif; font-weight:700; font-stretch:100%; font-size:clamp(28px,5vw,44px); line-height:1; margin-top:6px; color:#fff;">
+      Shapeshifter
+    </div>
+    <div class="card-vibe">two variable axes: width (50%–150%) and weight (100–900) · ultra-condensed to ultra-expanded on demand · the font literally changes shape</div>
+    <div class="tags">
+      <span class="tag">Variable width</span>
+      <span class="tag">Variable weight</span>
+      <span class="tag">Morphing</span>
+      <span class="tag">2 axes</span>
+    </div>
+  </div>
+  <div class="card-specimen spec-bg-black">
+    <div class="usage-label">Hero Title — drag the sliders</div>
+    <div id="anybody-demo" style="font-family:'Anybody',sans-serif; font-size:clamp(52px,12vw,100px); line-height:.88; text-transform:uppercase; color:#fff; margin-bottom:16px; font-weight:900; font-stretch:75%;">
+      PLUS ONE<br>PRODUCTIONS
+    </div>
+    <div class="var-control">
+      <span>Width</span>
+      <input type="range" id="anybody-width" min="50" max="150" value="75">
+      <span class="var-val" id="anybody-w-val">75%</span>
+    </div>
+    <div class="var-control">
+      <span>Weight</span>
+      <input type="range" id="anybody-weight" min="100" max="900" value="900" step="100">
+      <span class="var-val" id="anybody-wt-val">900</span>
+    </div>
+    <div style="font-family:'Fragment Mono',monospace; font-size:12px; color:#555; letter-spacing:.08em; margin-top:16px;">BRISBANE • AUSTRALIA</div>
+  </div>
+  <div class="card-usage">
+    <div class="usage-cell">
+      <div class="usage-label">Ultra-condensed (50%) Bold</div>
+      <div style="font-family:'Anybody',sans-serif; font-weight:900; font-stretch:50%; font-size:38px; text-transform:uppercase; color:#fff; line-height:1;">CABRANK</div>
+    </div>
+    <div class="usage-cell">
+      <div class="usage-label">Extended (130%) Regular</div>
+      <div style="font-family:'Anybody',sans-serif; font-weight:400; font-stretch:130%; font-size:28px; text-transform:uppercase; color:#fff; line-height:1;">CABRANK</div>
+    </div>
+    <div class="usage-cell">
+      <div class="usage-label">Section heading (wide + heavy)</div>
+      <div style="font-family:'Anybody',sans-serif; font-weight:900; font-stretch:120%; font-size:36px; text-transform:uppercase; color:#fff; line-height:.9;">WHAT WE DO</div>
+    </div>
+    <div class="usage-cell">
+      <div class="usage-label">Body Copy (Fragment Mono)</div>
+      <div style="font-family:'Fragment Mono',monospace; font-size:13px; line-height:1.7; color:#888;">
+        Plus One Productions is an independent creative production business working across music, video and artist-led visual projects.
+      </div>
+    </div>
+  </div>
+  <div class="card-notes">
+    <strong>The idea:</strong> One font, infinite shapes. Ultra-condensed tall letters for the hero, wide heavy letters for section headings, narrow light letters for labels. You could animate the width axis on hover so project titles literally stretch and compress. Mix different widths across the page for that intentionally inconsistent type scale you asked for. <strong>The most versatile experimental option here.</strong>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     05: BRICOLAGE GROTESQUE (Variable Optical Size)
+     ============================================================ -->
+<div class="card">
+  <span class="card-tag tag-magenta">05</span>
+  <div class="card-header">
+    <div class="card-font-id">Bricolage Grotesque (Variable Optical Size) + DM Mono</div>
+    <div style="font-family:'Bricolage Grotesque',sans-serif; font-optical-sizing:auto; font-weight:800; font-size:clamp(28px,5vw,44px); line-height:1; margin-top:6px; color:#fff;">
+      The Mutant Grotesque
+    </div>
+    <div class="card-vibe">optical size axis goes from 12px (normal) to 96px (weird) · at display sizes the letterforms get chunky, tight, and aggressive · the bigger it gets the weirder it gets</div>
+    <div class="tags">
+      <span class="tag">Variable opsz</span>
+      <span class="tag">Variable weight</span>
+      <span class="tag">Gets weirder at large sizes</span>
+    </div>
+  </div>
+  <div class="card-specimen spec-bg-black">
+    <div class="usage-label">Hero Title — drag the slider</div>
+    <div id="brico-demo" style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:clamp(52px,12vw,100px); line-height:.85; text-transform:uppercase; color:#fff; margin-bottom:16px; font-variation-settings:'opsz' 96;">
+      PLUS ONE<br>PRODUCTIONS
+    </div>
+    <div class="var-control">
+      <span>Optical size</span>
+      <input type="range" id="brico-slider" min="12" max="96" value="96">
+      <span class="var-val" id="brico-val">96</span>
+    </div>
+    <div class="var-control">
+      <span>Weight</span>
+      <input type="range" id="brico-wt" min="200" max="800" value="800" step="100">
+      <span class="var-val" id="brico-wt-val">800</span>
+    </div>
+    <div style="font-family:'DM Mono',monospace; font-size:12px; color:#555; letter-spacing:.08em; margin-top:16px;">BRISBANE • AUSTRALIA</div>
+  </div>
+  <div class="card-usage">
+    <div class="usage-cell">
+      <div class="usage-label">Display opsz (96) — chunky</div>
+      <div style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:38px; text-transform:uppercase; color:#fff; font-variation-settings:'opsz' 96;">CABRANK</div>
+    </div>
+    <div class="usage-cell">
+      <div class="usage-label">Text opsz (12) — normal</div>
+      <div style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:38px; text-transform:uppercase; color:#fff; font-variation-settings:'opsz' 12;">CABRANK</div>
+    </div>
+    <div class="usage-cell">
+      <div class="usage-label">Section heading</div>
+      <div style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:42px; text-transform:uppercase; color:#fff; line-height:.9; font-variation-settings:'opsz' 96;">WHAT WE DO</div>
+    </div>
+    <div class="usage-cell">
+      <div class="usage-label">Body Copy</div>
+      <div style="font-family:'Bricolage Grotesque',sans-serif; font-weight:400; font-size:14px; line-height:1.7; color:#888; font-variation-settings:'opsz' 14;">
+        Plus One Productions is an independent creative production business working across music, video and artist-led visual projects.
+      </div>
+    </div>
+  </div>
+  <div class="card-notes">
+    <strong>The idea:</strong> Most fonts are designed to look consistent at every size. Bricolage Grotesque does the opposite — the optical size axis <em>intentionally</em> changes the character shapes. At text sizes (12) it’s a normal, legible grotesque. At display sizes (96) the letterforms get tight, chunky, and slightly brutalist — counters close up, weight distribution shifts. The big and small versions look like different fonts from the same family. <strong>One font that’s two personalities.</strong>
+  </div>
+</div>
+
+
+<!-- === COMPARISON === -->
+<div style="margin-top:60px; padding:28px; border:2px solid #333; background:#111;">
+  <div style="font-family:'Rubik Glitch',Impact,sans-serif; font-size:24px; color:#fff; margin-bottom:16px;">COMPARISON</div>
+  <table style="width:100%; font-family:'Fragment Mono',monospace; font-size:11px; border-collapse:collapse; line-height:1.6; color:#888;">
+    <tr style="border-bottom:1px solid #333; color:#555;">
+      <td style="padding:8px 0;">#</td>
+      <td>FONT</td>
+      <td>WHAT’S WEIRD ABOUT IT</td>
+      <td>AXES</td>
+      <td>RISK LEVEL</td>
+    </tr>
+    <tr style="border-bottom:1px solid #1a1a1a;">
+      <td style="padding:8px 0; color:#f00;">01</td>
+      <td style="color:#ccc;">Rubik Dirt</td>
+      <td>Grunge texture baked into glyphs</td>
+      <td>—</td>
+      <td>●●○○○</td>
+    </tr>
+    <tr style="border-bottom:1px solid #1a1a1a;">
+      <td style="padding:8px 0; color:#ff0;">02</td>
+      <td style="color:#ccc;">Climate Crisis</td>
+      <td>Letters physically melt via YEAR axis</td>
+      <td>YEAR 1979–2050</td>
+      <td>●●●●○</td>
+    </tr>
+    <tr style="border-bottom:1px solid #1a1a1a;">
+      <td style="padding:8px 0; color:#0f0;">03</td>
+      <td style="color:#ccc;">Bungee</td>
+      <td>3 layerable signage styles, works at any angle</td>
+      <td>—</td>
+      <td>●●●○○</td>
+    </tr>
+    <tr style="border-bottom:1px solid #1a1a1a;">
+      <td style="padding:8px 0; color:#0ff;">04</td>
+      <td style="color:#ccc;">Anybody</td>
+      <td>Width stretches from 50% to 150%</td>
+      <td>wdth 50–150, wght 100–900</td>
+      <td>●●●○○</td>
+    </tr>
+    <tr>
+      <td style="padding:8px 0; color:#f0f;">05</td>
+      <td style="color:#ccc;">Bricolage Grotesque</td>
+      <td>Gets chunkier/brutalist at large optical sizes</td>
+      <td>opsz 12–96, wght 200–800</td>
+      <td>●●○○○</td>
+    </tr>
+  </table>
+  <div style="font-size:10px; color:#333; margin-top:16px; letter-spacing:.03em;">
+    Risk level = how likely a stranger visiting the site will think it’s broken vs. intentional.
+    All free via Google Fonts. Pick one.
+  </div>
+</div>
+
+<script>
+  // Climate Crisis YEAR slider
+  const cs = document.getElementById('climate-slider');
+  const cd = document.getElementById('climate-demo');
+  const cv = document.getElementById('climate-val');
+  if (cs) cs.addEventListener('input', () => {
+    cd.style.fontVariationSettings = `'YEAR' ${cs.value}`;
+    cv.textContent = cs.value;
+  });
+
+  // Anybody width + weight sliders
+  const aw = document.getElementById('anybody-width');
+  const awt = document.getElementById('anybody-weight');
+  const ad = document.getElementById('anybody-demo');
+  const awv = document.getElementById('anybody-w-val');
+  const awtv = document.getElementById('anybody-wt-val');
+  function updateAnybody() {
+    if (!ad) return;
+    ad.style.fontStretch = aw.value + '%';
+    ad.style.fontWeight = awt.value;
+    awv.textContent = aw.value + '%';
+    awtv.textContent = awt.value;
+  }
+  if (aw) aw.addEventListener('input', updateAnybody);
+  if (awt) awt.addEventListener('input', updateAnybody);
+
+  // Bricolage opsz + weight sliders
+  const bs = document.getElementById('brico-slider');
+  const bwt = document.getElementById('brico-wt');
+  const bd = document.getElementById('brico-demo');
+  const bv = document.getElementById('brico-val');
+  const bwtv = document.getElementById('brico-wt-val');
+  function updateBrico() {
+    if (!bd) return;
+    bd.style.fontVariationSettings = `'opsz' ${bs.value}`;
+    bd.style.fontWeight = bwt.value;
+    bv.textContent = bs.value;
+    bwtv.textContent = bwt.value;
+  }
+  if (bs) bs.addEventListener('input', updateBrico);
+  if (bwt) bwt.addEventListener('input', updateBrico);
+</script>
+
+</body>
+</html>

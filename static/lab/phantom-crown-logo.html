@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phantom Crown — Logo Sheet</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@400;600;700;800&family=Instrument+Serif&family=Climate+Crisis&family=Pixelify+Sans:wght@400;700&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0A0A0A; color: #e0e0e0; font-family: 'Space Grotesk', sans-serif; }
+
+  .grain {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 9999; opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    padding: 60px 40px;
+  }
+
+  .hero-mark {
+    animation: breathe 4s ease-in-out infinite;
+  }
+
+  @keyframes breathe {
+    0%, 100% { filter: drop-shadow(0 0 0px rgba(201,168,76,0)); }
+    50% { filter: drop-shadow(0 0 40px rgba(201,168,76,0.15)); }
+  }
+
+  .hero-wordmark {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 28px;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: #fff;
+    margin-top: 40px;
+    text-align: center;
+  }
+
+  .hero-sub {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: rgba(201,168,76,0.35);
+    margin-top: 8px;
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 80px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #C9A84C;
+    margin-bottom: 40px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(201,168,76,0.12);
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.1), transparent);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* VARIATIONS GRID */
+  .var-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .var-card {
+    border: 1px solid #1a1a1a;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .var-card:hover { border-color: rgba(201,168,76,0.2); }
+
+  .var-preview {
+    height: 240px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+
+  .var-info {
+    padding: 16px 20px;
+    border-top: 1px solid #1a1a1a;
+    background: #0d0d0d;
+  }
+
+  .var-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fff;
+  }
+
+  .var-desc {
+    font-size: 11px;
+    color: #555;
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  .bg-dark { background: #0A0A0A; }
+  .bg-light { background: #F5F0E8; }
+  .bg-gold { background: #C9A84C; }
+  .bg-obsidian { background: #1A1A2E; }
+  .bg-photo { background: linear-gradient(135deg, #2a1a0a 0%, #0a0a0a 100%); }
+  .bg-grid {
+    background: #0A0A0A;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  /* SIZE SCALE */
+  .size-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 40px;
+    flex-wrap: wrap;
+    padding: 40px 0;
+  }
+
+  .size-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .size-label {
+    font-family: 'Pixelify Sans', monospace;
+    font-size: 10px;
+    color: #444;
+    letter-spacing: 2px;
+  }
+
+  /* CLEAR SPACE */
+  .clearspace-demo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px;
+    position: relative;
+  }
+
+  .cs-box {
+    position: relative;
+    display: inline-block;
+  }
+
+  .cs-border {
+    position: absolute;
+    border: 1px dashed rgba(201,168,76,0.2);
+  }
+
+  .cs-label {
+    position: absolute;
+    font-family: 'Pixelify Sans', monospace;
+    font-size: 9px;
+    color: rgba(201,168,76,0.3);
+  }
+
+  /* LOCKUPS */
+  .lockup-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 60px;
+    align-items: center;
+    padding: 40px 0;
+  }
+
+  .lockup {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .lockup-text {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    line-height: 1.1;
+  }
+
+  .lockup-stacked {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* APP MOCKUPS */
+  .app-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+  }
+
+  .app-mock {
+    background: #111;
+    border: 1px solid #1a1a1a;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .app-mock:hover { border-color: rgba(201,168,76,0.2); }
+
+  .app-preview {
+    height: 160px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .app-label {
+    padding: 12px 16px;
+    border-top: 1px solid #1a1a1a;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #444;
+    background: #0d0d0d;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 80px 40px 40px;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #222;
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-mark">
+    <svg width="200" height="200" viewBox="0 0 200 200" id="mainMark">
+      <defs>
+        <linearGradient id="crownGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#C9A84C"/>
+          <stop offset="100%" stop-color="#8B7355"/>
+        </linearGradient>
+        <linearGradient id="fadeGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#C9A84C"/>
+          <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <!-- Crown / headdress -->
+      <path d="M28 118 L28 58 L55 32 L100 16 L145 32 L172 58 L172 118" 
+            fill="none" stroke="url(#crownGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Center crest line -->
+      <line x1="100" y1="16" x2="100" y2="5" stroke="#C9A84C" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+      <!-- Ghost body with wave bottom -->
+      <path d="M28 118 Q28 172, 48 178 Q58 152, 68 178 Q78 152, 88 178 Q98 155, 108 178 Q118 152, 128 178 Q138 152, 148 178 Q172 172, 172 118" 
+            fill="none" stroke="url(#fadeGrad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Eyes -->
+      <circle cx="74" cy="82" r="6" fill="#C9A84C"/>
+      <circle cx="126" cy="82" r="6" fill="#C9A84C"/>
+      <!-- Eye shine -->
+      <circle cx="72" cy="80" r="1.5" fill="#F5F0E8" opacity="0.6"/>
+      <circle cx="124" cy="80" r="1.5" fill="#F5F0E8" opacity="0.6"/>
+      <!-- Uraeus dot -->
+      <circle cx="100" cy="40" r="3" fill="none" stroke="#C9A84C" stroke-width="1.5" opacity="0.4"/>
+    </svg>
+  </div>
+  <div class="hero-wordmark">PHANTOM PHARAOH</div>
+  <div class="hero-sub">The Phantom Crown</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- VARIATIONS -->
+<div class="section">
+  <div class="section-title">01 — Colour Variations</div>
+  <div class="var-grid">
+
+    <!-- Gold on Dark -->
+    <div class="var-card">
+      <div class="var-preview bg-dark">
+        <svg width="120" height="120" viewBox="0 0 200 200">
+          <path d="M28 118 L28 58 L55 32 L100 16 L145 32 L172 58 L172 118" fill="none" stroke="#C9A84C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M28 118 Q28 172, 48 178 Q58 152, 68 178 Q78 152, 88 178 Q98 155, 108 178 Q118 152, 128 178 Q138 152, 148 178 Q172 172, 172 118" fill="none" stroke="#C9A84C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="74" cy="82" r="6" fill="#C9A84C"/><circle cx="126" cy="82" r="6" fill="#C9A84C"/>
+          <circle cx="100" cy="40" r="3" fill="none" stroke="#C9A84C" stroke-width="1.5" opacity="0.4"/>
+        </svg>
+      </div>
+      <div class="var-info">
+        <div class="var-name">Primary — Gold on Void</div>
+        <div class="var-desc">The default. Use on all dark backgrounds.</div>
+      </div>
+    </div>
+
+    <!-- White on Dark -->
+    <div class="var-card">
+      <div class="var-preview bg-dark">
+        <svg width="120" height="120" viewBox="0 0 200 200">
+          <path d="M28 118 L28 58 L55 32 L100 16 L145 32 L172 58 L172 118" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M28 118 Q28 172, 48 178 Q58 152, 68 178 Q78 152, 88 178 Q98 155, 108 178 Q118 152, 128 178 Q138 152, 148 178 Q172 172, 172 118" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="74" cy="82" r="6" fill="#ffffff"/><circle cx="126" cy="82" r="6" fill="#ffffff"/>
+          <circle cx="100" cy="40" r="3" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.4"/>
+        </svg>
+      </div>
+      <div class="var-info">
+        <div class="var-name">Monochrome — White</div>
+        <div class="var-desc">For mono contexts, stamps, embossing.</div>
+      </div>
+    </div>
+
+    <!-- Dark on Light -->
+    <div class="var-card">
+      <div class="var-preview bg-light">
+        <svg width="120" height="120" viewBox="0 0 200 200">
+          <path d="M28 118 L28 58 L55 32 L100 16 L145 32 L172 58 L172 118" fill="none" stroke="#0A0A0A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M28 118 Q28 172, 48 178 Q58 152, 68 178 Q78 152, 88 178 Q98 155, 108 178 Q118 152, 128 178 Q138 152, 148 178 Q172 172, 172 118" fill="none" stroke="#0A0A0A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="74" cy="82" r="6" fill="#0A0A0A"/><circle cx="126" cy="82" r="6" fill="#0A0A0A"/>
+          <circle cx="100" cy="40" r="3" fill="none" stroke="#0A0A0A" stroke-width="1.5" opacity="0.4"/>
+        </svg>
+      </div>
+      <div class="var-info">
+        <div class="var-name">Inverted — Dark on Papyrus</div>
+        <div class="var-desc">Print, light backgrounds, documents.</div>
+      </div>
+    </div>
+
+    <!-- Dark on Gold -->
+    <div class="var-card">
+      <div class="var-preview bg-gold">
+        <svg width="120" height="120" viewBox="0 0 200 200">
+          <path d="M28 118 L28 58 L55 32 L100 16 L145 32 L172 58 L172 118" fill="none" stroke="#0A0A0A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M28 118 Q28 172, 48 178 Q58 152, 68 178 Q78 152, 88 178 Q98 155, 108 178 Q118 152, 128 178 Q138 152, 148 178 Q172 172, 172 118" fill="none" stroke="#0A0A0A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="74" cy="82" r="6" fill="#0A0A0A"/><circle cx="126" cy="82" r="6" fill="#0A0A0A"/>
+          <circle cx="100" cy="40" r="3" fill="none" stroke="#0A0A0A" stroke-width="1.5" opacity="0.4"/>
+        </svg>
+      </div>
+      <div class="var-info">
+        <div class="var-name">Royal — Dark on Gold</div>
+        <div class="var-desc">Premium use. Gold foil, special editions, merch tags.</div>
+      </div>
+    </div>
+
+    <!-- Gold on Obsidian -->
+    <div class="var-card">
+      <div class="var-preview bg-obsidian">
+        <svg width="120" height="120" viewBox="0 0 200 200">
+          <path d="M28 118 L28 58 L55 32 L100 16 L145 32 L172 58 L172 118" fill="none" stroke="#C9A84C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M28 118 Q28 172, 48 178 Q58 152, 68 178 Q78 152, 88 178 Q98 155, 108 178 Q118 152, 128 178 Q138 152, 148 178 Q172 172, 172 118" fill="none" stroke="#C9A84C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="74" cy="82" r="6" fill="#C9A84C"/><circle cx="126" cy="82" r="6" fill="#C9A84C"/>
+          <circle cx="100" cy="40" r="3" fill="none" stroke="#C9A84C" stroke-width="1.5" opacity="0.4"/>
+        </svg>
+      </div>
+      <div class="var-info">
+        <div class="var-name">Night — Gold on Obsidian</div>
+        <div class="var-desc">Album artwork, deep backgrounds.</div>
+      </div>
+    </div>
+
+    <!-- Filled version -->
+    <div class="var-card">
+      <div class="var-preview bg-dark">
+        <svg width="120" height="120" viewBox="0 0 200 200">
+          <path d="M28 118 L28 58 L55 32 L100 16 L145 32 L172 58 L172 118 Q172 172, 148 178 Q138 152, 128 178 Q118 152, 108 178 Q98 155, 88 178 Q78 152, 68 178 Q58 152, 48 178 Q28 172, 28 118 Z" 
+                fill="#C9A84C" stroke="none"/>
+          <circle cx="74" cy="82" r="7" fill="#0A0A0A"/><circle cx="126" cy="82" r="7" fill="#0A0A0A"/>
+          <circle cx="72" cy="80" r="2" fill="#C9A84C" opacity="0.5"/>
+          <circle cx="124" cy="80" r="2" fill="#C9A84C" opacity="0.5"/>
+          <circle cx="100" cy="40" r="3.5" fill="#0A0A0A" opacity="0.3"/>
+        </svg>
+      </div>
+      <div class="var-info">
+        <div class="var-name">Solid Fill</div>
+        <div class="var-desc">Stickers, enamel pins, small sizes where outline gets lost.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SIZE SCALE -->
+<div class="section">
+  <div class="section-title">02 — Size Scale</div>
+  <div class="size-row">
+    <div class="size-item">
+      <svg width="160" height="160" viewBox="0 0 200 200">
+        <path d="M28 118 L28 58 L55 32 L100 16 L145 32 L172 58 L172 118" fill="none" stroke="#C9A84C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M28 118 Q28 172, 48 178 Q58 152, 68 178 Q78 152, 88 178 Q98 155, 108 178 Q118 152, 128 178 Q138 152, 148 178 Q172 172, 172 118" fill="none" stroke="#C9A84C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="74" cy="82" r="6" fill="#C9A84C"/><circle cx="126" cy="82" r="6" fill="#C9A84C"/>
+        <circle cx="100" cy="40" r="3" fill="none" stroke="#C9A84C" stroke-width="1.5" opacity="0.4"/>
+      </svg>
+      <div class="size-label">160PX • HERO</div>
+    </div>
+    <div class="size-item">
+      <svg width="80" height="80" viewBox="0 0 200 200">
+        <path d="M28 118 L28 58 L55 32 L100 16 L145 32 L172 58 L172 118" fill="none" stroke="#C9A84C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M28 118 Q28 172, 48 178 Q58 152, 68 178 Q78 152, 88 178 Q98 155, 108 178 Q118 152, 128 178 Q138 152, 148 178 Q172 172, 172 118" fill="none" stroke="#C9A84C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="74" cy="82" r="7" fill="#C9A84C"/><circle cx="126" cy="82" r="7" fill="#C9A84C"/>
+      </svg>
+      <div class="size-label">80PX • AVATAR</div>
+    </div>
+    <div class="size-item">
+      <svg width="48" height="48" viewBox="0 0 200 200">
+        <path d="M28 118 L28 58 L55 32 L100 16 L145 32 L172 58 L172 118" fill="none" stroke="#C9A84C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M28 118 Q28 172, 48 178 Q58 152, 68 178 Q78 152, 88 178 Q98 155, 108 178 Q118 152, 128 178 Q138 152, 148 178 Q172 172, 172 118" fill="none" stroke="#C9A84C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="74" cy="82" r="9" fill="#C9A84C"/><circle cx="126" cy="82" r="9" fill="#C9A84C"/>
+      </svg>
+      <div class="size-label">48PX • APP ICON</div>
+    </div>
+    <div class="size-item">
+      <svg width="32" height="32" viewBox="0 0 200 200">
+        <path d="M28 118 L28 58 L55 32 L100 16 L145 32 L172 58 L172 118 Q172 172, 148 178 Q138 152, 128 178 Q118 152, 108 178 Q98 155, 88 178 Q78 152, 68 178 Q58 152, 48 178 Q28 172, 28 118 Z" fill="#C9A84C"/>
+        <circle cx="74" cy="82" r="12" fill="#0A0A0A"/><circle cx="126" cy="82" r="12" fill="#0A0A0A"/>
+      </svg>
+      <div class="size-label">32PX • FAVICON</div>
+    </div>
+    <div class="size-item">
+      <svg width="16" height="16" viewBox="0 0 200 200">
+        <path d="M28 118 L28 58 L55 32 L100 16 L145 32 L172 58 L172 118 Q172 172, 148 178 Q138 152, 128 178 Q118 152, 108 178 Q98 155, 88 178 Q78 152, 68 178 Q58 152, 48 178 Q28 172, 28 118 Z" fill="#C9A84C"/>
+        <circle cx="74" cy="82" r="16" fill="#0A0A0A"/><circle cx="126" cy="82" r="16" fill="#0A0A0A"/>
+      </svg>
+      <div class="size-label">16PX • MICRO</div>
+    </div>
+  </div>
+  <div style="font-size: 12px; color: #444; margin-top: 16px; line-height: 1.6;">
+    Note: At 32px and below, switches to <strong style="color:#888;">solid fill</strong> with cutout eyes for legibility.
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- LOCKUPS -->
+<div class="section">
+  <div class="section-title">03 — Lockups</div>
+  <div class="lockup-row">
+    <!-- Horizontal -->
+    <div class="lockup">
+      <svg width="48" height="48" viewBox="0 0 200 200">
+        <path d="M28 118 L28 58 L55 32 L100 16 L145 32 L172 58 L172 118" fill="none" stroke="#C9A84C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M28 118 Q28 172, 48 178 Q58 152, 68 178 Q78 152, 88 178 Q98 155, 108 178 Q118 152, 128 178 Q138 152, 148 178 Q172 172, 172 118" fill="none" stroke="#C9A84C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="74" cy="82" r="8" fill="#C9A84C"/><circle cx="126" cy="82" r="8" fill="#C9A84C"/>
+      </svg>
+      <div class="lockup-text" style="font-size: 20px; color: #fff;">PHANTOM<br>PHARAOH</div>
+    </div>
+
+    <!-- Horizontal compact -->
+    <div class="lockup">
+      <svg width="32" height="32" viewBox="0 0 200 200">
+        <path d="M28 118 L28 58 L55 32 L100 16 L145 32 L172 58 L172 118 Q172 172, 148 178 Q138 152, 128 178 Q118 152, 108 178 Q98 155, 88 178 Q78 152, 68 178 Q58 152, 48 178 Q28 172, 28 118 Z" fill="#C9A84C"/>
+        <circle cx="74" cy="82" r="12" fill="#0A0A0A"/><circle cx="126" cy="82" r="12" fill="#0A0A0A"/>
+      </svg>
+      <div class="lockup-text" style="font-size: 13px; color: #C9A84C; letter-spacing: 6px;">PHANTOM PHARAOH</div>
+    </div>
+  </div>
+
+  <!-- Stacked -->
+  <div class="lockup-row" style="justify-content: center;">
+    <div class="lockup-stacked">
+      <svg width="80" height="80" viewBox="0 0 200 200">
+        <path d="M28 118 L28 58 L55 32 L100 16 L145 32 L172 58 L172 118" fill="none" stroke="#C9A84C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M28 118 Q28 172, 48 178 Q58 152, 68 178 Q78 152, 88 178 Q98 155, 108 178 Q118 152, 128 178 Q138 152, 148 178 Q172 172, 172 118" fill="none" stroke="#C9A84C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="74" cy="82" r="7" fill="#C9A84C"/><circle cx="126" cy="82" r="7" fill="#C9A84C"/>
+      </svg>
+      <div style="font-family: 'Syne', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: 8px; color: #fff; text-align: center;">PHANTOM<br>PHARAOH</div>
+      <div style="font-family: 'Space Grotesk', sans-serif; font-size: 9px; letter-spacing: 6px; color: #555;">PLUS ONE RECORDS • BRISBANE</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- APPLICATION -->
+<div class="section">
+  <div class="section-title">04 — In Use</div>
+  <div class="app-grid">
+
+    <!-- Watermark -->
+    <div class="app-mock">
+      <div class="app-preview bg-photo">
+        <svg width="60" height="60" viewBox="0 0 200 200" opacity="0.15">
+          <path d="M28 118 L28 58 L55 32 L100 16 L145 32 L172 58 L172 118 Q172 172, 148 178 Q138 152, 128 178 Q118 152, 108 178 Q98 155, 88 178 Q78 152, 68 178 Q58 152, 48 178 Q28 172, 28 118 Z" fill="#C9A84C"/>
+          <circle cx="74" cy="82" r="12" fill="#0A0A0A"/><circle cx="126" cy="82" r="12" fill="#0A0A0A"/>
+        </svg>
+      </div>
+      <div class="app-label">Watermark</div>
+    </div>
+
+    <!-- Profile pic -->
+    <div class="app-mock">
+      <div class="app-preview bg-dark">
+        <div style="width: 80px; height: 80px; border-radius: 50%; background: #0A0A0A; border: 2px solid #222; display: flex; align-items: center; justify-content: center;">
+          <svg width="48" height="48" viewBox="0 0 200 200">
+            <path d="M28 118 L28 58 L55 32 L100 16 L145 32 L172 58 L172 118 Q172 172, 148 178 Q138 152, 128 178 Q118 152, 108 178 Q98 155, 88 178 Q78 152, 68 178 Q58 152, 48 178 Q28 172, 28 118 Z" fill="#C9A84C"/>
+            <circle cx="74" cy="82" r="10" fill="#0A0A0A"/><circle cx="126" cy="82" r="10" fill="#0A0A0A"/>
+          </svg>
+        </div>
+      </div>
+      <div class="app-label">Profile Picture</div>
+    </div>
+
+    <!-- Enamel pin -->
+    <div class="app-mock">
+      <div class="app-preview" style="background: #1a1a1a;">
+        <svg width="80" height="80" viewBox="0 0 200 200">
+          <path d="M28 118 L28 58 L55 32 L100 16 L145 32 L172 58 L172 118 Q172 172, 148 178 Q138 152, 128 178 Q118 152, 108 178 Q98 155, 88 178 Q78 152, 68 178 Q58 152, 48 178 Q28 172, 28 118 Z" fill="#C9A84C" stroke="#8B7355" stroke-width="3"/>
+          <circle cx="74" cy="82" r="8" fill="#0A0A0A" stroke="#8B7355" stroke-width="1.5"/>
+          <circle cx="126" cy="82" r="8" fill="#0A0A0A" stroke="#8B7355" stroke-width="1.5"/>
+          <circle cx="100" cy="40" r="3.5" fill="#0A0A0A" stroke="#8B7355" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="app-label">Enamel Pin</div>
+    </div>
+
+    <!-- Tag -->
+    <div class="app-mock">
+      <div class="app-preview bg-dark" style="flex-direction: column; gap: 8px;">
+        <svg width="28" height="28" viewBox="0 0 200 200">
+          <path d="M28 118 L28 58 L55 32 L100 16 L145 32 L172 58 L172 118 Q172 172, 148 178 Q138 152, 128 178 Q118 152, 108 178 Q98 155, 88 178 Q78 152, 68 178 Q58 152, 48 178 Q28 172, 28 118 Z" fill="#C9A84C"/>
+          <circle cx="74" cy="82" r="14" fill="#0A0A0A"/><circle cx="126" cy="82" r="14" fill="#0A0A0A"/>
+        </svg>
+        <div style="font-family: 'Syne', sans-serif; font-weight: 800; font-size: 10px; letter-spacing: 4px; color: #fff;">PHANTOM PHARAOH</div>
+        <div style="font-size: 8px; letter-spacing: 3px; color: #444;">PLUSONERECORDS.COM</div>
+      </div>
+      <div class="app-label">Clothing Tag</div>
+    </div>
+
+    <!-- Vinyl stamp -->
+    <div class="app-mock">
+      <div class="app-preview" style="background: radial-gradient(circle, #1a1a1a 40%, #111 100%);">
+        <div style="width: 120px; height: 120px; border-radius: 50%; border: 1px solid #333; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative;">
+          <div style="width: 20px; height: 20px; border-radius: 50%; background: #0A0A0A; border: 1px solid #333; position: absolute;"></div>
+          <svg width="40" height="40" viewBox="0 0 200 200" style="position: absolute; top: 15px;">
+            <path d="M28 118 L28 58 L55 32 L100 16 L145 32 L172 58 L172 118" fill="none" stroke="#C9A84C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M28 118 Q28 172, 48 178 Q58 152, 68 178 Q78 152, 88 178 Q98 155, 108 178 Q118 152, 128 178 Q138 152, 148 178 Q172 172, 172 118" fill="none" stroke="#C9A84C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="74" cy="82" r="8" fill="#C9A84C"/><circle cx="126" cy="82" r="8" fill="#C9A84C"/>
+          </svg>
+        </div>
+      </div>
+      <div class="app-label">Vinyl Center Label</div>
+    </div>
+
+    <!-- Neon sign -->
+    <div class="app-mock">
+      <div class="app-preview bg-dark">
+        <svg width="100" height="100" viewBox="0 0 200 200" style="filter: drop-shadow(0 0 8px rgba(201,168,76,0.4)) drop-shadow(0 0 20px rgba(201,168,76,0.15));">
+          <path d="M28 118 L28 58 L55 32 L100 16 L145 32 L172 58 L172 118" fill="none" stroke="#C9A84C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M28 118 Q28 172, 48 178 Q58 152, 68 178 Q78 152, 88 178 Q98 155, 108 178 Q118 152, 128 178 Q138 152, 148 178 Q172 172, 172 118" fill="none" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="74" cy="82" r="5" fill="#C9A84C"/><circle cx="126" cy="82" r="5" fill="#C9A84C"/>
+        </svg>
+      </div>
+      <div class="app-label">Neon Effect</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- DO / DON'T -->
+<div class="section">
+  <div class="section-title">05 — Usage Rules</div>
+  <div class="var-grid">
+    <div style="padding: 24px; background: rgba(74,222,128,0.03); border: 1px solid rgba(74,222,128,0.1); border-radius: 8px;">
+      <div style="font-family: 'Syne', sans-serif; font-weight: 800; font-size: 11px; letter-spacing: 3px; color: #4ade80; margin-bottom: 16px;">✓ DO</div>
+      <div style="font-size: 13px; color: #888; line-height: 2;">
+        • Use on dark backgrounds primarily<br>
+        • Maintain clear space equal to eye-width on all sides<br>
+        • Switch to solid fill at 32px and below<br>
+        • Use the gold version as default<br>
+        • Let it breathe — don't crowd it
+      </div>
+    </div>
+    <div style="padding: 24px; background: rgba(248,113,113,0.03); border: 1px solid rgba(248,113,113,0.1); border-radius: 8px;">
+      <div style="font-family: 'Syne', sans-serif; font-weight: 800; font-size: 11px; letter-spacing: 3px; color: #f87171; margin-bottom: 16px;">✗ DON'T</div>
+      <div style="font-size: 13px; color: #888; line-height: 2;">
+        • Stretch, squash, or rotate the mark<br>
+        • Add drop shadows or outer glows (the mark IS the glow)<br>
+        • Place on busy photo backgrounds without contrast<br>
+        • Change the eye size or position<br>
+        • Redraw or approximate — always use the SVG source
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  Phantom Pharaoh · The Phantom Crown · 2026<br>
+  <span style="color:#1a1a1a;">Built by Shelley</span>
+</div>
+
+</body>
+</html>

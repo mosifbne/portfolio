@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GREEDKILLS — Palette Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#0A0A0A;color:#e0e0e0;font-family:'Space Grotesk',sans-serif;line-height:1.5;overflow-x:hidden}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#111}
+::-webkit-scrollbar-thumb{background:#C9A84C;border-radius:3px}
+
+/* ─── Header ─── */
+.site-header{position:sticky;top:0;z-index:100;background:rgba(10,10,10,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(201,168,76,.15);padding:20px 0}
+.site-header .inner{max-width:1400px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.logo{font-size:1.6rem;font-weight:700;letter-spacing:6px;color:#C9A84C;text-transform:uppercase}
+.logo span{color:#8B0000}
+.active-label{font-size:.85rem;color:#888;letter-spacing:2px;text-transform:uppercase}
+.active-label strong{color:#C9A84C}
+
+/* ─── Palette Selector ─── */
+.palette-selector{max-width:1400px;margin:0 auto;padding:32px 32px 0}
+.direction-group{margin-bottom:28px}
+.direction-title{font-size:.7rem;letter-spacing:4px;text-transform:uppercase;color:#C9A84C;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.direction-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(201,168,76,.3),transparent)}
+.palette-row{display:flex;gap:10px;flex-wrap:wrap}
+.palette-btn{cursor:pointer;border:2px solid transparent;border-radius:10px;padding:4px;background:#151515;transition:all .3s ease;display:flex;flex-direction:column;align-items:center;gap:4px}
+.palette-btn:hover{border-color:rgba(201,168,76,.4);transform:translateY(-2px)}
+.palette-btn.active{border-color:#C9A84C;box-shadow:0 0 20px rgba(201,168,76,.15)}
+.swatch-row{display:flex;border-radius:6px;overflow:hidden;height:28px}
+.swatch-row .sw{width:26px;height:28px;transition:transform .2s}
+.swatch-row .sw:hover{transform:scaleY(1.3);z-index:1}
+.palette-btn .pname{font-size:.6rem;color:#777;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+.palette-btn.active .pname{color:#C9A84C}
+
+/* ─── Main Content ─── */
+.main{max-width:1400px;margin:0 auto;padding:40px 32px 80px}
+.section-label{font-size:.65rem;letter-spacing:5px;text-transform:uppercase;color:#C9A84C;margin-bottom:8px}
+.palette-title{font-size:2rem;font-weight:700;letter-spacing:3px;margin-bottom:4px;transition:color .4s}
+.palette-subtitle{font-size:.85rem;color:#666;margin-bottom:36px;letter-spacing:1px}
+
+/* ─── Color Bar ─── */
+.color-bar{display:flex;gap:12px;margin-bottom:48px;flex-wrap:wrap}
+.color-chip{position:relative;cursor:pointer;transition:all .3s}
+.color-chip .chip-block{width:72px;height:72px;border-radius:10px;transition:all .4s ease;border:2px solid rgba(255,255,255,.05)}
+.color-chip:hover .chip-block{transform:scale(1.08);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.color-chip .chip-label{font-size:.55rem;color:#666;margin-top:4px;text-align:center;letter-spacing:1px;text-transform:uppercase;max-width:72px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.color-chip .chip-hex{font-size:.65rem;color:#999;text-align:center;font-weight:600;letter-spacing:.5px;transition:color .3s}
+.color-chip:hover .chip-hex{color:#fff}
+.color-chip .copied-msg{position:absolute;top:-22px;left:50%;transform:translateX(-50%);background:#C9A84C;color:#0A0A0A;font-size:.55rem;padding:2px 8px;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .3s;white-space:nowrap;font-weight:600}
+.color-chip .copied-msg.show{opacity:1}
+
+/* ─── Mockups Grid ─── */
+.mockups{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;align-items:start}
+
+/* ─── Album Cover ─── */
+.album-cover{aspect-ratio:1;border-radius:12px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;transition:all .5s ease}
+.album-cover .noise{position:absolute;inset:0;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none}
+.album-cover .title{font-size:1.8rem;font-weight:700;letter-spacing:8px;text-transform:uppercase;z-index:1;text-shadow:0 2px 20px rgba(0,0,0,.6);transition:color .4s}
+.album-cover .track{font-size:.7rem;letter-spacing:4px;text-transform:uppercase;z-index:1;margin-top:4px;opacity:.8;transition:color .4s}
+.album-cover .corner-mark{position:absolute;top:16px;right:16px;font-size:.5rem;letter-spacing:3px;text-transform:uppercase;opacity:.5;z-index:1;transition:color .4s}
+.album-cover .vert-text{position:absolute;left:16px;top:50%;transform:rotate(-90deg) translateX(-50%);transform-origin:left center;font-size:.45rem;letter-spacing:5px;text-transform:uppercase;opacity:.4;z-index:1;white-space:nowrap;transition:color .4s}
+.mockup-label{font-size:.55rem;letter-spacing:3px;text-transform:uppercase;color:#555;margin-bottom:8px}
+
+/* ─── Avatar ─── */
+.avatar-wrap{display:flex;flex-direction:column;align-items:center;gap:16px}
+.avatar-set{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.avatar{width:100px;height:100px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:700;letter-spacing:4px;transition:all .5s ease;position:relative;overflow:hidden}
+.avatar.lg{width:140px;height:140px;font-size:2.4rem}
+.avatar::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.1)}
+
+/* ─── Story ─── */
+.story{width:100%;max-width:260px;aspect-ratio:9/16;border-radius:16px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:20px;margin:0 auto;transition:all .5s}
+.story .story-top{z-index:1;display:flex;align-items:center;gap:8px}
+.story .story-avatar{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.3);transition:background .4s}
+.story .story-user{font-size:.6rem;letter-spacing:2px;text-transform:uppercase;opacity:.9;transition:color .4s}
+.story .story-content{z-index:1;text-align:center}
+.story .story-heading{font-size:1.4rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;transition:color .4s}
+.story .story-sub{font-size:.6rem;letter-spacing:3px;text-transform:uppercase;margin-top:6px;opacity:.7;transition:color .4s}
+.story .story-cta{z-index:1;text-align:center;padding:8px 16px;border-radius:20px;font-size:.6rem;letter-spacing:3px;text-transform:uppercase;font-weight:600;transition:all .4s;border:1px solid rgba(255,255,255,.15)}
+.story .stripe{position:absolute;z-index:0;transition:background .5s}
+.story .stripe-1{top:0;left:0;width:100%;height:35%;opacity:.6}
+.story .stripe-2{bottom:0;right:0;width:60%;height:40%;opacity:.3;border-radius:50% 0 0 0}
+
+/* ─── Merch ─── */
+.merch-wrap{display:flex;flex-direction:column;align-items:center}
+.tshirt-container{position:relative;width:240px;height:280px}
+.tshirt{position:absolute;inset:0;clip-path:polygon(30% 0%, 0% 12%, 0% 18%, 15% 18%, 15% 100%, 85% 100%, 85% 18%, 100% 18%, 100% 12%, 70% 0%, 55% 5%, 45% 5%);transition:background .5s;display:flex;align-items:center;justify-content:center}
+.tshirt .tshirt-design{position:absolute;top:35%;left:50%;transform:translate(-50%,-50%);text-align:center;width:60%}
+.tshirt .tshirt-design .gk{font-size:2rem;font-weight:700;letter-spacing:6px;transition:color .4s}
+.tshirt .tshirt-design .sub{font-size:.4rem;letter-spacing:4px;text-transform:uppercase;margin-top:2px;opacity:.7;transition:color .4s}
+.tshirt-shadow{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);width:180px;height:12px;background:radial-gradient(ellipse,rgba(0,0,0,.3),transparent);border-radius:50%}
+
+/* ─── Spotify Bar ─── */
+.spotify-bar{border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:14px;transition:all .5s;border:1px solid rgba(255,255,255,.05)}
+.spotify-bar .sp-art{width:48px;height:48px;border-radius:6px;flex-shrink:0;transition:background .5s}
+.spotify-bar .sp-info{flex:1;min-width:0}
+.spotify-bar .sp-title{font-size:.8rem;font-weight:600;letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .4s}
+.spotify-bar .sp-artist{font-size:.6rem;letter-spacing:2px;text-transform:uppercase;opacity:.6;transition:color .4s}
+.spotify-bar .sp-progress{width:100%;height:3px;border-radius:2px;margin-top:8px;position:relative;overflow:hidden;transition:background .4s}
+.spotify-bar .sp-progress-fill{position:absolute;left:0;top:0;height:100%;width:62%;border-radius:2px;transition:background .4s}
+.spotify-bar .sp-controls{display:flex;gap:12px;align-items:center;flex-shrink:0}
+.spotify-bar .sp-btn{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s}
+.spotify-bar .sp-btn:hover{transform:scale(1.1)}
+.spotify-bar .sp-btn.play{width:38px;height:38px}
+.sp-btn svg{width:14px;height:14px;transition:fill .4s}
+
+/* ─── Transitions ─── */
+.fade-section{opacity:0;transform:translateY(20px);animation:fadeUp .5s ease forwards}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+
+/* ─── Responsive ─── */
+@media(max-width:768px){
+  .site-header .inner{flex-direction:column;text-align:center}
+  .main{padding:24px 16px 60px}
+  .palette-selector{padding:20px 16px 0}
+  .mockups{grid-template-columns:1fr}
+  .album-cover .title{font-size:1.2rem;letter-spacing:4px}
+  .story{max-width:220px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header class="site-header">
+  <div class="inner">
+    <div class="logo">GREED<span>KILLS</span></div>
+    <div class="active-label">Active: <strong id="headerPaletteName">Midas Touch</strong></div>
+  </div>
+</header>
+
+<!-- ═══ PALETTE SELECTOR ═══ -->
+<nav class="palette-selector" id="paletteSelector"></nav>
+
+<!-- ═══ MAIN CONTENT ═══ -->
+<main class="main" id="mainContent"></main>
+
+<script>
+// ─── DATA ───
+const DIRECTIONS = [
+  { name: 'Luxury Rot', id: 'luxury-rot', palettes: [
+    { id: 'midas-touch', name: 'Midas Touch', pnum: 1, colors: [
+      { hex: '#0A0A0A', label: 'Void Black' },
+      { hex: '#C9A84C', label: 'Pharaoh Gold' },
+      { hex: '#8B0000', label: 'Blood Burgundy' },
+      { hex: '#2C1810', label: 'Decayed Leather' },
+      { hex: '#F5E6C8', label: 'Cracked Ivory' },
+      { hex: '#4A3728', label: 'Tarnished Bronze' }
+    ]},
+    { id: 'melting-crown', name: 'Melting Crown', pnum: 2, colors: [
+      { hex: '#0D0D0D', label: 'Obsidian' },
+      { hex: '#D4AF37', label: 'Molten Gold' },
+      { hex: '#660033', label: 'Bruised Wine' },
+      { hex: '#1A0F00', label: 'Burnt Umber' },
+      { hex: '#E8D5B7', label: 'Aged Parchment' },
+      { hex: '#8B7355', label: 'Eroded Brass' }
+    ]}
+  ]},
+  { name: 'Street Sermon', id: 'street-sermon', palettes: [
+    { id: 'wheat-paste', name: 'Wheat Paste', pnum: 3, colors: [
+      { hex: '#0A0A0A', label: 'Night Wall' },
+      { hex: '#FF3333', label: 'Alarm Red' },
+      { hex: '#FFFFFF', label: 'Raw White' },
+      { hex: '#F5F0E6', label: 'Torn Cream' },
+      { hex: '#333333', label: 'Concrete' },
+      { hex: '#FF6B35', label: 'Spray Orange' }
+    ]},
+    { id: 'punk-flyer', name: 'Punk Flyer', pnum: 4, colors: [
+      { hex: '#0A0A0A', label: 'Xerox Black' },
+      { hex: '#FF0055', label: 'Hot Pink' },
+      { hex: '#FFFF00', label: 'Safety Yellow' },
+      { hex: '#FFFFFF', label: 'Paper White' },
+      { hex: '#222222', label: 'Photocopy Grey' },
+      { hex: '#00FF88', label: 'Marker Green' }
+    ]}
+  ]},
+  { name: 'Corporate Corruption', id: 'corporate-corruption', palettes: [
+    { id: 'annual-report', name: 'Annual Report', pnum: 5, colors: [
+      { hex: '#FFFFFF', label: 'Boardroom White' },
+      { hex: '#0A0A0A', label: 'Quarterly Black' },
+      { hex: '#0066FF', label: 'Corporate Blue' },
+      { hex: '#E5E5E5', label: 'Grey Suit' },
+      { hex: '#FF0000', label: 'Loss Red' },
+      { hex: '#00CC66', label: 'Gain Green' }
+    ]},
+    { id: 'insider-trading', name: 'Insider Trading', pnum: 6, colors: [
+      { hex: '#0A0A0A', label: 'Dark Pool' },
+      { hex: '#00FFFF', label: 'Data Cyan' },
+      { hex: '#FF0066', label: 'Glitch Magenta' },
+      { hex: '#1A1A2E', label: 'Deep Navy' },
+      { hex: '#E0E0E0', label: 'Terminal Grey' },
+      { hex: '#FFD700', label: 'Golden Parachute' }
+    ]}
+  ]},
+  { name: 'Toxic / Chemical', id: 'toxic-chemical', palettes: [
+    { id: 'hazmat', name: 'Hazmat', pnum: 7, colors: [
+      { hex: '#0A0A0A', label: 'Containment Black' },
+      { hex: '#39FF14', label: 'Toxic Green' },
+      { hex: '#FFE700', label: 'Hazard Yellow' },
+      { hex: '#FF0000', label: 'Danger Red' },
+      { hex: '#1A1A1A', label: 'Bunker Grey' },
+      { hex: '#00FF88', label: 'Radiation Glow' }
+    ]},
+    { id: 'acid-rain', name: 'Acid Rain', pnum: 8, colors: [
+      { hex: '#0D0D0D', label: 'Storm Black' },
+      { hex: '#BFFF00', label: 'Acid Lime' },
+      { hex: '#FF00FF', label: 'Chemical Magenta' },
+      { hex: '#001A00', label: 'Deep Forest' },
+      { hex: '#C0C0C0', label: 'Mercury Silver' },
+      { hex: '#FF6600', label: 'Warning Amber' }
+    ]}
+  ]},
+  { name: "Pharaoh's Tomb", id: 'pharaohs-tomb', palettes: [
+    { id: 'tomb-gold', name: 'Tomb Gold', pnum: 9, colors: [
+      { hex: '#0A0A0A', label: 'Burial Black' },
+      { hex: '#C9A84C', label: 'Dynasty Gold' },
+      { hex: '#006D6F', label: 'Nile Teal' },
+      { hex: '#D4A84B', label: 'Desert Sand' },
+      { hex: '#1A0F2E', label: 'Midnight Lapis' },
+      { hex: '#8B6914', label: 'Scarab Bronze' }
+    ]},
+    { id: 'afterlife', name: 'Afterlife', pnum: 10, colors: [
+      { hex: '#0D0D0D', label: 'Underworld' },
+      { hex: '#E8C547', label: 'Sun Disk' },
+      { hex: '#2D5F5D', label: 'Papyrus Teal' },
+      { hex: '#4A0E4E', label: 'Royal Purple' },
+      { hex: '#C19A6B', label: 'Sandstone' },
+      { hex: '#1B3A4B', label: 'Deep Waters' }
+    ]}
+  ]}
+];
+
+const TRACKS = ['GOLDEN NOOSE','EMPIRE DECAY','BURN THE RECEIPT','PLASTIC THRONE','DIVIDEND OF PAIN',
+  'SILK CAGE','CONCRETE PRAYER','NEON SERMON','MARKET CRASH','PHARAOH COMPLEX'];
+
+let activePalette = DIRECTIONS[0].palettes[0];
+
+// ─── Helpers ───
+function hexToRgb(hex) {
+  const r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+  return {r,g,b};
+}
+function luminance(hex) {
+  const {r,g,b} = hexToRgb(hex);
+  return (0.299*r + 0.587*g + 0.114*b) / 255;
+}
+function textOn(hex) { return luminance(hex) > 0.55 ? '#0A0A0A' : '#F5F5F5'; }
+function c(i) { return activePalette.colors[i % activePalette.colors.length].hex; }
+
+function copyHex(hex, el) {
+  navigator.clipboard.writeText(hex).catch(()=>{});
+  const msg = el.querySelector('.copied-msg');
+  if (msg) { msg.classList.add('show'); setTimeout(()=>msg.classList.remove('show'), 1200); }
+}
+
+// ─── Build Selector ───
+function buildSelector() {
+  const nav = document.getElementById('paletteSelector');
+  nav.innerHTML = '';
+  DIRECTIONS.forEach(dir => {
+    const grp = document.createElement('div');
+    grp.className = 'direction-group';
+    grp.innerHTML = `<div class="direction-title">${dir.name}</div>`;
+    const row = document.createElement('div');
+    row.className = 'palette-row';
+    dir.palettes.forEach(p => {
+      const btn = document.createElement('div');
+      btn.className = 'palette-btn' + (p.id === activePalette.id ? ' active' : '');
+      btn.dataset.id = p.id;
+      btn.innerHTML = `<div class="swatch-row">${p.colors.map(c=>`<div class="sw" style="background:${c.hex}"></div>`).join('')}</div><div class="pname">${p.name}</div>`;
+      btn.addEventListener('click', () => selectPalette(p.id));
+      row.appendChild(btn);
+    });
+    grp.appendChild(row);
+    nav.appendChild(grp);
+  });
+}
+
+function findPalette(id) {
+  for (const d of DIRECTIONS) for (const p of d.palettes) if (p.id === id) return { dir: d, palette: p };
+  return null;
+}
+
+function selectPalette(id) {
+  const found = findPalette(id);
+  if (!found) return;
+  activePalette = found.palette;
+  document.querySelectorAll('.palette-btn').forEach(b => b.classList.toggle('active', b.dataset.id === id));
+  document.getElementById('headerPaletteName').textContent = activePalette.name;
+  renderMain(found.dir);
+}
+
+// ─── SVG Icons ───
+const icons = {
+  prev: `<svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>`,
+  play: `<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`,
+  next: `<svg viewBox="0 0 24 24"><path d="M16 18h2V6h-2zM6 18l8.5-6L6 6z"/></svg>`
+};
+
+// ─── Render Main ───
+function renderMain(dir) {
+  const main = document.getElementById('mainContent');
+  const p = activePalette;
+  const trackName = TRACKS[p.pnum - 1] || 'GOLDEN NOOSE';
+
+  main.innerHTML = `
+    <div class="fade-section">
+      <div class="section-label">${dir.name} — Palette ${p.pnum}</div>
+      <div class="palette-title" style="color:${c(1)}">${p.name}</div>
+      <div class="palette-subtitle">Brand palette exploration for GREEDKILLS</div>
+
+      <!-- Color Bar -->
+      <div class="color-bar">
+        ${p.colors.map((col,i)=>`
+          <div class="color-chip" onclick="copyHex('${col.hex}',this)">
+            <div class="chip-block" style="background:${col.hex}"></div>
+            <div class="chip-hex">${col.hex}</div>
+            <div class="chip-label">${col.label}</div>
+            <div class="copied-msg">COPIED</div>
+          </div>
+        `).join('')}
+      </div>
+
+      <!-- Mockups -->
+      <div class="mockups">
+
+        <!-- 1. Album Cover -->
+        <div>
+          <div class="mockup-label">Album Cover</div>
+          <div class="album-cover" style="background:linear-gradient(145deg, ${c(0)} 0%, ${c(3)} 40%, ${c(2)} 70%, ${c(5)} 100%)">
+            <div class="noise"></div>
+            <div class="vert-text" style="color:${c(4)}">GREEDKILLS — ${new Date().getFullYear()}</div>
+            <div class="corner-mark" style="color:${c(1)}">GK-${String(p.pnum).padStart(2,'0')}</div>
+            <div class="title" style="color:${c(1)}">${trackName}</div>
+            <div class="track" style="color:${c(4)}">GREEDKILLS</div>
+          </div>
+        </div>
+
+        <!-- 2. Social Avatar -->
+        <div>
+          <div class="mockup-label">Social Avatars</div>
+          <div class="avatar-wrap">
+            <div class="avatar lg" style="background:linear-gradient(135deg,${c(2)},${c(1)});color:${textOn(c(2))}">GK</div>
+            <div class="avatar-set">
+              <div class="avatar" style="background:${c(0)};color:${c(1)};border:2px solid ${c(1)}">GK</div>
+              <div class="avatar" style="background:${c(1)};color:${textOn(c(1))}">GK</div>
+              <div class="avatar" style="background:linear-gradient(135deg,${c(5)},${c(3)});color:${c(4)}">GK</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Instagram Story -->
+        <div>
+          <div class="mockup-label">Instagram Story</div>
+          <div class="story" style="background:linear-gradient(180deg,${c(0)} 0%,${c(3)} 100%)">
+            <div class="stripe stripe-1" style="background:linear-gradient(135deg,${c(2)}88,transparent)"></div>
+            <div class="stripe stripe-2" style="background:${c(5)}44"></div>
+            <div class="story-top">
+              <div class="story-avatar" style="background:${c(1)}"></div>
+              <div class="story-user" style="color:${c(4)}">@greedkills</div>
+            </div>
+            <div class="story-content">
+              <div class="story-heading" style="color:${c(1)}">${trackName}</div>
+              <div class="story-sub" style="color:${c(4)}">OUT NOW — STREAM EVERYWHERE</div>
+            </div>
+            <div class="story-cta" style="background:${c(1)};color:${textOn(c(1))};border-color:${c(1)}">LISTEN NOW</div>
+          </div>
+        </div>
+
+        <!-- 4. Merch -->
+        <div>
+          <div class="mockup-label">Merch Mockup</div>
+          <div class="merch-wrap">
+            <div class="tshirt-container">
+              <div class="tshirt" style="background:${c(0)}">
+                <div class="tshirt-design">
+                  <div class="gk" style="color:${c(1)}">GK</div>
+                  <div class="sub" style="color:${c(4)}">GREED KILLS</div>
+                  <div style="width:60%;height:1px;background:${c(2)};margin:6px auto;"></div>
+                  <div class="sub" style="color:${c(5)};font-size:.35rem">${trackName}</div>
+                </div>
+              </div>
+              <div class="tshirt-shadow"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Spotify Player Bar -->
+        <div style="grid-column:1/-1">
+          <div class="mockup-label">Spotify Player Bar</div>
+          <div class="spotify-bar" style="background:${c(0)};border-color:${c(5)}22">
+            <div class="sp-art" style="background:linear-gradient(135deg,${c(2)},${c(1)})"></div>
+            <div class="sp-info">
+              <div class="sp-title" style="color:${c(4)}">${trackName}</div>
+              <div class="sp-artist" style="color:${c(5)}">GREEDKILLS</div>
+              <div class="sp-progress" style="background:${c(5)}33">
+                <div class="sp-progress-fill" style="background:${c(1)}"></div>
+              </div>
+            </div>
+            <div class="sp-controls">
+              <div class="sp-btn" style="fill:${c(4)}">${icons.prev}</div>
+              <div class="sp-btn play" style="background:${c(1)};fill:${textOn(c(1))}">${icons.play}</div>
+              <div class="sp-btn" style="fill:${c(4)}">${icons.next}</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  `;
+}
+
+// ─── Init ───
+buildSelector();
+const initFound = findPalette(activePalette.id);
+if (initFound) renderMain(initFound.dir);
+</script>
+</body>
+</html>

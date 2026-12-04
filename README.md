@@ -19,6 +19,7 @@ An interactive portfolio résumé that looks like a desktop: warm paper, ink tex
 | `public/site.js` | Window opening, stacking, dragging and closing |
 | `public/runner.js` | The Paper Route game and leaderboard client |
 | `worker/index.js` | Cloudflare Worker that serves the site and the `/api/runner` leaderboard |
+| `static/lab/` | **The Lab** at `/lab/`: side-project tools, brand work and artist sites, served as Cloudflare static assets (`[assets]` in `wrangler.toml`). Linked from Selected work. |
 | `drizzle/0000_leaderboard.sql` | D1 table for scores |
 | `scripts/build.mjs` | Bundles the site into `dist/server/index.js` |
 | `scripts/dev.mjs` | Local preview with Node's built-in SQLite standing in for D1 |

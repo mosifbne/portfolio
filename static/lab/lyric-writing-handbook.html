@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LYRIC WRITING HANDBOOK — Greedkills</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Special+Elite&family=Caveat:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #0A0A0A;
+            color: #E5E5E5;
+            font-family: 'Special Elite', serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        /* Film grain overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,.03) 2px, rgba(255,255,255,.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(255,255,255,.03) 2px, rgba(255,255,255,.03) 4px);
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: 9999;
+            animation: grain 8s steps(10) infinite;
+        }
+        
+        @keyframes grain {
+            0%, 100% { transform: translate(0, 0); }
+            10% { transform: translate(-5%, -10%); }
+            20% { transform: translate(-15%, 5%); }
+            30% { transform: translate(7%, -25%); }
+            40% { transform: translate(-5%, 25%); }
+            50% { transform: translate(-15%, 10%); }
+            60% { transform: translate(15%, 0%); }
+            70% { transform: translate(0%, 15%); }
+            80% { transform: translate(3%, 25%); }
+            90% { transform: translate(-10%, 10%); }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            position: relative;
+        }
+        
+        /* Xerox texture overlay */
+        .xerox-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255,255,255,0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(0,0,0,0.4) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(255,255,255,0.02) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 80px;
+            transform: rotate(-0.8deg);
+            position: relative;
+            padding: 40px;
+            background: rgba(20, 20, 20, 0.5);
+            border: 3px solid #C9A84C;
+            box-shadow: 8px 8px 0 rgba(201, 168, 76, 0.2);
+        }
+        
+        .crown-svg {
+            margin: 0 auto 20px;
+            display: block;
+            filter: drop-shadow(0 0 20px rgba(201, 168, 76, 0.4));
+            animation: flicker 4s infinite;
+        }
+        
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.88; }
+        }
+        
+        h1 {
+            font-family: 'Permanent Marker', cursive;
+            font-weight: 800;
+            font-size: 3.8rem;
+            color: #C9A84C;
+            letter-spacing: -2px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+        
+        .subtitle {
+            font-family: 'Caveat', cursive;
+            font-style: italic;
+            font-size: 1.3rem;
+            color: #999;
+            letter-spacing: 0.5px;
+            margin-top: 10px;
+        }
+        
+        .divider {
+            width: 100%;
+            height: 3px;
+            background: #C9A84C;
+            margin: 60px 0;
+            transform: rotate(-0.3deg);
+            box-shadow: 0 0 10px rgba(201, 168, 76, 0.5);
+        }
+        
+        /* Technique Sections */
+        .technique {
+            margin-bottom: 70px;
+            padding: 40px;
+            background: rgba(20, 20, 20, 0.6);
+            border: 2px solid rgba(201, 168, 76, 0.3);
+            position: relative;
+            backdrop-filter: blur(5px);
+        }
+        
+        .technique:nth-child(odd) {
+            transform: rotate(-0.7deg);
+            border-left: 5px solid #C9A84C;
+        }
+        
+        .technique:nth-child(even) {
+            transform: rotate(0.6deg);
+            border-right: 5px solid #C9A84C;
+        }
+        
+        /* Torn paper effect */
+        .technique::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 10px,
+                #0A0A0A 10px,
+                #0A0A0A 15px
+            );
+        }
+        
+        /* Stamp numbers */
+        .technique-number {
+            position: absolute;
+            top: -20px;
+            right: 40px;
+            background: #C9A84C;
+            color: #0A0A0A;
+            padding: 10px 25px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            font-size: 1.4rem;
+            letter-spacing: 3px;
+            transform: rotate(4deg);
+            border: 3px dashed #0A0A0A;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+        }
+        
+        h2 {
+            font-family: 'Permanent Marker', cursive;
+            font-weight: 700;
+            font-size: 2.2rem;
+            color: #C9A84C;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #C9A84C;
+            transform: rotate(-0.8deg);
+        }
+        
+        h3 {
+            font-family: 'Permanent Marker', cursive;
+            font-weight: 600;
+            font-size: 1.8rem;
+            color: #E5E5E5;
+            margin: 40px 0 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: #CCC;
+            line-height: 1.8;
+        }
+        
+        strong {
+            color: #C9A84C;
+            font-weight: 600;
+        }
+        
+        /* Pull Quotes - Big Impact Lyrics */
+        .lyric-example {
+            background: #000;
+            border-left: 8px solid #C9A84C;
+            padding: 35px 40px;
+            margin: 35px 0;
+            position: relative;
+            transform: rotate(-0.4deg);
+            box-shadow: 6px 6px 0 rgba(201, 168, 76, 0.15);
+        }
+        
+        .lyric-example::before {
+            content: '\201C';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 8rem;
+            color: rgba(201, 168, 76, 0.2);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+        
+        .example-label {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+        
+        .example-text {
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            color: #E5E5E5;
+            line-height: 1.6;
+            margin: 8px 0;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .lyric-example.direct .example-text {
+            color: #999;
+            text-decoration: line-through;
+            text-decoration-thickness: 2px;
+            text-decoration-color: #C9A84C;
+        }
+        
+        .lyric-example.poetic .example-text {
+            color: #C9A84C;
+            font-weight: 600;
+            font-size: 1.7rem;
+        }
+        
+        /* Lists */
+        ul {
+            margin: 20px 0 20px 30px;
+            list-style: none;
+        }
+        
+        ul li {
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 30px;
+            color: #CCC;
+            font-size: 1.05rem;
+        }
+        
+        ul li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: #C9A84C;
+            font-size: 1rem;
+        }
+        
+        /* Callout boxes with tape effect */
+        .callout {
+            background: rgba(201, 168, 76, 0.1);
+            border: 2px solid #C9A84C;
+            padding: 25px 30px;
+            margin: 30px 0;
+            position: relative;
+            transform: rotate(0.5deg);
+        }
+        
+        .callout::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 80px;
+            height: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+        
+        .callout-title {
+            font-family: 'Permanent Marker', cursive;
+            font-weight: 700;
+            color: #C9A84C;
+            text-transform: uppercase;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+        
+        .callout p {
+            color: #E5E5E5;
+            font-size: 1.05rem;
+            margin: 0;
+        }
+        
+        /* Exercise section - field journal style */
+        .exercise {
+            background: rgba(201, 168, 76, 0.05);
+            border: 3px dashed #C9A84C;
+            padding: 40px;
+            margin: 50px 0;
+            transform: rotate(-0.5deg);
+            position: relative;
+        }
+        
+        .exercise-stamp {
+            position: absolute;
+            top: -25px;
+            left: 30px;
+            background: #C9A84C;
+            color: #0A0A0A;
+            padding: 8px 20px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            transform: rotate(-3deg);
+            border: 3px solid #0A0A0A;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+        }
+        
+        .exercise h3 {
+            color: #C9A84C;
+            margin-top: 0;
+        }
+        
+        .exercise-steps {
+            background: #000;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 4px solid #C9A84C;
+        }
+        
+        .exercise-steps ol {
+            margin-left: 20px;
+            counter-reset: item;
+            list-style: none;
+        }
+        
+        .exercise-steps li {
+            counter-increment: item;
+            margin-bottom: 15px;
+            padding-left: 15px;
+            color: #DDD;
+            position: relative;
+        }
+        
+        .exercise-steps li::before {
+            content: counter(item) ". ";
+            color: #C9A84C;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        /* Artist Cards */
+        .artist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .artist-card {
+            background: #000;
+            border: 2px solid rgba(201, 168, 76, 0.4);
+            padding: 25px;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .artist-card:nth-child(1) { transform: rotate(-1.2deg); }
+        .artist-card:nth-child(2) { transform: rotate(0.8deg); }
+        .artist-card:nth-child(3) { transform: rotate(-0.5deg); }
+        .artist-card:nth-child(4) { transform: rotate(1deg); }
+        .artist-card:nth-child(5) { transform: rotate(-0.7deg); }
+        .artist-card:nth-child(6) { transform: rotate(0.6deg); }
+        
+        .artist-card:hover {
+            transform: rotate(0deg) scale(1.05);
+            box-shadow: 0 8px 20px rgba(201, 168, 76, 0.3);
+            border-color: #C9A84C;
+        }
+        
+        .artist-name {
+            font-family: 'Permanent Marker', cursive;
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: #C9A84C;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        
+        .artist-focus {
+            font-family: 'Special Elite', serif;
+            font-size: 0.95rem;
+            color: #AAA;
+            line-height: 1.6;
+        }
+        
+        .artist-focus::before {
+            content: '▸ ';
+            color: #C9A84C;
+        }
+        
+        /* Checklist - tactile style */
+        .checklist {
+            background: rgba(20, 20, 20, 0.8);
+            border: 3px solid #C9A84C;
+            padding: 35px;
+            margin: 40px 0;
+            transform: rotate(0.4deg);
+            box-shadow: 8px 8px 0 rgba(201, 168, 76, 0.15);
+        }
+        
+        .checklist h3 {
+            margin-top: 0;
+            color: #C9A84C;
+        }
+        
+        .checklist ul {
+            margin-left: 0;
+        }
+        
+        .checklist li {
+            padding: 15px;
+            padding-left: 50px;
+            margin-bottom: 12px;
+            background: rgba(201, 168, 76, 0.05);
+            border-left: 4px solid #C9A84C;
+            position: relative;
+            font-size: 1.1rem;
+            color: #E5E5E5;
+        }
+        
+        .checklist li::before {
+            content: '☐';
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: #C9A84C;
+        }
+        
+        /* Template section */
+        .template {
+            background: #000;
+            border: 2px solid #C9A84C;
+            padding: 30px;
+            margin: 30px 0;
+            font-family: 'Courier New', monospace;
+            transform: rotate(-0.3deg);
+            box-shadow: 6px 6px 0 rgba(201, 168, 76, 0.1);
+        }
+        
+        .template-line {
+            margin: 15px 0;
+            color: #999;
+            font-size: 1rem;
+            line-height: 2;
+            border-bottom: 1px dashed rgba(201, 168, 76, 0.3);
+            padding-bottom: 8px;
+        }
+        
+        .template-line strong {
+            color: #C9A84C;
+            display: inline-block;
+            min-width: 150px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 80px;
+            padding: 40px;
+            border-top: 2px solid rgba(201, 168, 76, 0.3);
+            color: #666;
+            font-size: 0.9rem;
+            transform: rotate(-0.2deg);
+        }
+        
+        /* Core problem section */
+        .core-problem {
+            background: rgba(201, 168, 76, 0.08);
+            border: 4px solid #C9A84C;
+            padding: 40px;
+            margin: 50px 0;
+            transform: rotate(-0.9deg);
+            box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.5);
+        }
+        
+        .core-problem h2 {
+            color: #C9A84C;
+            font-size: 2.5rem;
+        }
+        
+        .comparison {
+            margin: 30px 0;
+        }
+        
+        .intro-text {
+            font-size: 1.2rem;
+            color: #E5E5E5;
+            margin-bottom: 30px;
+            line-height: 1.9;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 20px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .artist-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .technique-number {
+                top: -15px;
+                right: 20px;
+                padding: 8px 15px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="xerox-overlay"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <svg class="crown-svg" width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" style="stop-color:#F4E5B5;stop-opacity:1" />
+                        <stop offset="50%" style="stop-color:#C9A84C;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#8B7536;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <path d="M 50 15 L 60 40 L 85 35 L 65 55 L 75 80 L 50 65 L 25 80 L 35 55 L 15 35 L 40 40 Z" 
+                      fill="url(#goldGrad)" 
+                      stroke="#C9A84C" 
+                      stroke-width="2"/>
+                <circle cx="50" cy="50" r="8" fill="#C9A84C"/>
+            </svg>
+            <h1>LYRIC WRITING<br>HANDBOOK</h1>
+            <div class="subtitle">Greedkills — Personal Reference</div>
+        </div>
+        
+        <!-- Core Problem -->
+        <div class="core-problem">
+            <h2>The Core Problem: Telling vs Showing</h2>
+            <p class="intro-text">
+                Direct lyrics describe what happened. Poetic lyrics make the listener <strong>feel</strong> what happened. 
+                You're writing journal entries instead of painting pictures.
+            </p>
+            
+            <div class="comparison">
+                <div class="lyric-example direct">
+                    <div class="example-label">Direct (telling):</div>
+                    <div class="example-text">"I was sad when you left me"</div>
+                </div>
+                
+                <div class="lyric-example poetic">
+                    <div class="example-label">Poetic (showing):</div>
+                    <div class="example-text">"The door closed and the room forgot your name"</div>
+                </div>
+            </div>
+            
+            <p style="margin-top: 30px; font-size: 1.15rem; color: #E5E5E5;">
+                Same emotion. But the second one makes the listener <em>feel</em> it instead of being <em>told</em> it.
+            </p>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <!-- Technique 1 -->
+        <div class="technique">
+            <div class="technique-number">01</div>
+            <h2>Object Substitution</h2>
+            <p>
+                Replace the emotion with a physical thing that carries the same weight.
+            </p>
+            <ul>
+                <li>Don't say "I'm lonely" → say "the second coffee cup stays in the cupboard"</li>
+                <li>Don't say "I miss you" → say "your side of the bed's still cold"</li>
+                <li>Don't say "I'm broke" → say "the fridge hums louder when it's empty"</li>
+            </ul>
+            <div class="callout">
+                <div class="callout-title">Rule:</div>
+                <p>If your line names the emotion, rewrite it as something you can <strong>see, touch, hear, or taste.</strong></p>
+            </div>
+        </div>
+        
+        <!-- Technique 2 -->
+        <div class="technique">
+            <div class="technique-number">02</div>
+            <h2>Speak to Things That Can't Answer</h2>
+            <p>
+                Address the moon, the city, a bottle, a mirror, a ceiling fan. It forces you out of literal mode.
+            </p>
+            <div class="lyric-example poetic" style="margin: 30px 0;">
+                <div class="example-text">"Tell me, ceiling fan — how many nights you watched me stare at nothing?"</div>
+            </div>
+            <div class="lyric-example poetic">
+                <div class="example-text">"This city kept my secrets better than you did."</div>
+            </div>
+            <p style="margin-top: 25px;">
+                This works because it implies the emotion without stating it.
+            </p>
+        </div>
+        
+        <!-- Technique 3 -->
+        <div class="technique">
+            <div class="technique-number">03</div>
+            <h2>The "As If" Trick</h2>
+            <p>
+                Take your literal line and add "as if" or "like" to force a metaphor.
+            </p>
+            <ul>
+                <li>"I kept going" → "I kept going like a car with no dashboard lights"</li>
+                <li>"She lied to me" → "Her words dressed up like truth and walked right in"</li>
+                <li>"I was angry" → "I burned like a house nobody called the fire department for"</li>
+            </ul>
+            <div class="callout">
+                <div class="callout-title">Drill:</div>
+                <p>Take any 5 lines from a song you've written. Add "like" or "as if" to each one. Pick the best.</p>
+            </div>
+        </div>
+        
+        <!-- Technique 4 -->
+        <div class="technique">
+            <div class="technique-number">04</div>
+            <h2>Zoom Into One Tiny Detail</h2>
+            <p>
+                The more specific you get, the more universal it feels. <strong>(Paradox of specificity.)</strong>
+            </p>
+            <ul>
+                <li>Don't say "the party was wild" → say "champagne on the speaker cone"</li>
+                <li>Don't say "we grew apart" → say "you stopped stealing chips off my plate"</li>
+                <li>Don't say "I was wasted" → say "the floor tiles counted my breaths"</li>
+            </ul>
+            <div class="callout">
+                <div class="callout-title">Rule:</div>
+                <p>If you can picture it as a single camera shot, it's specific enough.</p>
+            </div>
+        </div>
+        
+        <!-- Technique 5 -->
+        <div class="technique">
+            <div class="technique-number">05</div>
+            <h2>Flip the Perspective</h2>
+            <p>
+                Write from the POV of something other than yourself — the room, the drug, the city, the ex's new partner, time itself.
+            </p>
+            <ul>
+                <li>Instead of "I wasted years" → write as <strong>Time:</strong> "He kept handing me his best hours and I spent them on nothing"</li>
+                <li>Instead of "drugs ruined me" → write as <strong>the substance:</strong> "He came back every night like I was the only one who understood"</li>
+                <li>Instead of "she moved on" → write from <strong>the new guy's POV:</strong> "She still flinches when I hold her the way you did"</li>
+            </ul>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <!-- Daily Exercise -->
+        <div class="exercise">
+            <div class="exercise-stamp">DAILY DRILL</div>
+            <h3>Daily Exercise (10 minutes)</h3>
+            <p>Pick <strong>ONE</strong> emotion. Write it four ways:</p>
+            <div class="exercise-steps">
+                <ol>
+                    <li><strong>As a weather event</strong> — "My anger was..."</li>
+                    <li><strong>As a room</strong> — "This grief looks like a room where..."</li>
+                    <li><strong>As a body sensation</strong> — "Betrayal tastes like..."</li>
+                    <li><strong>As a conversation with an object</strong> — talk to your phone, a mirror, a clock</li>
+                </ol>
+            </div>
+            <p style="margin-top: 25px; font-size: 1.1rem; color: #C9A84C;">
+                <strong>Do this every day for a week and your writing will shift hard.</strong>
+            </p>
+        </div>
+        
+        <!-- Artists to Study -->
+        <div class="technique">
+            <h2>Artists to Study</h2>
+            <p style="margin-bottom: 35px;">Learn from how they transform emotion into imagery:</p>
+            
+            <div class="artist-grid">
+                <div class="artist-card">
+                    <div class="artist-name">André 3000</div>
+                    <div class="artist-focus">Unexpected metaphor — connects things nobody else would</div>
+                </div>
+                
+                <div class="artist-card">
+                    <div class="artist-name">Frank Ocean</div>
+                    <div class="artist-focus">Zoom-in specificity — tiny details that gut-punch</div>
+                </div>
+                
+                <div class="artist-card">
+                    <div class="artist-name">Kendrick Lamar</div>
+                    <div class="artist-focus">Perspective flipping — DUCKWORTH, u, MOTHER</div>
+                </div>
+                
+                <div class="artist-card">
+                    <div class="artist-name">Björk</div>
+                    <div class="artist-focus">Writes from POV of nature/machines</div>
+                </div>
+                
+                <div class="artist-card">
+                    <div class="artist-name">Leonard Cohen</div>
+                    <div class="artist-focus">Every single line is an image</div>
+                </div>
+                
+                <div class="artist-card">
+                    <div class="artist-name">Sade</div>
+                    <div class="artist-focus">Simple words, poetic construction</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <!-- Checklist -->
+        <div class="checklist">
+            <h3>Quick Reference Checklist</h3>
+            <p style="margin-bottom: 25px; color: #AAA;">Before finishing a verse, ask:</p>
+            <ul>
+                <li>Can the listener see what I'm describing?</li>
+                <li>Did I name the emotion? (If yes, rewrite it)</li>
+                <li>Is there at least one image that's specific enough to photograph?</li>
+                <li>Would this line work if someone else's name was in it? (If yes, it's too generic)</li>
+                <li>Did I surprise myself with at least one line?</li>
+            </ul>
+        </div>
+        
+        <!-- Template -->
+        <div class="technique">
+            <h2>My Rewrites & Exercises</h2>
+            <p style="margin-bottom: 30px;">Use this template to practice:</p>
+            
+            <div class="template">
+                <div class="template-line"><strong>Date:</strong> _______________________</div>
+                <div class="template-line"><strong>Emotion:</strong> _______________________</div>
+                <div class="template-line"><strong>Literal version:</strong> _______________________</div>
+                <div class="template-line"><strong>Rewrite 1 (object):</strong> _______________________</div>
+                <div class="template-line"><strong>Rewrite 2 (as if):</strong> _______________________</div>
+                <div class="template-line"><strong>Rewrite 3 (detail):</strong> _______________________</div>
+                <div class="template-line"><strong>Rewrite 4 (flipped POV):</strong> _______________________</div>
+                <div class="template-line"><strong>Best line:</strong> _______________________</div>
+            </div>
+            
+            <p style="margin-top: 30px; font-family: 'Courier New', monospace; color: #C9A84C; font-size: 1.1rem;">
+                Started: June 2026
+            </p>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 15px; opacity: 0.4;">
+                <path d="M 50 15 L 60 40 L 85 35 L 65 55 L 75 80 L 50 65 L 25 80 L 35 55 L 15 35 L 40 40 Z" 
+                      fill="#C9A84C" 
+                      stroke="#C9A84C" 
+                      stroke-width="2"/>
+                <circle cx="50" cy="50" r="8" fill="#C9A84C"/>
+            </svg>
+            <div>GREEDKILLS — LYRIC WRITING HANDBOOK</div>
+            <div style="margin-top: 10px; font-size: 0.85rem;">Personal reference for crafting poetic lyrics</div>
+        </div>
+    </div>
+</body>
+</html>

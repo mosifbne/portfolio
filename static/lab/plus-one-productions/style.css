@@ -1,0 +1,677 @@
+/* ==========================================================
+   PLUS ONE PRODUCTIONS — DIY / ZINE / COLLAGE AESTHETIC
+   Intentionally raw. Technically solid underneath.
+   ========================================================== */
+
+/* --- Reset --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+img, video { display: block; max-width: 100%; }
+ul { list-style: none; }
+a { color: inherit; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+/* --- Selection --- */
+::selection { background: #ff0; color: #000; }
+
+/* --- Accessibility --- */
+.skip-link {
+  position: fixed; top: -100%; left: 1rem; z-index: 9999;
+  background: #ff0; color: #000; padding: .5rem 1rem;
+  font: bold 14px/1 Arial, sans-serif; text-decoration: none;
+  border-radius: 20px;
+}
+.skip-link:focus { top: 1rem; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+*:focus-visible { outline: 3px solid #ff0; outline-offset: 3px; border-radius: 4px; }
+
+/* --- Variable Font Setup --- */
+/* Anybody: wdth 50–150, wght 100–900 */
+/* Fragment Mono: body/metadata monospace companion */
+
+/* --- Body --- */
+body {
+  background: #fff;
+  color: #000;
+  font-family: 'Anybody', Arial, Helvetica, sans-serif;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-size: 16px;
+  line-height: 1.4;
+  overflow-x: hidden;
+  cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><circle cx='12' cy='12' r='10' fill='none' stroke='black' stroke-width='2'/><circle cx='12' cy='12' r='3' fill='black'/></svg>") 12 12, auto;
+}
+
+/* Xerox grain overlay on the whole page */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 9998;
+  background: url('assets/images/xerox.png') repeat;
+  opacity: .04;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+/* ============================================================
+   NAV — dead simple, underlined links
+   ============================================================ */
+.topnav {
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 20px;
+  background: #fff;
+  border-bottom: 3px solid #000;
+  border-bottom-left-radius: 0 0;
+  /* wavy bottom border via clip-path */
+  clip-path: polygon(
+    0% 0%, 100% 0%, 100% calc(100% - 4px),
+    95% 100%, 85% calc(100% - 3px), 75% 100%,
+    65% calc(100% - 2px), 55% 100%, 45% calc(100% - 3px),
+    35% 100%, 25% calc(100% - 2px), 15% 100%,
+    5% calc(100% - 3px), 0% 100%
+  );
+}
+.topnav-logo {
+  font-size: 13px; font-weight: 800; font-stretch: 90%;
+  letter-spacing: .08em;
+  text-decoration: none; color: #000;
+  text-transform: uppercase;
+  transform: rotate(-0.8deg);
+}
+.topnav-links {
+  display: flex; gap: 20px;
+}
+.topnav-links a {
+  font-size: 12px; font-weight: 700; font-stretch: 100%;
+  letter-spacing: .05em;
+  text-decoration: underline; color: #000;
+  text-underline-offset: 3px;
+  text-transform: uppercase;
+  transition: font-stretch .15s, color .1s;
+}
+.topnav-links a:hover { color: #f00; font-stretch: 130%; }
+.topnav-burger {
+  display: none; font-size: 12px; font-weight: 900; font-stretch: 75%;
+  letter-spacing: .1em; color: #000;
+  border: 2px solid #000; padding: 4px 12px;
+  text-transform: uppercase;
+  border-radius: 30px;
+  transform: rotate(2deg);
+}
+
+@media (max-width: 640px) {
+  .topnav-links { display: none; }
+  .topnav-burger { display: block; }
+}
+
+/* Mobile overlay */
+.mobile-menu {
+  position: fixed; inset: 0; z-index: 9999;
+  background: #000; color: #fff;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 30px;
+  font-weight: 900; font-stretch: 130%;
+  font-size: 48px; text-transform: uppercase;
+  opacity: 0; visibility: hidden;
+  transition: opacity .2s, visibility .2s;
+  border-radius: 0; /* fullscreen — no radius */
+}
+.mobile-menu a {
+  transform: rotate(calc((var(--i, 0) - 1) * 1.5deg));
+}
+.mobile-menu.open { opacity: 1; visibility: visible; }
+.mobile-menu a {
+  color: #fff; text-decoration: none;
+  transition: color .1s;
+}
+.mobile-menu a:hover { color: #ff0; }
+.mobile-menu-close {
+  position: absolute; top: 15px; right: 20px;
+  font-size: 40px; cursor: pointer; color: #fff;
+}
+
+/* ============================================================
+   COLLAGE CONTAINER
+   ============================================================ */
+.collage {
+  position: relative;
+  padding-top: 50px; /* nav height */
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ============================================================
+   HERO ZONE — BIG, LOUD, OFF-KILTER
+   ============================================================ */
+.hero-zone {
+  position: relative;
+  padding: 80px 20px 60px;
+  min-height: 90vh;
+  display: flex; flex-direction: column;
+  align-items: flex-start; justify-content: center;
+  overflow: hidden;
+}
+
+.title-main {
+  text-transform: uppercase;
+  line-height: .85;
+  letter-spacing: -.02em;
+  color: #000;
+}
+.title-plus {
+  display: block;
+  font-size: clamp(80px, 18vw, 220px);
+  font-weight: 900;
+  font-stretch: 75%; /* condensed — tall and aggressive */
+}
+.title-prod {
+  display: block;
+  font-size: clamp(44px, 9.5vw, 130px);
+  font-weight: 900;
+  font-stretch: 120%;
+  color: #fff;
+  -webkit-text-stroke: 3px #000;
+  text-stroke: 3px #000;
+  paint-order: stroke fill;
+}
+
+.title-sub {
+  font-family: 'Fragment Mono', 'Courier New', monospace;
+  font-size: clamp(11px, 1.5vw, 16px);
+  letter-spacing: .3em;
+  margin-top: 30px;
+  padding: 6px 18px;
+  background: #000; color: #fff;
+  display: inline-block;
+  transform: rotate(-2.5deg);
+  border-radius: 30px;
+}
+
+.title-tagline {
+  font-weight: 300;
+  font-stretch: 120%;
+  font-style: italic;
+  font-size: clamp(16px, 2.5vw, 28px);
+  margin-top: 20px;
+  color: #555;
+}
+
+/* Stickers & scribbles */
+.sticker {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: 5;
+}
+.sticker-star {
+  font-size: 28px; color: #000;
+  width: 50px; height: 50px;
+  background: #ff0;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 2px 2px 0 rgba(0,0,0,.15);
+}
+.sticker-1 { top: 15%; right: 10%; transform: rotate(15deg); }
+.sticker-2 { bottom: 25%; right: 25%; transform: rotate(-20deg); font-size: 25px; }
+.sticker-3 { top: 30%; right: 5%; transform: rotate(45deg); background: #f00; color: #fff; width: 65px; height: 65px; font-size: 32px; }
+.sticker-arrow {
+  bottom: 10%; left: 50%;
+  font-size: 28px; color: #000;
+  width: 50px; height: 50px;
+  background: #fff;
+  border: 2px solid #000;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  animation: bob 1.5s ease-in-out infinite;
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(12px); }
+}
+.scribble {
+  position: absolute;
+  font-family: 'Fragment Mono', 'Courier New', monospace;
+  font-size: 11px; letter-spacing: .15em;
+  color: #aaa;
+  transform: rotate(-90deg);
+}
+.scribble-1 { top: 40%; right: 2%; }
+.scribble-2 { bottom: 15%; left: 2%; transform: rotate(3deg); font-size: 14px; color: #ccc; }
+
+/* ============================================================
+   XEROX STRIP — visual divider
+   ============================================================ */
+.xerox-strip {
+  width: 100%; height: 30px;
+  background: url('assets/images/xerox.png') repeat;
+  opacity: .3;
+  mix-blend-mode: multiply;
+  border-radius: 40% 60% 50% 40% / 80% 50% 60% 40%;
+  transform: rotate(-0.3deg);
+}
+
+/* ============================================================
+   TAPE STRIP — another divider
+   ============================================================ */
+.tape-strip {
+  width: 80%; max-width: 500px;
+  height: 22px; margin: 40px auto;
+  background: #ff0;
+  opacity: .7;
+  transform: rotate(-1.5deg);
+  border-radius: 40px;
+  border: none;
+}
+
+/* ============================================================
+   SECTION HEADINGS — big, raw
+   ============================================================ */
+.section-heading {
+  text-transform: uppercase;
+  letter-spacing: -.01em;
+  font-weight: 900;
+}
+
+/* ============================================================
+   WORK ZONE — scattered / collage grid
+   ============================================================ */
+.work-zone {
+  position: relative;
+  padding: 60px 20px 80px;
+}
+.work-heading {
+  font-size: clamp(50px, 10vw, 120px);
+  font-stretch: 55%;
+  line-height: .9;
+  margin-bottom: 50px;
+  color: #000;
+  transform: rotate(-2deg);
+  display: inline-block;
+  padding-bottom: 8px;
+  /* Wavy underline via pseudo-element */
+  position: relative;
+}
+.work-heading::after {
+  content: '';
+  position: absolute; bottom: 0; left: -5%; right: -5%;
+  height: 6px;
+  background: #f00;
+  border-radius: 40px;
+  transform: rotate(0.5deg);
+}
+
+/* Project items — irregular collage positioning */
+.work-item {
+  position: relative;
+  margin-bottom: 30px;
+  transition: transform .15s ease;
+}
+.work-item:hover { z-index: 10; }
+
+.work-img {
+  position: relative;
+  overflow: hidden;
+  border: 3px solid #000;
+  background: #111;
+  border-radius: 6px 20px 6px 20px;
+}
+.work-img img {
+  width: 100%; height: auto;
+  display: block;
+  filter: grayscale(40%) contrast(1.1);
+  transition: filter .3s, transform .3s;
+}
+.work-item:hover .work-img img {
+  filter: grayscale(0%) contrast(1.2) saturate(1.3);
+  transform: scale(1.02);
+}
+
+.work-label {
+  margin-top: 8px;
+}
+.work-title {
+  display: block;
+  font-size: clamp(24px, 4vw, 48px);
+  font-weight: 900;
+  font-stretch: 70%;
+  text-transform: uppercase;
+  letter-spacing: -.01em;
+  line-height: 1;
+  transition: font-stretch .25s ease;
+}
+.work-item:hover .work-title {
+  font-stretch: 130%; /* stretches wide on hover */
+}
+.work-type {
+  display: block;
+  font-family: 'Fragment Mono', 'Courier New', monospace;
+  font-size: 11px;
+  letter-spacing: .1em;
+  color: #666;
+  margin-top: 4px;
+}
+
+/* Desktop collage layout — irregular positions */
+@media (min-width: 768px) {
+  .work-zone {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: auto;
+    gap: 20px;
+    padding: 60px 30px 100px;
+  }
+  .work-heading {
+    grid-column: 1 / -1;
+  }
+  /* Irregular placement — the collage feel */
+  .work-item-1 {
+    grid-column: 1 / 7;
+    transform: rotate(-1.5deg);
+  }
+  .work-item-1 .work-img { border-radius: 8px 24px 8px 24px; }
+  .work-item-2 {
+    grid-column: 6 / 13;
+    margin-top: -40px;
+    transform: rotate(1deg);
+  }
+  .work-item-2 .work-img { border-radius: 24px 8px 24px 8px; }
+  .work-item-3 {
+    grid-column: 2 / 8;
+    transform: rotate(0.5deg);
+  }
+  .work-item-3 .work-img { border-radius: 16px 6px 20px 6px; }
+  .work-item-4 {
+    grid-column: 7 / 12;
+    margin-top: -60px;
+    transform: rotate(-2deg);
+  }
+  .work-item-4 .work-img { border-radius: 6px 20px 6px 16px; }
+  .work-item-5 {
+    grid-column: 3 / 11;
+    transform: rotate(0.3deg);
+  }
+  .work-item-5 .work-img { border-radius: 20px 8px 20px 8px; }
+  .work-item:hover {
+    transform: rotate(0deg) scale(1.02) !important;
+  }
+}
+
+/* Sticker near work */
+.sticker-text {
+  font-weight: 900; font-stretch: 60%;
+  font-size: 16px;
+  color: #fff;
+  background: #f00;
+  padding: 5px 14px;
+  transform: rotate(12deg);
+  border-radius: 20px;
+  box-shadow: 2px 2px 0 rgba(0,0,0,.2);
+}
+.sticker-work {
+  top: 80px; right: 40px;
+}
+
+/* ============================================================
+   ABOUT ZONE — simple, offset
+   ============================================================ */
+.about-zone {
+  position: relative;
+  padding: 60px 20px;
+  max-width: 700px;
+  margin-left: 5%;
+}
+.about-text {
+  font-weight: 300;
+  font-stretch: 110%;
+  font-size: clamp(18px, 2.5vw, 26px);
+  line-height: 1.6;
+  color: #333;
+  padding-left: 24px;
+  position: relative;
+}
+.about-text::before {
+  content: '';
+  position: absolute; left: 0; top: 5%; bottom: 5%;
+  width: 5px;
+  background: #000;
+  border-radius: 10px;
+}
+.sticker-circle {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: #000; color: #fff;
+  font-weight: 900; font-stretch: 50%;
+  font-size: 32px;
+  display: flex; align-items: center; justify-content: center;
+}
+.sticker-about {
+  top: -10px; right: -20px;
+  transform: rotate(10deg);
+}
+
+/* ============================================================
+   SERVICES ZONE — raw list
+   ============================================================ */
+.services-zone {
+  position: relative;
+  padding: 60px 20px;
+}
+.services-heading {
+  font-size: clamp(40px, 8vw, 100px);
+  font-stretch: 140%;
+  line-height: .9;
+  margin-bottom: 30px;
+  color: #000;
+  background: #ff0;
+  display: inline-block;
+  padding: 8px 24px;
+  transform: rotate(1deg);
+  border-radius: 8px 30px 8px 30px;
+}
+.services-list {
+  columns: 2;
+  column-gap: 40px;
+  font-size: clamp(14px, 2vw, 20px);
+  font-weight: 700;
+  font-stretch: 90%;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+.services-list li {
+  padding: 12px 10px;
+  border-bottom: 2px solid #000;
+  break-inside: avoid;
+  transition: font-stretch .2s, font-weight .2s, background .1s, color .1s, padding .1s, border-radius .15s;
+  border-radius: 4px;
+}
+.services-list li:hover {
+  background: #000; color: #fff;
+  padding-left: 14px;
+  font-stretch: 140%;
+  font-weight: 900;
+  border-radius: 30px;
+  border-bottom-color: transparent;
+}
+@media (max-width: 640px) {
+  .services-list { columns: 1; }
+}
+
+/* Floating stickers */
+.sticker-eyes { top: 55%; right: 3%; font-size: 40px; transform: rotate(-10deg); }
+.sticker-fire { top: 65%; left: 2%; font-size: 30px; transform: rotate(15deg); }
+.sticker-cam  { top: 75%; right: 8%; font-size: 35px; transform: rotate(-5deg); }
+
+/* ============================================================
+   CONTACT ZONE
+   ============================================================ */
+.contact-zone {
+  position: relative;
+  padding: 100px 20px 80px;
+  background: #000;
+  color: #fff;
+  margin-top: 60px;
+  border-radius: 40px 40px 0 0;
+}
+.contact-heading {
+  font-size: clamp(50px, 10vw, 120px);
+  font-stretch: 65%;
+  line-height: .9;
+  color: #fff;
+  margin-bottom: 20px;
+}
+.contact-intro {
+  font-weight: 300;
+  font-stretch: 120%;
+  font-style: italic;
+  font-size: 18px;
+  color: #888;
+  margin-bottom: 40px;
+}
+.contact-links {
+  display: flex; flex-direction: column; gap: 12px;
+}
+.contact-links a {
+  font-family: 'Fragment Mono', 'Courier New', monospace;
+  font-size: clamp(14px, 2vw, 20px);
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  width: fit-content;
+  transition: color .1s;
+}
+.contact-links a:hover { color: #ff0; }
+
+/* Contact form */
+.contact-form { margin-top: 40px; max-width: 500px; }
+.contact-form input,
+.contact-form textarea {
+  width: 100%; padding: 12px 16px;
+  background: transparent;
+  border: 2px solid #444;
+  color: #fff;
+  font-family: 'Fragment Mono', 'Courier New', monospace;
+  font-size: 14px;
+  margin-bottom: 10px;
+  letter-spacing: .05em;
+  border-radius: 12px;
+}
+.contact-form input::placeholder,
+.contact-form textarea::placeholder { color: #555; }
+.contact-form input:focus,
+.contact-form textarea:focus { border-color: #ff0; outline: none; }
+.contact-form textarea { resize: vertical; min-height: 100px; border-radius: 12px; }
+.contact-form button {
+  font-weight: 900; font-stretch: 60%;
+  font-size: 16px; letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #000; background: #ff0;
+  border: 3px solid #ff0;
+  padding: 12px 36px;
+  cursor: pointer;
+  transition: background .1s, color .1s, border-radius .15s;
+  border-radius: 30px;
+}
+.contact-form button:hover {
+  background: #fff; color: #000; border-color: #fff;
+}
+.form-disabled { opacity: .35; pointer-events: none; position: relative; }
+.form-disabled::after {
+  content: 'COMING SOON';
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%) rotate(-5deg);
+  font-weight: 900; font-stretch: 55%;
+  font-size: 28px; letter-spacing: .1em;
+  color: #ff0; background: #000;
+  padding: 10px 28px;
+  border: 3px solid #ff0;
+  border-radius: 30px;
+  white-space: nowrap; pointer-events: none;
+}
+.form-note {
+  font-family: 'Fragment Mono', 'Courier New', monospace;
+  font-size: 11px; color: #555; margin-top: 10px;
+}
+
+/* ============================================================
+   FOOTER — utilitarian
+   ============================================================ */
+.site-footer {
+  border-top: none;
+  padding: 30px 20px;
+  font-family: 'Fragment Mono', 'Courier New', monospace;
+  font-size: 11px;
+  letter-spacing: .05em;
+  color: #666;
+  text-align: center;
+}
+.footer-name {
+  font-family: 'Anybody', Arial, sans-serif;
+  font-weight: 900; font-stretch: 80%; font-size: 12px;
+  letter-spacing: .15em; color: #000;
+  margin-bottom: 5px;
+}
+.footer-loc, .footer-abn, .footer-copy { margin-bottom: 3px; }
+.footer-nav {
+  margin-top: 15px;
+  display: flex; justify-content: center; gap: 20px;
+}
+.footer-nav a {
+  font-size: 11px; color: #000;
+  text-decoration: none;
+  padding: 3px 10px;
+  border-radius: 20px;
+  transition: background .1s, color .1s;
+}
+.footer-nav a:hover { color: #fff; background: #000; }
+
+/* ============================================================
+   INTERACTIVE / WEIRD STUFF
+   ============================================================ */
+
+/* Custom cursor on links */
+a, button, .work-item {
+  cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><text y='18' font-size='18'>\1F449</text></svg>") 12 12, pointer;
+}
+
+/* Random rotation on hover for work items (JS adds data-hover-rotation) */
+.work-item[data-hover-rotation] {
+  transition: transform .15s ease;
+}
+
+/* No hover animation on title — was too jarring */
+
+/* Sticker wiggle on hover (applied by JS) */
+.sticker.wiggle {
+  animation: wiggle .4s ease-in-out;
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(var(--base-rot, 0deg)); }
+  25% { transform: rotate(calc(var(--base-rot, 0deg) + 10deg)); }
+  75% { transform: rotate(calc(var(--base-rot, 0deg) - 10deg)); }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .sticker-arrow { animation: none; }
+  /* title hover animations already removed */
+  .sticker.wiggle { animation: none; }
+  .work-item, .work-img img { transition: none !important; }
+  .work-title, .services-list li, .topnav-links a { transition: none !important; }
+}
+
+/* ============================================================
+   PRINT
+   ============================================================ */
+@media print {
+  body::before, .topnav, .mobile-menu, .sticker, .scribble,
+  .xerox-strip, .tape-strip, .contact-form, .footer-nav { display: none !important; }
+  body { background: #fff; color: #000; }
+  .contact-zone { background: #fff; color: #000; }
+  .title-prod { color: #000; -webkit-text-stroke: 0; }
+}

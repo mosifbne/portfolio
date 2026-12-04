@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phantom Pharaoh — Mood Board</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&family=Instrument+Serif&family=Climate+Crisis&family=Unbounded:wght@200;400;700;900&family=Pixelify+Sans:wght@400;700&family=Playfair+Display:ital,wght@0,900;1,900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0A0A0A;
+    --bg2: #1A1A2E;
+    --accent: #C9A84C;
+    --accent-muted: rgba(201,168,76,0.5);
+    --accent-faint: rgba(201,168,76,0.06);
+    --accent-ghost: rgba(201,168,76,0.04);
+    --accent-line: rgba(201,168,76,0.12);
+    --secondary: #8B7355;
+    --warm: #A0522D;
+    --light: #F5F0E8;
+    --text: #e0e0e0;
+    --text-muted: #555;
+    --yes: #4ade80;
+    --no: #f87171;
+    transition: all 0.6s ease;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: crosshair;
+    transition: background 0.6s;
+  }
+
+  /* GRAIN */
+  .grain {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+
+  /* PALETTE NAV */
+  .palette-nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 10000;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    height: 50px;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .palette-nav::-webkit-scrollbar { display: none; }
+
+  .nav-label {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #444;
+    white-space: nowrap;
+    margin-right: 6px;
+    flex-shrink: 0;
+  }
+
+  .nav-btn {
+    padding: 6px 14px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: transparent;
+    color: #666;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.3s;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .nav-btn:hover { border-color: rgba(255,255,255,0.25); color: #ccc; }
+
+  .nav-btn.active {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+  }
+
+  .nav-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+
+  /* HERO */
+  .hero {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--bg);
+    transition: background 0.6s;
+  }
+
+  .float-hiero {
+    position: absolute;
+    font-size: 120px;
+    color: var(--accent-ghost);
+    z-index: 1;
+    animation: drift 20s ease-in-out infinite;
+    transition: color 0.6s;
+  }
+  .fh1 { top: 10%; left: 5%; animation-delay: 0s; }
+  .fh2 { top: 60%; right: 8%; animation-delay: -7s; font-size: 180px; }
+  .fh3 { bottom: 15%; left: 30%; animation-delay: -13s; font-size: 90px; }
+  .fh4 { top: 20%; right: 25%; animation-delay: -4s; font-size: 200px; }
+
+  @keyframes drift {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(3deg); }
+  }
+
+  .scanline {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent-line);
+    z-index: 3;
+    animation: scan 8s linear infinite;
+    transition: background 0.6s;
+  }
+
+  @keyframes scan {
+    0% { top: -2px; }
+    100% { top: 100%; }
+  }
+
+  .hero-title {
+    font-family: 'Climate Crisis', cursive;
+    font-size: clamp(60px, 14vw, 180px);
+    color: var(--accent);
+    text-align: center;
+    line-height: 0.85;
+    position: relative;
+    z-index: 2;
+    transition: color 0.6s;
+  }
+
+  .hero-title .line2 {
+    display: block;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 200;
+    font-size: 0.35em;
+    letter-spacing: 0.3em;
+    color: var(--accent-muted);
+    margin-top: 16px;
+    transition: color 0.6s;
+  }
+
+  /* COLLAGE */
+  .collage {
+    position: relative;
+    min-height: 200vh;
+    padding: 40px;
+    overflow: hidden;
+  }
+
+  .piece {
+    position: absolute;
+    transition: transform 0.4s, color 0.6s, background 0.6s, border-color 0.6s;
+  }
+  .piece:hover { z-index: 100; transform: scale(1.05) !important; }
+
+  /* SWATCHES */
+  .swatch-free {
+    width: 140px; height: 180px;
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 12px;
+    box-shadow: 8px 8px 0 rgba(0,0,0,0.5);
+    transition: background 0.6s;
+  }
+  .swatch-free .sw-name {
+    font-family: 'Pixelify Sans', monospace;
+    font-size: 11px; letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.6s;
+  }
+  .swatch-free .sw-hex {
+    font-family: 'Space Grotesk', monospace;
+    font-size: 10px; opacity: 0.5; margin-top: 2px;
+    transition: color 0.6s;
+  }
+
+  /* TYPE */
+  .t-huge {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(48px, 8vw, 100px);
+    line-height: 0.9;
+    color: var(--light);
+    transition: color 0.6s;
+  }
+  .t-climate {
+    font-family: 'Climate Crisis', cursive;
+    font-size: clamp(24px, 4vw, 56px);
+    color: var(--accent);
+    line-height: 1.1;
+    transition: color 0.6s;
+  }
+  .t-serif {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(32px, 5vw, 64px);
+    color: var(--accent-muted);
+    line-height: 1.2;
+    transition: color 0.6s;
+  }
+  .t-pixel {
+    font-family: 'Pixelify Sans', monospace;
+    font-size: clamp(18px, 3vw, 32px);
+    color: var(--accent);
+    letter-spacing: 4px;
+    transition: color 0.6s;
+  }
+  .t-stretched {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 900;
+    font-size: clamp(40px, 7vw, 90px);
+    color: var(--accent-faint);
+    letter-spacing: -3px;
+    line-height: 0.85;
+    transform: scaleY(1.8);
+    transform-origin: top;
+    transition: color 0.6s;
+  }
+  .t-whisper {
+    font-family: 'Instrument Serif', serif;
+    font-size: 14px;
+    color: var(--text-muted);
+    letter-spacing: 6px;
+    text-transform: lowercase;
+    writing-mode: vertical-rl;
+    transition: color 0.6s;
+  }
+
+  /* VISUAL BLOCKS */
+  .vis-block {
+    overflow: hidden;
+    box-shadow: 12px 12px 0 rgba(0,0,0,0.4);
+  }
+
+  .pat-sudanese {
+    width: 280px; height: 280px;
+    background: var(--bg2);
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: repeat(7, 1fr);
+    transition: background 0.6s;
+  }
+  .pat-sudanese .cell {
+    border: 1px solid var(--accent-faint);
+    position: relative;
+    transition: border-color 0.6s;
+  }
+  .pat-sudanese .cell:nth-child(odd)::after {
+    content: ''; position: absolute; inset: 20%;
+    border: 1.5px solid var(--accent-line);
+    transform: rotate(45deg);
+    transition: border-color 0.6s;
+  }
+  .pat-sudanese .cell:nth-child(3n)::before {
+    content: ''; position: absolute; inset: 30%;
+    background: rgba(160,82,45,0.08);
+    border-radius: 50%;
+  }
+
+  .pat-geometric {
+    width: 320px; height: 240px;
+    background: var(--bg);
+    position: relative; overflow: hidden;
+    border: 1px solid var(--accent-faint);
+    transition: background 0.6s, border-color 0.6s;
+  }
+  .geo-circle {
+    position: absolute; border-radius: 50%;
+    border: 1.5px solid var(--accent-line);
+    transition: border-color 0.6s;
+  }
+  .gc1 { width: 300px; height: 300px; top: -80px; left: -60px; }
+  .gc2 { width: 200px; height: 200px; top: 30px; right: -40px; border-color: rgba(160,82,45,0.1); }
+  .gc3 { width: 150px; height: 150px; bottom: -30px; left: 80px; }
+  .gc4 { width: 80px; height: 80px; top: 50%; left: 50%; transform: translate(-50%,-50%); background: var(--accent-ghost); }
+
+  /* PIXEL PHARAOH */
+  .pixel-pharaoh {
+    width: 256px; height: 256px;
+    background: var(--bg);
+    border: 1px solid rgba(255,255,255,0.05);
+    display: grid;
+    grid-template-columns: repeat(16, 1fr);
+    grid-template-rows: repeat(16, 1fr);
+    image-rendering: pixelated;
+    transition: background 0.6s;
+  }
+  .px { min-width: 0; min-height: 0; transition: background 0.6s; }
+  .px-g { background: var(--accent); }
+  .px-dg { background: var(--secondary); }
+  .px-e { background: var(--warm); }
+  .px-o { background: var(--bg2); }
+  .px-w { background: var(--light); }
+  .px-v { background: transparent; }
+
+  /* NOTES */
+  .torn-note {
+    background: var(--light);
+    color: var(--bg);
+    padding: 20px 24px;
+    max-width: 260px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px; line-height: 1.6;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.3);
+    position: relative;
+    transition: background 0.6s, color 0.6s;
+  }
+  .torn-note::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 4px;
+    background: var(--accent);
+    transition: background 0.6s;
+  }
+  .torn-note .note-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 11px;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--warm);
+    margin-bottom: 8px;
+    transition: color 0.6s;
+  }
+
+  .dark-note {
+    background: var(--bg2);
+    color: var(--accent);
+    padding: 24px; max-width: 280px;
+    font-family: 'Instrument Serif', serif;
+    font-size: 18px; line-height: 1.5;
+    border-left: 3px solid var(--accent);
+    transition: all 0.6s;
+  }
+  .dark-note .note-attr {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 10px; color: var(--text-muted);
+    letter-spacing: 3px; text-transform: uppercase;
+    margin-top: 12px;
+    transition: color 0.6s;
+  }
+
+  .tape {
+    position: absolute;
+    width: 60px; height: 20px;
+    background: rgba(201,168,76,0.15);
+    z-index: 10;
+  }
+
+  .gold-line {
+    position: absolute; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-line), transparent);
+    transition: background 0.6s;
+  }
+
+  /* PHOTO FRAME */
+  .photo-frame {
+    background: #111;
+    padding: 8px 8px 32px 8px;
+    box-shadow: 6px 6px 20px rgba(0,0,0,0.6);
+  }
+  .photo-inner { width: 220px; height: 220px; overflow: hidden; }
+  .photo-label {
+    font-family: 'Pixelify Sans', monospace;
+    font-size: 10px; color: var(--text-muted); margin-top: 8px; text-align: center;
+    transition: color 0.6s;
+  }
+
+  /* RULES SECTION */
+  .rules-section {
+    position: relative;
+    min-height: 100vh;
+    padding: 80px 40px;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 50%, var(--bg) 100%);
+    transition: background 0.6s;
+  }
+
+  .rule-stamp {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; text-transform: uppercase;
+    padding: 12px 20px;
+    border: 2px solid;
+    display: inline-block;
+    transform: rotate(var(--rot, -3deg));
+    transition: all 0.6s;
+  }
+  .rule-yes {
+    border-color: var(--yes); color: var(--yes);
+    font-size: clamp(12px, 2vw, 18px);
+  }
+  .rule-no {
+    border-color: var(--no); color: var(--no);
+    font-size: clamp(12px, 2vw, 18px);
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+  }
+
+  .kw {
+    position: absolute;
+    font-family: 'Syne', sans-serif;
+    text-transform: uppercase; letter-spacing: 3px;
+    opacity: 0.15;
+    transition: opacity 0.3s, color 0.6s;
+  }
+  .kw:hover { opacity: 1; }
+
+  /* FOOTER */
+  .footer-art {
+    text-align: center;
+    padding: 120px 40px 60px;
+  }
+  .footer-art .big {
+    font-family: 'Climate Crisis', cursive;
+    font-size: clamp(32px, 6vw, 80px);
+    color: var(--accent-faint);
+    line-height: 1;
+    transition: color 0.6s;
+  }
+  .footer-art .small {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 10px; letter-spacing: 6px;
+    color: #333; margin-top: 24px;
+    text-transform: uppercase;
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .collage {
+      display: flex; flex-direction: column;
+      gap: 40px; align-items: center;
+      min-height: auto; padding: 40px 20px;
+    }
+    .piece {
+      position: relative !important;
+      top: auto !important; left: auto !important; right: auto !important;
+      transform: rotate(0deg) !important;
+    }
+    .rules-section {
+      display: flex; flex-direction: column;
+      gap: 24px; align-items: center;
+      min-height: auto;
+    }
+    .rules-section .piece { position: relative !important; }
+    .kw { display: none; }
+    .t-stretched { transform: scaleY(1) !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<!-- PALETTE NAV -->
+<nav class="palette-nav" id="paletteNav"></nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-hiero fh1">𓂀</div>
+  <div class="float-hiero fh2">𓂓</div>
+  <div class="float-hiero fh3">𓍯</div>
+  <div class="float-hiero fh4">𓆣</div>
+  <div class="scanline"></div>
+  <div class="hero-title">
+    PHANTOM
+    PHARAOH
+    <span class="line2">mood board</span>
+  </div>
+</div>
+
+<!-- COLLAGE -->
+<div class="collage">
+
+  <!-- Swatches -->
+  <div class="piece swatch-free sw-0" style="top: 40px; left: 5%; transform: rotate(-4deg);">
+    <div class="sw-name"></div><div class="sw-hex"></div>
+  </div>
+  <div class="piece swatch-free sw-1" style="top: 20px; left: 18%; transform: rotate(2deg);">
+    <div class="sw-name"></div><div class="sw-hex"></div>
+  </div>
+  <div class="piece swatch-free sw-2" style="top: 80px; left: 32%; transform: rotate(-1deg);">
+    <div class="sw-name"></div><div class="sw-hex"></div>
+  </div>
+  <div class="piece swatch-free sw-3" style="top: 10px; right: 30%; transform: rotate(3deg);">
+    <div class="sw-name"></div><div class="sw-hex"></div>
+  </div>
+  <div class="piece swatch-free sw-4" style="top: 60px; right: 16%; transform: rotate(-5deg);">
+    <div class="sw-name"></div><div class="sw-hex"></div>
+  </div>
+  <div class="piece swatch-free sw-5" style="top: 30px; right: 3%; transform: rotate(1deg);">
+    <div class="sw-name"></div><div class="sw-hex"></div>
+  </div>
+
+  <!-- I DON'T CHASE -->
+  <div class="piece" style="top: 320px; left: 3%; transform: rotate(-1deg);">
+    <div class="t-huge">I DON'T<br>CHASE —</div>
+  </div>
+  <div class="piece" style="top: 340px; right: 5%; transform: rotate(1deg);">
+    <div class="t-climate">I HAUNT.</div>
+  </div>
+
+  <!-- Sudanese pattern -->
+  <div class="piece vis-block pat-sudanese" style="top: 550px; left: 8%; transform: rotate(-2deg);">
+    <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+    <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+    <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+    <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+    <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+    <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+    <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+    <div class="tape" style="top: -10px; right: 20px; transform: rotate(15deg);"></div>
+  </div>
+
+  <!-- Voice note -->
+  <div class="piece torn-note" style="top: 580px; left: 35%; transform: rotate(3deg);">
+    <div class="note-title">Voice & Tone</div>
+    Minimal. Cryptic. Lowercase.<br>
+    No hashtag spam. No "OUT NOW 🔥🔥🔥".<br><br>
+    The pharaoh doesn't beg.<br>
+    The pharaoh <em>arrives</em>.
+  </div>
+
+  <!-- Geometric -->
+  <div class="piece vis-block pat-geometric" style="top: 530px; right: 5%; transform: rotate(1deg);">
+    <div class="geo-circle gc1"></div>
+    <div class="geo-circle gc2"></div>
+    <div class="geo-circle gc3"></div>
+    <div class="geo-circle gc4"></div>
+  </div>
+
+  <!-- Vertical text -->
+  <div class="piece" style="top: 600px; right: 40%;">
+    <div class="t-whisper">brisbane · two thousand twenty six</div>
+  </div>
+
+  <!-- Dark note -->
+  <div class="piece dark-note" style="top: 920px; left: 5%; transform: rotate(-2deg);">
+    "the tomb remembers what the city forgets."
+    <div class="note-attr">Caption style</div>
+  </div>
+
+  <!-- Pixel Pharaoh -->
+  <div class="piece vis-block pixel-pharaoh" style="top: 920px; right: 8%; transform: rotate(2deg);">
+    <!-- Row 1 --><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div>
+    <!-- Row 2 --><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div>
+    <!-- Row 3 --><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-dg"></div><div class="px px-g"></div><div class="px px-dg"></div><div class="px px-dg"></div><div class="px px-g"></div><div class="px px-dg"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div>
+    <!-- Row 4 --><div class="px px-v"></div><div class="px px-v"></div><div class="px px-g"></div><div class="px px-dg"></div><div class="px px-g"></div><div class="px px-dg"></div><div class="px px-g"></div><div class="px px-dg"></div><div class="px px-dg"></div><div class="px px-g"></div><div class="px px-dg"></div><div class="px px-g"></div><div class="px px-dg"></div><div class="px px-g"></div><div class="px px-v"></div><div class="px px-v"></div>
+    <!-- Row 5 --><div class="px px-v"></div><div class="px px-g"></div><div class="px px-dg"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-e"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-e"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-dg"></div><div class="px px-g"></div><div class="px px-v"></div>
+    <!-- Row 6 --><div class="px px-v"></div><div class="px px-g"></div><div class="px px-dg"></div><div class="px px-dg"></div><div class="px px-o"></div><div class="px px-w"></div><div class="px px-o"></div><div class="px px-dg"></div><div class="px px-dg"></div><div class="px px-o"></div><div class="px px-w"></div><div class="px px-o"></div><div class="px px-dg"></div><div class="px px-dg"></div><div class="px px-g"></div><div class="px px-v"></div>
+    <!-- Row 7 --><div class="px px-v"></div><div class="px px-g"></div><div class="px px-dg"></div><div class="px px-dg"></div><div class="px px-dg"></div><div class="px px-dg"></div><div class="px px-dg"></div><div class="px px-e"></div><div class="px px-e"></div><div class="px px-dg"></div><div class="px px-dg"></div><div class="px px-dg"></div><div class="px px-dg"></div><div class="px px-dg"></div><div class="px px-g"></div><div class="px px-v"></div>
+    <!-- Row 8 --><div class="px px-v"></div><div class="px px-v"></div><div class="px px-g"></div><div class="px px-dg"></div><div class="px px-dg"></div><div class="px px-dg"></div><div class="px px-o"></div><div class="px px-o"></div><div class="px px-o"></div><div class="px px-o"></div><div class="px px-dg"></div><div class="px px-dg"></div><div class="px px-dg"></div><div class="px px-g"></div><div class="px px-v"></div><div class="px px-v"></div>
+    <!-- Row 9 --><div class="px px-v"></div><div class="px px-v"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-dg"></div><div class="px px-dg"></div><div class="px px-dg"></div><div class="px px-dg"></div><div class="px px-dg"></div><div class="px px-dg"></div><div class="px px-dg"></div><div class="px px-dg"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-v"></div><div class="px px-v"></div>
+    <!-- Row 10 --><div class="px px-v"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-e"></div><div class="px px-g"></div><div class="px px-e"></div><div class="px px-g"></div><div class="px px-e"></div><div class="px px-e"></div><div class="px px-g"></div><div class="px px-e"></div><div class="px px-g"></div><div class="px px-e"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-v"></div>
+    <!-- Row 11 --><div class="px px-g"></div><div class="px px-e"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-e"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-e"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-e"></div><div class="px px-g"></div>
+    <!-- Row 12 --><div class="px px-g"></div><div class="px px-g"></div><div class="px px-e"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-o"></div><div class="px px-o"></div><div class="px px-o"></div><div class="px px-o"></div><div class="px px-o"></div><div class="px px-o"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-e"></div><div class="px px-g"></div><div class="px px-g"></div>
+    <!-- Row 13 --><div class="px px-v"></div><div class="px px-g"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-o"></div><div class="px px-o"></div><div class="px px-o"></div><div class="px px-o"></div><div class="px px-o"></div><div class="px px-o"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-g"></div><div class="px px-v"></div>
+    <!-- Row 14 --><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-o"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-o"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div>
+    <!-- Row 15 --><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-g"></div><div class="px px-e"></div><div class="px px-e"></div><div class="px px-g"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div>
+    <!-- Row 16 --><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-g"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div><div class="px px-v"></div>
+  </div>
+
+  <!-- Stretched bg text -->
+  <div class="piece" style="top: 900px; left: 25%; z-index: 0;">
+    <div class="t-stretched">PHANTOM<br>PHARAOH</div>
+  </div>
+
+  <!-- Influences note -->
+  <div class="piece torn-note" style="top: 920px; left: 38%; transform: rotate(-4deg);">
+    <div class="note-title">Influences</div>
+    • Ancient Egyptian tomb art<br>
+    • Sudanese geometric / Hurufiyya<br>
+    • Y2K Frutiger (subverted)<br>
+    • 8-bit Mega Man sprites<br>
+    • Brutalist typography<br>
+    • Sacred geometry
+  </div>
+
+  <!-- Gradient block -->
+  <div class="piece vis-block grad-block" id="gradBlock" style="top: 1280px; left: 6%; width: 200px; height: 300px; transform: rotate(-3deg); border: none;"></div>
+
+  <!-- Album polaroid -->
+  <div class="piece photo-frame" style="top: 1300px; left: 25%; transform: rotate(2deg);">
+    <div class="photo-inner" id="albumInner" style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 16px; position: relative;">
+      <div id="albumSymbol" style="position: absolute; font-size: 100px; top: 20%;">☥</div>
+      <div style="font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px; color: var(--accent); text-transform: uppercase; letter-spacing: 3px; position: relative;">TOMB SYNTAX</div>
+      <div style="font-family: 'Space Grotesk', sans-serif; font-size: 9px; letter-spacing: 5px; color: var(--text-muted); text-transform: uppercase; margin-top: 4px; position: relative;">Phantom Pharaoh</div>
+    </div>
+    <div class="photo-label">album concept</div>
+  </div>
+
+  <!-- Serif quote -->
+  <div class="piece" style="top: 1300px; right: 5%; transform: rotate(1deg);">
+    <div class="t-serif">"midnight.<br>everywhere."</div>
+    <div style="font-family: 'Space Grotesk', sans-serif; font-size: 10px; color: var(--text-muted); letter-spacing: 4px; margin-top: 12px;">HOW TO ANNOUNCE A DROP</div>
+  </div>
+
+  <!-- Pixel label -->
+  <div class="piece" style="top: 1600px; left: 10%; transform: rotate(-1deg);">
+    <div class="t-pixel">PLUS ONE RECORDS</div>
+  </div>
+
+  <!-- Glow orb -->
+  <div class="piece vis-block" id="glowOrb" style="top: 1650px; right: 10%; width: 180px; height: 180px; border: 1px solid var(--accent-faint); transform: rotate(5deg);"></div>
+
+  <!-- Bio note -->
+  <div class="piece dark-note" style="top: 1680px; left: 35%; transform: rotate(2deg);">
+    "Phantom Pharaoh. Brisbane."
+    <div class="note-attr">The entire bio. Nothing else.</div>
+  </div>
+
+  <!-- Gold line -->
+  <div class="gold-line" style="top: 1900px; left: 5%; width: 90%;"></div>
+
+  <!-- Never say -->
+  <div class="piece torn-note" style="top: 1950px; left: 5%; transform: rotate(-2deg); max-width: 300px;">
+    <div class="note-title">Never say</div>
+    <span style="text-decoration: line-through; color: #999;">"OUT NOW 🔥🔥🔥 LINK IN BIO!!!"</span><br>
+    <span style="text-decoration: line-through; color: #999;">"Hey guys! New track dropping!"</span><br>
+    <span style="text-decoration: line-through; color: #999;">"Would mean the world if you listened"</span>
+  </div>
+
+  <div class="piece dark-note" style="top: 1960px; right: 10%; transform: rotate(1deg);">
+    Instead:<br><br>
+    "midnight. everywhere."<br><br>
+    "appreciated."<br><br>
+    — silence —
+    <div class="note-attr">Royalty energy</div>
+  </div>
+
+  <!-- Ghost text -->
+  <div class="piece" style="top: 2200px; left: 50%; transform: translateX(-50%);">
+    <div style="font-family: 'Playfair Display', serif; font-weight: 900; font-style: italic; font-size: clamp(48px, 8vw, 100px); color: var(--accent-faint); text-align: center; line-height: 0.9;">the phantom<br>is patient</div>
+  </div>
+
+  <!-- Scattered hieroglyphs -->
+  <div class="piece" style="top: 2150px; left: 3%; font-size: 60px; color: var(--accent-ghost); transform: rotate(15deg);">𓂀</div>
+  <div class="piece" style="top: 2300px; right: 8%; font-size: 80px; color: var(--accent-ghost); transform: rotate(-10deg);">𓂓</div>
+  <div class="piece" style="top: 2100px; right: 20%; font-size: 40px; color: var(--accent-ghost); transform: rotate(25deg);">𓆣</div>
+
+  <!-- IG Bio polaroid -->
+  <div class="piece photo-frame" style="top: 2400px; left: 8%; transform: rotate(-3deg);">
+    <div class="photo-inner" style="background: var(--bg); padding: 20px; display: flex; flex-direction: column;">
+      <div id="igAvatar" style="width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 12px;">☥</div>
+      <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; color: var(--light);">@phantompharaoh</div>
+      <div style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; color: var(--accent); margin-top: 4px;">Phantom Pharaoh</div>
+      <div style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; color: var(--text-muted); margin-top: 2px;">Brisbane.</div>
+    </div>
+    <div class="photo-label">instagram bio</div>
+  </div>
+
+  <!-- Story mockup -->
+  <div class="piece" style="top: 2380px; right: 12%; transform: rotate(2deg);">
+    <div id="storyMock" style="width: 180px; height: 320px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; position: relative; overflow: hidden; box-shadow: 8px 8px 0 rgba(0,0,0,0.4);">
+      <div style="position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.01) 2px, rgba(255,255,255,0.01) 3px); pointer-events: none;"></div>
+      <div style="font-family: 'Syne', sans-serif; font-weight: 800; font-size: 16px; color: var(--light); text-transform: uppercase; text-align: center; line-height: 1.3; position: relative;">NEW TRACK<br>DROPPING<br>FRIDAY</div>
+      <div style="font-family: 'Pixelify Sans', monospace; font-size: 9px; color: var(--accent); letter-spacing: 3px; margin-top: 12px; position: relative;">☥ PLUS ONE</div>
+    </div>
+  </div>
+
+  <!-- Font stack note -->
+  <div class="piece torn-note" style="top: 2450px; left: 38%; transform: rotate(4deg);">
+    <div class="note-title">Type Stack</div>
+    <span style="font-family: 'Climate Crisis', cursive; font-size: 14px;">Climate Crisis</span> — titles<br>
+    <span style="font-family: 'Syne', sans-serif; font-weight: 800; font-size: 14px;">Syne Extra Bold</span> — headers<br>
+    <span style="font-family: 'Unbounded', sans-serif; font-weight: 200; font-size: 14px;">Unbounded Light</span> — accent<br>
+    <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 14px;">Instrument Serif</span> — quotes<br>
+    <span style="font-family: 'Pixelify Sans', monospace; font-size: 14px;">Pixelify Sans</span> — retro<br>
+    <span style="font-family: 'Space Grotesk', sans-serif; font-size: 14px;">Space Grotesk</span> — body
+  </div>
+
+</div>
+
+<!-- RULES -->
+<div class="rules-section">
+  <div class="piece rule-stamp rule-yes" style="top: 40px; left: 5%; --rot: -4deg;">BLACK + GOLD</div>
+  <div class="piece rule-stamp rule-yes" style="top: 40px; right: 30%; --rot: 2deg;">HEAVY TYPE</div>
+  <div class="piece rule-stamp rule-no" style="top: 50px; right: 5%; --rot: -6deg;">NEON GRADIENTS</div>
+  <div class="piece rule-stamp rule-yes" style="top: 140px; left: 15%; --rot: 3deg;">HIEROGLYPHS AS TEXTURE</div>
+  <div class="piece rule-stamp rule-no" style="top: 130px; right: 15%; --rot: -2deg;">RING LIGHT SELFIES</div>
+  <div class="piece rule-stamp rule-yes" style="top: 240px; left: 3%; --rot: -1deg;">MINIMAL CAPTIONS</div>
+  <div class="piece rule-stamp rule-no" style="top: 250px; left: 35%; --rot: 5deg;">HASHTAG WALLS</div>
+  <div class="piece rule-stamp rule-yes" style="top: 230px; right: 5%; --rot: -3deg;">LET NEGATIVE SPACE BREATHE</div>
+  <div class="piece rule-stamp rule-no" style="top: 340px; left: 10%; --rot: 4deg;">SCRIPT FONTS</div>
+  <div class="piece rule-stamp rule-yes" style="top: 350px; left: 40%; --rot: -2deg;">DARK MOODY LIGHTING</div>
+  <div class="piece rule-stamp rule-no" style="top: 330px; right: 8%; --rot: 3deg;">"LINK IN BIO!!!"</div>
+  <div class="piece rule-stamp rule-yes" style="top: 440px; left: 20%; --rot: -5deg;">MYSTERY OVER INFORMATION</div>
+  <div class="piece rule-stamp rule-no" style="top: 450px; right: 20%; --rot: 2deg;">EXPLAINING YOUR MUSIC</div>
+
+  <div class="kw" style="top: 100px; left: 60%; font-size: 80px; font-weight: 800; color: var(--accent-ghost); transform: rotate(-8deg);">ANCIENT</div>
+  <div class="kw" style="top: 300px; left: 5%; font-size: 60px; font-weight: 800; color: var(--accent-ghost); transform: rotate(5deg);">HAUNTING</div>
+  <div class="kw" style="top: 200px; right: 3%; font-size: 50px; font-weight: 800; color: var(--accent-ghost); transform: rotate(-12deg);">CRYPTIC</div>
+  <div class="kw" style="top: 500px; left: 30%; font-size: 90px; font-weight: 800; color: var(--accent-ghost); transform: rotate(3deg);">SPECTRAL</div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer-art">
+  <div class="big">PHANTOM PHARAOH</div>
+  <div class="small">Plus One Records · Brisbane · 2026</div>
+</div>
+
+<script>
+const palettes = [
+  {
+    id: 'original', name: 'TOMB GOLD', dot: '#C9A84C',
+    bg: '#0A0A0A', bg2: '#1A1A2E', accent: '#C9A84C', accentMuted: 'rgba(201,168,76,0.5)',
+    accentFaint: 'rgba(201,168,76,0.06)', accentGhost: 'rgba(201,168,76,0.04)',
+    accentLine: 'rgba(201,168,76,0.12)',
+    secondary: '#8B7355', warm: '#A0522D', light: '#F5F0E8',
+    text: '#e0e0e0', textMuted: '#555', yes: '#4ade80', no: '#f87171',
+    swatches: [
+      { bg: '#0A0A0A', name: 'Void', hex: '#0A0A0A', c: '#C9A84C' },
+      { bg: '#1A1A2E', name: 'Obsidian', hex: '#1A1A2E', c: '#C9A84C' },
+      { bg: '#C9A84C', name: 'Pharaoh', hex: '#C9A84C', c: '#0A0A0A' },
+      { bg: '#8B7355', name: 'Antique', hex: '#8B7355', c: '#F5F0E8' },
+      { bg: '#A0522D', name: 'Ember', hex: '#A0522D', c: '#F5F0E8' },
+      { bg: '#F5F0E8', name: 'Papyrus', hex: '#F5F0E8', c: '#0A0A0A' },
+    ],
+    grad: 'linear-gradient(180deg, #1A1A2E 0%, #A0522D 50%, #0A0A0A 100%)',
+    albumBg: 'linear-gradient(180deg, #1A1A2E 0%, #0A0A0A 100%)',
+    storyBg: 'linear-gradient(180deg, #0A0A0A 0%, #1A1A2E 50%, #0A0A0A 100%)',
+    avatarBg: 'linear-gradient(135deg, #C9A84C, #8B7355)',
+    orbBg: 'radial-gradient(circle at 30% 30%, rgba(201,168,76,0.15) 0%, #0A0A0A 70%)',
+  },
+  {
+    id: 'bloodstone', name: 'BLOOD STONE', dot: '#C43030',
+    bg: '#0A0808', bg2: '#1A1218', accent: '#C43030', accentMuted: 'rgba(196,48,48,0.5)',
+    accentFaint: 'rgba(196,48,48,0.06)', accentGhost: 'rgba(196,48,48,0.04)',
+    accentLine: 'rgba(196,48,48,0.12)',
+    secondary: '#8B1A1A', warm: '#D4A04C', light: '#F0E8E5',
+    text: '#d8cccc', textMuted: '#4a3a3a', yes: '#4ade80', no: '#ff6b6b',
+    swatches: [
+      { bg: '#0A0808', name: 'Charcoal', hex: '#0A0808', c: '#C43030' },
+      { bg: '#1A1218', name: 'Dried Blood', hex: '#1A1218', c: '#C43030' },
+      { bg: '#C43030', name: 'Crimson', hex: '#C43030', c: '#0A0808' },
+      { bg: '#8B1A1A', name: 'Maroon', hex: '#8B1A1A', c: '#F0E8E5' },
+      { bg: '#D4A04C', name: 'Sandstone', hex: '#D4A04C', c: '#0A0808' },
+      { bg: '#F0E8E5', name: 'Bone', hex: '#F0E8E5', c: '#0A0808' },
+    ],
+    grad: 'linear-gradient(180deg, #1A1218 0%, #8B1A1A 50%, #0A0808 100%)',
+    albumBg: 'linear-gradient(180deg, #1A1218 0%, #0A0808 100%)',
+    storyBg: 'linear-gradient(180deg, #0A0808 0%, #1A1218 50%, #0A0808 100%)',
+    avatarBg: 'linear-gradient(135deg, #C43030, #8B1A1A)',
+    orbBg: 'radial-gradient(circle at 30% 30%, rgba(196,48,48,0.15) 0%, #0A0808 70%)',
+  },
+  {
+    id: 'spectral', name: 'SPECTRAL', dot: '#5B9BD5',
+    bg: '#060A0F', bg2: '#0D1520', accent: '#5B9BD5', accentMuted: 'rgba(91,155,213,0.4)',
+    accentFaint: 'rgba(91,155,213,0.06)', accentGhost: 'rgba(91,155,213,0.04)',
+    accentLine: 'rgba(91,155,213,0.12)',
+    secondary: '#2E5A88', warm: '#8BBAE8', light: '#E0EBF5',
+    text: '#b0c4d8', textMuted: '#2a3a4a', yes: '#5BD5A0', no: '#D55B5B',
+    swatches: [
+      { bg: '#060A0F', name: 'Abyss', hex: '#060A0F', c: '#5B9BD5' },
+      { bg: '#0D1520', name: 'Depth', hex: '#0D1520', c: '#5B9BD5' },
+      { bg: '#5B9BD5', name: 'Spectral', hex: '#5B9BD5', c: '#060A0F' },
+      { bg: '#2E5A88', name: 'Lapis', hex: '#2E5A88', c: '#E0EBF5' },
+      { bg: '#8BBAE8', name: 'Haze', hex: '#8BBAE8', c: '#060A0F' },
+      { bg: '#E0EBF5', name: 'Frost', hex: '#E0EBF5', c: '#060A0F' },
+    ],
+    grad: 'linear-gradient(180deg, #0D1520 0%, #2E5A88 50%, #060A0F 100%)',
+    albumBg: 'linear-gradient(180deg, #0D1520 0%, #060A0F 100%)',
+    storyBg: 'linear-gradient(180deg, #060A0F 0%, #0D1520 50%, #060A0F 100%)',
+    avatarBg: 'linear-gradient(135deg, #5B9BD5, #2E5A88)',
+    orbBg: 'radial-gradient(circle at 30% 30%, rgba(91,155,213,0.15) 0%, #060A0F 70%)',
+  },
+  {
+    id: 'amethyst', name: 'AMETHYST', dot: '#9B5FC0',
+    bg: '#0A080D', bg2: '#1A1428', accent: '#9B5FC0', accentMuted: 'rgba(155,95,192,0.4)',
+    accentFaint: 'rgba(155,95,192,0.06)', accentGhost: 'rgba(155,95,192,0.04)',
+    accentLine: 'rgba(155,95,192,0.12)',
+    secondary: '#7B3FA0', warm: '#C9A84C', light: '#EDE5F5',
+    text: '#ccbdd8', textMuted: '#3a2e4a', yes: '#80d4a0', no: '#d47080',
+    swatches: [
+      { bg: '#0A080D', name: 'Void', hex: '#0A080D', c: '#9B5FC0' },
+      { bg: '#1A1428', name: 'Nightshade', hex: '#1A1428', c: '#9B5FC0' },
+      { bg: '#9B5FC0', name: 'Amethyst', hex: '#9B5FC0', c: '#0A080D' },
+      { bg: '#7B3FA0', name: 'Deep Purple', hex: '#7B3FA0', c: '#EDE5F5' },
+      { bg: '#C9A84C', name: 'Ritual Gold', hex: '#C9A84C', c: '#0A080D' },
+      { bg: '#EDE5F5', name: 'Incense', hex: '#EDE5F5', c: '#0A080D' },
+    ],
+    grad: 'linear-gradient(180deg, #1A1428 0%, #7B3FA0 50%, #0A080D 100%)',
+    albumBg: 'linear-gradient(180deg, #1A1428 0%, #0A080D 100%)',
+    storyBg: 'linear-gradient(180deg, #0A080D 0%, #1A1428 50%, #0A080D 100%)',
+    avatarBg: 'linear-gradient(135deg, #9B5FC0, #7B3FA0)',
+    orbBg: 'radial-gradient(circle at 30% 30%, rgba(155,95,192,0.15) 0%, #0A080D 70%)',
+  },
+  {
+    id: 'desert', name: 'DESERT', dot: '#C4A66A',
+    bg: '#12100D', bg2: '#231E16', accent: '#C4A66A', accentMuted: 'rgba(196,166,106,0.5)',
+    accentFaint: 'rgba(196,166,106,0.06)', accentGhost: 'rgba(196,166,106,0.04)',
+    accentLine: 'rgba(196,166,106,0.12)',
+    secondary: '#8B7355', warm: '#D4956A', light: '#EDE5D5',
+    text: '#c8b898', textMuted: '#4a3e30', yes: '#7ac47a', no: '#c47a7a',
+    swatches: [
+      { bg: '#12100D', name: 'Earth', hex: '#12100D', c: '#C4A66A' },
+      { bg: '#231E16', name: 'Umber', hex: '#231E16', c: '#C4A66A' },
+      { bg: '#C4A66A', name: 'Sand', hex: '#C4A66A', c: '#12100D' },
+      { bg: '#8B7355', name: 'Clay', hex: '#8B7355', c: '#EDE5D5' },
+      { bg: '#D4956A', name: 'Terracotta', hex: '#D4956A', c: '#12100D' },
+      { bg: '#EDE5D5', name: 'Bone', hex: '#EDE5D5', c: '#12100D' },
+    ],
+    grad: 'linear-gradient(180deg, #231E16 0%, #D4956A 50%, #12100D 100%)',
+    albumBg: 'linear-gradient(180deg, #231E16 0%, #12100D 100%)',
+    storyBg: 'linear-gradient(180deg, #12100D 0%, #231E16 50%, #12100D 100%)',
+    avatarBg: 'linear-gradient(135deg, #C4A66A, #8B7355)',
+    orbBg: 'radial-gradient(circle at 30% 30%, rgba(196,166,106,0.15) 0%, #12100D 70%)',
+  },
+  {
+    id: 'monolith', name: 'MONOLITH', dot: '#ffffff',
+    bg: '#0A0A0A', bg2: '#151515', accent: '#ffffff', accentMuted: 'rgba(255,255,255,0.35)',
+    accentFaint: 'rgba(255,255,255,0.04)', accentGhost: 'rgba(255,255,255,0.03)',
+    accentLine: 'rgba(255,255,255,0.08)',
+    secondary: '#666666', warm: '#999999', light: '#ffffff',
+    text: '#cccccc', textMuted: '#333333', yes: '#ffffff', no: '#666666',
+    swatches: [
+      { bg: '#0A0A0A', name: 'Void', hex: '#0A0A0A', c: '#ffffff' },
+      { bg: '#151515', name: 'Obsidian', hex: '#151515', c: '#ffffff' },
+      { bg: '#333333', name: 'Graphite', hex: '#333333', c: '#ffffff' },
+      { bg: '#666666', name: 'Stone', hex: '#666666', c: '#0A0A0A' },
+      { bg: '#cccccc', name: 'Silver', hex: '#cccccc', c: '#0A0A0A' },
+      { bg: '#ffffff', name: 'Light', hex: '#ffffff', c: '#0A0A0A' },
+    ],
+    grad: 'linear-gradient(180deg, #151515 0%, #666666 50%, #0A0A0A 100%)',
+    albumBg: 'linear-gradient(180deg, #151515 0%, #0A0A0A 100%)',
+    storyBg: 'linear-gradient(180deg, #0A0A0A 0%, #151515 50%, #0A0A0A 100%)',
+    avatarBg: 'linear-gradient(135deg, #ffffff, #666666)',
+    orbBg: 'radial-gradient(circle at 30% 30%, rgba(255,255,255,0.1) 0%, #0A0A0A 70%)',
+  },
+  {
+    id: 'malachite', name: 'MALACHITE', dot: '#3DAA73',
+    bg: '#060D0A', bg2: '#0D1A14', accent: '#3DAA73', accentMuted: 'rgba(61,170,115,0.4)',
+    accentFaint: 'rgba(61,170,115,0.06)', accentGhost: 'rgba(61,170,115,0.04)',
+    accentLine: 'rgba(61,170,115,0.12)',
+    secondary: '#2D8B5E', warm: '#C9A84C', light: '#E0F0E8',
+    text: '#a0c8b0', textMuted: '#1a3a28', yes: '#3DAA73', no: '#AA3D3D',
+    swatches: [
+      { bg: '#060D0A', name: 'Jungle', hex: '#060D0A', c: '#3DAA73' },
+      { bg: '#0D1A14', name: 'Canopy', hex: '#0D1A14', c: '#3DAA73' },
+      { bg: '#3DAA73', name: 'Malachite', hex: '#3DAA73', c: '#060D0A' },
+      { bg: '#2D8B5E', name: 'Verdigris', hex: '#2D8B5E', c: '#E0F0E8' },
+      { bg: '#C9A84C', name: 'Bronze', hex: '#C9A84C', c: '#060D0A' },
+      { bg: '#E0F0E8', name: 'Jade Mist', hex: '#E0F0E8', c: '#060D0A' },
+    ],
+    grad: 'linear-gradient(180deg, #0D1A14 0%, #2D8B5E 50%, #060D0A 100%)',
+    albumBg: 'linear-gradient(180deg, #0D1A14 0%, #060D0A 100%)',
+    storyBg: 'linear-gradient(180deg, #060D0A 0%, #0D1A14 50%, #060D0A 100%)',
+    avatarBg: 'linear-gradient(135deg, #3DAA73, #2D8B5E)',
+    orbBg: 'radial-gradient(circle at 30% 30%, rgba(61,170,115,0.15) 0%, #060D0A 70%)',
+  },
+  {
+    id: 'infrared', name: 'INFRARED', dot: '#E06830',
+    bg: '#0A0806', bg2: '#1A1410', accent: '#E06830', accentMuted: 'rgba(224,104,48,0.4)',
+    accentFaint: 'rgba(224,104,48,0.06)', accentGhost: 'rgba(224,104,48,0.04)',
+    accentLine: 'rgba(224,104,48,0.12)',
+    secondary: '#B04820', warm: '#F0A060', light: '#F5E8D8',
+    text: '#d0b898', textMuted: '#4a3828', yes: '#E0A830', no: '#882020',
+    swatches: [
+      { bg: '#0A0806', name: 'Scorch', hex: '#0A0806', c: '#E06830' },
+      { bg: '#1A1410', name: 'Ash', hex: '#1A1410', c: '#E06830' },
+      { bg: '#E06830', name: 'Infrared', hex: '#E06830', c: '#0A0806' },
+      { bg: '#B04820', name: 'Magma', hex: '#B04820', c: '#F5E8D8' },
+      { bg: '#F0A060', name: 'Ember', hex: '#F0A060', c: '#0A0806' },
+      { bg: '#F5E8D8', name: 'Smoke', hex: '#F5E8D8', c: '#0A0806' },
+    ],
+    grad: 'linear-gradient(180deg, #1A1410 0%, #B04820 50%, #0A0806 100%)',
+    albumBg: 'linear-gradient(180deg, #1A1410 0%, #0A0806 100%)',
+    storyBg: 'linear-gradient(180deg, #0A0806 0%, #1A1410 50%, #0A0806 100%)',
+    avatarBg: 'linear-gradient(135deg, #E06830, #B04820)',
+    orbBg: 'radial-gradient(circle at 30% 30%, rgba(224,104,48,0.15) 0%, #0A0806 70%)',
+  },
+];
+
+function buildNav() {
+  const nav = document.getElementById('paletteNav');
+  nav.innerHTML = '<div class="nav-label">Palette:</div>';
+  palettes.forEach(p => {
+    const btn = document.createElement('button');
+    btn.className = 'nav-btn' + (p.id === currentId ? ' active' : '');
+    btn.innerHTML = `<span class="nav-dot" style="background:${p.dot}"></span>${p.name}`;
+    btn.onclick = () => apply(p.id);
+    if (p.id === currentId) {
+      btn.style.background = p.accent;
+      btn.style.color = p.bg;
+      btn.style.borderColor = p.accent;
+    }
+    nav.appendChild(btn);
+  });
+}
+
+let currentId = 'original';
+
+function apply(id) {
+  currentId = id;
+  const p = palettes.find(x => x.id === id);
+  if (!p) return;
+
+  const r = document.documentElement.style;
+  r.setProperty('--bg', p.bg);
+  r.setProperty('--bg2', p.bg2);
+  r.setProperty('--accent', p.accent);
+  r.setProperty('--accent-muted', p.accentMuted);
+  r.setProperty('--accent-faint', p.accentFaint);
+  r.setProperty('--accent-ghost', p.accentGhost);
+  r.setProperty('--accent-line', p.accentLine);
+  r.setProperty('--secondary', p.secondary);
+  r.setProperty('--warm', p.warm);
+  r.setProperty('--light', p.light);
+  r.setProperty('--text', p.text);
+  r.setProperty('--text-muted', p.textMuted);
+  r.setProperty('--yes', p.yes);
+  r.setProperty('--no', p.no);
+
+  document.body.style.background = p.bg;
+
+  // Swatches
+  p.swatches.forEach((s, i) => {
+    const el = document.querySelector('.sw-' + i);
+    if (!el) return;
+    el.style.background = s.bg;
+    el.querySelector('.sw-name').textContent = s.name;
+    el.querySelector('.sw-name').style.color = s.c;
+    el.querySelector('.sw-hex').textContent = s.hex;
+    el.querySelector('.sw-hex').style.color = s.c;
+  });
+
+  // Dynamic bg elements
+  document.getElementById('gradBlock').style.background = p.grad;
+  document.getElementById('albumInner').style.background = p.albumBg;
+  document.getElementById('albumSymbol').style.color = p.accentFaint;
+  document.getElementById('storyMock').style.background = p.storyBg;
+  document.getElementById('igAvatar').style.background = p.avatarBg;
+  document.getElementById('igAvatar').style.color = p.bg;
+  document.getElementById('glowOrb').style.background = p.orbBg;
+
+  buildNav();
+}
+
+buildNav();
+apply('original');
+</script>
+
+</body>
+</html>
