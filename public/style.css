@@ -10,6 +10,8 @@ a:hover{text-decoration:underline}
 nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:6px 2px 28px}
 .brand{display:flex;align-items:center;gap:12px;color:var(--ink)}
 .brand-icon{width:48px;height:48px;image-rendering:pixelated}
+.brand-static{display:none}
+@media(prefers-reduced-motion:reduce){.brand-anim{display:none}.brand-static{display:block}}
 .logo{font-weight:800;letter-spacing:-.02em}
 .navlinks{display:flex;align-items:center;gap:20px;font-size:14px}
 .navlinks a{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-weight:500}
