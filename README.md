@@ -1,13 +1,12 @@
 # Mohamed Yousif · Portfolio
 
-An interactive portfolio résumé that looks like a desktop: warm paper, ink text and muted blue accents. Desktop icons open About me, Previous experience, Skills & education, Selected work, Contact and **Paper Route**, an original runner game with a shared leaderboard.
+"Digital alchemy." A scrolling portfolio résumé in flat monochrome manga style: warm paper, ink text, muted amber accents, original AI-generated manga artwork and a pixel-art falcon mark. Sections cover selected work, experience, skills & education, contact and **Paper Route**, an original runner game with a shared leaderboard.
 
 ## Features
 
-- **Draggable windows on desktop.** Windows move across the whole blue area and stay grabbed when the pointer crosses the top banner.
-- **One window at a time on phones.**
-- **Close all windows** appears once two or more windows are open.
-- **Print résumé** prints the portfolio content without the game.
+- **Pixel icon nav** (icons only on phones) with a slowly spinning pixel sun.
+- **Icon buttons** in the hero: eye for work, envelope for contact.
+- **Print styles** print the portfolio content without the artwork or game.
 - **Paper Route.** Press Space or tap to jump over mail crates. Players can post a display name and score. The leaderboard shows the top 10 and keeps the best score per name, matched case-insensitively.
 
 ## How it's built
@@ -16,7 +15,7 @@ An interactive portfolio résumé that looks like a desktop: warm paper, ink tex
 |---|---|
 | `public/index.html` | Portfolio content |
 | `public/style.css` | Design, including print styles |
-| `public/site.js` | Window opening, stacking, dragging and closing |
+| (embedded) | Manga artwork and pixel falcon icon are embedded as data URIs in `public/index.html` / `public/style.css` |
 | `public/runner.js` | The Paper Route game and leaderboard client |
 | `worker/index.js` | Cloudflare Worker that serves the site and the `/api/runner` leaderboard |
 | `static/lab/` | **The Lab** at `/lab/`: side-project tools, brand work and artist sites, served as Cloudflare static assets (`[assets]` in `wrangler.toml`). Linked from Selected work. |
