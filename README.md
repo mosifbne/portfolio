@@ -2,6 +2,14 @@
 
 "Digital alchemy." A scrolling portfolio résumé in flat monochrome manga style: warm paper, ink text, muted amber accents, original AI-generated manga artwork and a pixel-art falcon mark. Sections cover selected work, experience, skills & education, contact and **Paper Route**, an original runner game with a shared leaderboard.
 
+![Portfolio hero: "Digital alchemy." headline over monochrome manga artwork](docs/screenshots/portfolio-hero.svg)
+
+*The hero — "Digital alchemy." in flat monochrome manga style, with pixel icon nav and icon buttons. Live at [portfolio.findgallus.workers.dev](https://portfolio.findgallus.workers.dev).*
+
+![Selected work section with project cards including Fright Nights AI image studio, Alice Cooper's Nightmare, Creator's Hub, Showcaller and Audit Room](docs/screenshots/portfolio-selected-work.svg)
+
+*Selected work — project cards for the Fright Nights AI image studio, Alice Cooper's Nightmare, Creator's Hub, Showcaller, Audit Room and more.*
+
 ## Features
 
 - **Pixel icon nav** (icons only on phones) with a slowly spinning pixel sun.
